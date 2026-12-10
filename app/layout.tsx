@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Onest } from "next/font/google";
+import { Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 
-const onest = Onest({
-  variable: "--font-onest",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
+  axes: ["opsz", "wdth"],
 });
 
 export const metadata: Metadata = {
@@ -16,12 +17,18 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${onest.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={`${bricolage.variable} antialiased`}>
+      <body className="min-h-dvh">
+        {/* Phone-width column; on a laptop it sits centered on a light grey desk. */}
+        <div className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col bg-page sm:my-6 sm:min-h-[calc(100dvh-3rem)] sm:rounded-[32px] sm:border sm:border-hairline">
+          {children}
+        </div>
+      </body>
     </html>
   );
 }

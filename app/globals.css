@@ -1,20 +1,55 @@
 @import "tailwindcss";
 
+/* Design tokens: direction C "Milestone path", orange. See CLAUDE.md. */
 :root {
-  --background: #ffffff;
-  --foreground: #111111;
-  --muted: #5f6368;
+  --ink: #1b1b1f;
+  --muted: #5c5f66;
+  --hairline: #e6e8eb;
+  --locked-edge: #cdd1d6;
+  --page: #ffffff;
+  --desk: #f1f2f4;
+  --give: #1f9d55;
+  --give-edge: #17803f;
+  --flame: #f07c1e;
+  --flame-deep: #c2410c;
+  --flame-dark: #9a3309;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
   --color-muted: var(--muted);
-  --font-sans: var(--font-onest);
+  --color-hairline: var(--hairline);
+  --color-locked-edge: var(--locked-edge);
+  --color-page: var(--page);
+  --color-desk: var(--desk);
+  --color-give: var(--give);
+  --color-give-edge: var(--give-edge);
+  --color-flame: var(--flame);
+  --color-flame-deep: var(--flame-deep);
+  --color-flame-dark: var(--flame-dark);
+  --font-sans: var(--font-bricolage);
+}
+
+html {
+  background: var(--desk);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-onest), system-ui, sans-serif;
+  color: var(--ink);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--flame);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

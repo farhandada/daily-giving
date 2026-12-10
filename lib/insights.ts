@@ -3,7 +3,7 @@
 // in data/charities.json; the AI never writes these. Each one names the part
 // of the Form 990 it comes from.
 
-import type { Filing } from "./grade.ts";
+import type { Filing } from "./grade";
 
 export type InsightFiling = Filing & {
   fiscalYearEnd: string | null;
