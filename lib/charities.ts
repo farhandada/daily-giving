@@ -2,7 +2,7 @@
 // shows about a charity comes from data/charities.json through here.
 import data from "../data/charities.json";
 import { gradeFiling, type Filing } from "./grade";
-import { fiscalYearLabel } from "./insights";
+import { fiscalYearLabel, insightsFor, type Insight, type InsightFiling } from "./insights";
 
 type Raw = (typeof data.charities)[number];
 
@@ -19,6 +19,10 @@ export type CharitySummary = {
   zakatStatus: string;
 };
 
+// Cause tags are stored lowercase; proper nouns get their capitals back here.
+const CAUSE_WORDS: Record<string, string> = { gaza: "Gaza", syria: "Syria", "local us need": "local US need" };
+const causeLabel = (c: string) => CAUSE_WORDS[c] ?? c;
+
 function summarize(c: Raw): CharitySummary {
   const f = c.filing as unknown as Filing & { fiscalYearEnd: string; sourceUrl: string };
   const g = gradeFiling(f);
@@ -26,7 +30,7 @@ function summarize(c: Raw): CharitySummary {
   return {
     id: c.id,
     name: c.name,
-    causes: c.causes,
+    causes: c.causes.map(causeLabel),
     score: g.score,
     letter: g.letter,
     donateUrl: c.donateUrl ?? null,
@@ -51,4 +55,55 @@ export function defaultCharity(): CharitySummary {
         Number(b.zakatStatus === "policy") - Number(a.zakatStatus === "policy") ||
         (raw.get(b.id)!.filing.fiscalYearEnd ?? "").localeCompare(raw.get(a.id)!.filing.fiscalYearEnd ?? ""),
     )[0];
+}
+
+// ---------- full detail for one charity's page ----------
+
+export type FactorView = { key: string; label: string; weight: number; points: number | null };
+
+export type CharityDetail = CharitySummary & {
+  website: string | null;
+  per100: { programs: number; management: number; fundraising: number } | null;
+  factors: FactorView[];
+  insights: Insight[];
+  zakat: { status: string; url: string | null; limit: string | null };
+  linksNeedCheck: string | null;
+};
+
+const FACTOR_LABELS: Record<string, string> = {
+  programs: "Share spent on programs",
+  fundraising: "Cost to raise money",
+  reserves: "Money in reserve",
+  liabilities: "Debts compared to assets",
+  governance: "Board and policies",
+};
+
+export function charityDetail(id: string): CharityDetail | null {
+  const c = data.charities.find((x) => x.id === id);
+  if (!c) return null;
+  const f = c.filing as unknown as InsightFiling & { fiscalYearEnd: string; sourceUrl: string };
+  const g = gradeFiling(f);
+  const e = f.expenses;
+  let per100: CharityDetail["per100"] = null;
+  if (e.total && e.programs !== null && e.management !== null && e.fundraising !== null) {
+    // Whole dollars that still add up to exactly $100.
+    const programs = Math.round((e.programs / e.total) * 100);
+    const fundraising = Math.round((e.fundraising / e.total) * 100);
+    per100 = { programs, management: 100 - programs - fundraising, fundraising };
+  }
+  const z = c.zakat as { status: string; url: string | null; limit: string | null };
+  return {
+    ...summarize(c),
+    website: c.website ?? null,
+    per100,
+    factors: g.factors.map((x) => ({
+      key: x.key,
+      label: FACTOR_LABELS[x.key],
+      weight: x.weight,
+      points: x.score === null ? null : Math.round(x.score * x.weight),
+    })),
+    insights: insightsFor(f),
+    zakat: { status: z.status, url: z.url ?? null, limit: z.limit ?? null },
+    linksNeedCheck: (c as { linksNeedCheck?: string | null }).linksNeedCheck ?? null,
+  };
 }
