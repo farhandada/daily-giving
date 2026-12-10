@@ -3,7 +3,7 @@
 import Link from "next/link";
 import * as m from "motion/react-m";
 import { DAILY_AMOUNT } from "@/lib/streak";
-import { rise, staggered } from "@/lib/motion";
+import { staggered, useRise } from "@/lib/motion";
 
 const STEPS = [
   "Give to a charity we graded from its public tax filings.",
@@ -12,6 +12,7 @@ const STEPS = [
 ];
 
 export function Welcome({ onStart }: { onStart: () => void }) {
+  const rise = useRise();
   return (
     <m.main
       variants={staggered(0.08)}

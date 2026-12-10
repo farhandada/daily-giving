@@ -17,7 +17,7 @@ import {
   update,
   type Gift,
 } from "@/lib/streak";
-import { EASE, rise, staggered } from "@/lib/motion";
+import { EASE, staggered, useRise } from "@/lib/motion";
 import { getServerWelcomed, getWelcomed, markWelcomed, subscribeWelcome } from "@/lib/welcome";
 import { TabBar } from "./TabBar";
 import { Welcome } from "./Welcome";
@@ -56,6 +56,7 @@ export function Today({ charities, defaultId }: Props) {
     }
   }, [step]);
   const reduce = useReducedMotion();
+  const rise = useRise();
   const welcomed = useSyncExternalStore(subscribeWelcome, getWelcomed, getServerWelcomed);
 
   // Server render and first paint: an empty shell, filled once the device state loads.
@@ -164,7 +165,7 @@ export function Today({ charities, defaultId }: Props) {
         {step === "confirm" ? (
           <m.section
             aria-live="polite"
-            initial={{ opacity: 0, y: 24 }}
+            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.32, ease: EASE }}
           >
@@ -224,6 +225,7 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
   const monthName = now.toLocaleDateString("en-US", { month: "long" });
   const progress = next ? Math.round(((next.days - next.left) / next.days) * 100) : 100;
   const reduce = useReducedMotion();
+  const rise = useRise();
   const count = useMotionValue(reduce ? info.count : 0);
   const shown = useTransform(() => Math.round(count.get()));
   const title = useRef<HTMLHeadingElement>(null);
@@ -267,7 +269,7 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
           <div className="h-3.5 overflow-hidden rounded-full bg-flame-dark" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} aria-label={`Progress to ${next.days} days`}>
             <m.div
               className="h-3.5 w-full rounded-full bg-white"
-              initial={{ x: "-100%" }}
+              initial={reduce ? false : { x: "-100%" }}
               animate={{ x: `${progress - 100}%` }}
               transition={{ duration: 0.5, delay: 0.5, ease: EASE }}
             />
