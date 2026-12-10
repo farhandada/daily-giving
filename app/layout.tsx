@@ -10,9 +10,18 @@ const bricolage = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://daily-giving.vercel.app"),
   title: "Daily giving",
   description:
     "Build a small daily giving habit with charities graded from their public tax filings.",
+  openGraph: {
+    title: "Daily giving",
+    description: "Build a small daily giving habit with charities graded from their public tax filings.",
+    url: "/",
+    siteName: "Daily giving",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
