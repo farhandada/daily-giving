@@ -30,3 +30,11 @@ out/
 **/.impeccable/live/deferred-svelte-component-accepts.json
 **/.impeccable/live/*.png
 # impeccable-ignore-end
+
+# next.js extras
+/build
+/coverage
+*.pem
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
