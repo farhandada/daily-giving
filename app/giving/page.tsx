@@ -1,11 +1,16 @@
+import { MyGiving } from "@/components/MyGiving";
 import { TabBar } from "@/components/TabBar";
+import { charities } from "@/lib/charities";
 
-export default function Page() {
+export const metadata = { title: "My giving | Daily giving" };
+
+export default function GivingPage() {
+  const names = Object.fromEntries(charities.map((c) => [c.id, c.name]));
   return (
-    <main className="flex flex-1 flex-col px-6 pt-10 pb-2">
-      <h1 className="text-[28px] font-extrabold">My giving</h1>
-      <p className="mt-2 text-muted">This screen is being built.</p>
-      <div className="mt-auto">
+    <main className="flex flex-1 flex-col px-6 pt-7">
+      <h1 className="text-[32px] leading-tight font-extrabold">My giving</h1>
+      <MyGiving names={names} />
+      <div className="sticky bottom-0 mt-auto bg-page pt-2">
         <TabBar current="/giving" />
       </div>
     </main>

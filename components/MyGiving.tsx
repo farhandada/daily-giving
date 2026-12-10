@@ -1,0 +1,111 @@
+"use client";
+
+import Link from "next/link";
+import { useSyncExternalStore } from "react";
+import { getServerSnapshot, getSnapshot, milestoneViews, streak, subscribe } from "@/lib/streak";
+
+type Props = { names: Record<string, string> };
+
+const longDate = (k: string) =>
+  new Date(`${k}T12:00:00`).toLocaleDateString("en-US", { month: "long", day: "numeric" });
+
+export function MyGiving({ names }: Props) {
+  const snap = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  if (!snap) return null;
+
+  const { gifts, now } = snap;
+
+  if (gifts.length === 0) {
+    return (
+      <section className="mt-10">
+        <p className="text-[22px] font-extrabold">Nothing here yet.</p>
+        <p className="mt-2 text-[15px] text-muted">
+          After you give, tap &ldquo;Yes, I gave&rdquo; and the gift shows up here with the charity it went to.
+        </p>
+        <Link
+          href="/"
+          className="mt-6 flex h-14 w-full items-center justify-center rounded-2xl bg-give text-lg font-extrabold text-white shadow-[0_4px_0_var(--give-edge)] active:translate-y-1 active:shadow-none"
+        >
+          Give your first $3
+        </Link>
+      </section>
+    );
+  }
+
+  const total = gifts.reduce((s, g) => s + g.amount, 0);
+  const first = [...gifts].sort((a, b) => a.date.localeCompare(b.date))[0].date;
+  const reached = milestoneViews(streak(gifts, now), gifts, now).filter((m) => m.state === "done");
+
+  const byCharity = new Map<string, { amount: number; count: number }>();
+  for (const g of gifts) {
+    const row = byCharity.get(g.charityId) ?? { amount: 0, count: 0 };
+    row.amount += g.amount;
+    row.count += 1;
+    byCharity.set(g.charityId, row);
+  }
+  const rows = [...byCharity.entries()].sort((a, b) => b[1].amount - a[1].amount);
+  const top = rows[0][1].amount;
+
+  return (
+    <>
+      <p className="mt-6 text-[15px] text-muted">Given since {longDate(first)}</p>
+      <p className="text-[88px] leading-[0.9] font-extrabold tracking-[-0.03em] text-flame-deep [font-stretch:75%]">
+        ${total.toLocaleString("en-US")}
+      </p>
+      <p className="mt-1 text-[15px] font-bold">
+        {gifts.length} {gifts.length === 1 ? "gift" : "gifts"}
+      </p>
+
+      <section className="mt-9">
+        <h2 className="text-lg font-extrabold">Milestones in this streak</h2>
+        {reached.length === 0 ? (
+          <p className="mt-2 text-[15px] text-muted">Your first one is 3 days in a row.</p>
+        ) : (
+          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-3">
+            {reached.map((m) => (
+              <li key={m.key} className="flex items-center gap-2.5">
+                <span className="flex size-11 items-center justify-center rounded-full bg-give-edge text-[15px] font-extrabold text-white" aria-hidden="true">
+                  {m.short}
+                </span>
+                <span>
+                  <span className="block text-[15px] font-bold">{m.label}</span>
+                  <span className="block text-[13px] text-muted">{m.sub}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section className="mt-9">
+        <h2 className="text-lg font-extrabold">Where it went</h2>
+        <ul className="mt-2">
+          {rows.map(([id, r]) => (
+            <li key={id} className="border-b-2 border-hairline py-3">
+              <div className="flex items-baseline justify-between gap-4">
+                {names[id] ? (
+                  <Link href={`/charity/${id}`} className="text-[15px] font-bold underline-offset-2 hover:underline">
+                    {names[id]}
+                  </Link>
+                ) : (
+                  <span className="text-[15px] font-bold">A charity no longer in our list</span>
+                )}
+                <span className="shrink-0 text-[22px] leading-none font-extrabold [font-stretch:75%]">${r.amount}</span>
+              </div>
+              <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-hairline" aria-hidden="true">
+                <div className="h-2.5 rounded-full bg-give" style={{ width: `${(r.amount / top) * 100}%` }} />
+              </div>
+              <p className="mt-1 text-[13px] text-muted">
+                {r.count} {r.count === 1 ? "gift" : "gifts"}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <p className="mt-6 text-[13px] text-muted">
+        This counts the gifts you confirmed in this app. It is saved only on this device, and only you can see it. Your receipts come from each charity.
+      </p>
+    </>
+  );
+}
