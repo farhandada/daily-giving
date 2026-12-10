@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { ChooseCharity } from "@/components/ChooseCharity";
 import { charities, charityDetail, defaultCharity } from "@/lib/charities";
 
@@ -28,7 +29,34 @@ function zakatText(status: string): string {
   }
 }
 
-export default async function CharityPage({ params }: { params: Promise<{ id: string }> }) {
+export default function CharityPage({ params }: { params: Promise<{ id: string }> }) {
+  return (
+    <main className="flex flex-1 flex-col px-6 pt-3">
+      <Link href="/find" className="-ml-1 inline-flex h-11 w-fit items-center gap-1 px-1 text-[15px] font-semibold text-give-edge">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+        Find
+      </Link>
+      <Suspense fallback={<DetailsFallback />}>
+        <CharityDetails params={params} />
+      </Suspense>
+    </main>
+  );
+}
+
+// Same footprint as the title and grade, so nothing jumps when the details arrive.
+function DetailsFallback() {
+  return (
+    <div aria-busy="true" aria-label="Loading charity">
+      <div className="mt-3 h-8 w-3/4 rounded-lg bg-hairline" />
+      <div className="mt-2 h-4 w-1/2 rounded bg-hairline" />
+      <div className="mt-6 h-[77px] w-32 rounded-lg bg-hairline" />
+    </div>
+  );
+}
+
+async function CharityDetails({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const c = charityDetail(id);
   if (!c) notFound();
@@ -42,14 +70,7 @@ export default async function CharityPage({ params }: { params: Promise<{ id: st
     : null;
 
   return (
-    <main className="flex flex-1 flex-col px-6 pt-3">
-      <Link href="/find" className="-ml-1 inline-flex h-11 w-fit items-center gap-1 px-1 text-[15px] font-semibold text-give-edge">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="m15 18-6-6 6-6" />
-        </svg>
-        Find
-      </Link>
-
+    <>
       <h1 className="mt-2 text-[30px] leading-tight font-extrabold">{c.name}</h1>
       <p className="mt-1 text-[15px] text-muted first-letter:uppercase">{c.causes.join(", ")}</p>
 
@@ -146,6 +167,6 @@ export default async function CharityPage({ params }: { params: Promise<{ id: st
       <div className="sticky bottom-0 -mx-6 mt-auto border-t-2 border-hairline bg-page px-6 pt-4 pb-5">
         <ChooseCharity id={c.id} name={c.name} canGive={Boolean(c.donateUrl)} defaultId={defaultCharity().id} />
       </div>
-    </main>
+    </>
   );
 }
