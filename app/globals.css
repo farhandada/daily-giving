@@ -40,7 +40,9 @@ body {
 }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
   outline: 3px solid var(--flame);
   outline-offset: 3px;
 }

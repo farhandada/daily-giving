@@ -59,7 +59,7 @@ export function FindList({ charities, defaultId }: Props) {
             id={selectId}
             value={cause}
             onChange={(e) => setCause(e.target.value)}
-            className="cursor-pointer appearance-none bg-transparent pr-7 font-extrabold outline-none first-letter:uppercase"
+            className="cursor-pointer appearance-none bg-transparent pr-7 font-extrabold first-letter:uppercase"
           >
             <option value={ANY}>any cause</option>
             {causes.map((x) => (
