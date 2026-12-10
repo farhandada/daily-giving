@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
+import { MotionProvider } from "@/components/MotionProvider";
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
@@ -26,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-dvh">
         {/* Phone-width column; on a laptop it sits centered on a light grey desk. */}
         <div className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col bg-page sm:my-6 sm:min-h-[calc(100dvh-3rem)] sm:rounded-[32px] sm:border sm:border-hairline">
-          {children}
+          <MotionProvider>{children}</MotionProvider>
         </div>
       </body>
     </html>

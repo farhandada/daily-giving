@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useSyncExternalStore } from "react";
+import { animate, motion, stagger, useMotionValue, useReducedMotion, useTransform, type Variants } from "motion/react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import type { CharitySummary } from "@/lib/charities";
 import {
   DAILY_AMOUNT,
@@ -15,7 +16,6 @@ import {
   update,
   type Gift,
 } from "@/lib/streak";
-import { useCountUp } from "@/lib/useCountUp";
 import { TabBar } from "./TabBar";
 
 type Props = { charities: CharitySummary[]; defaultId: string };
@@ -24,6 +24,18 @@ type Props = { charities: CharitySummary[]; defaultId: string };
 const OFFSETS = [0, 72, 116, 72, 0, 52];
 const NODE = 52;
 const ROW = 64;
+
+const EASE = [0.2, 0.8, 0.2, 1] as const;
+
+// Short, one-time entrances. MotionConfig (reducedMotion "user") drops the movement for people who ask for less.
+const rise: Variants = {
+  hidden: { opacity: 0, y: 10 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.38, ease: EASE } },
+};
+const staggered = (gap: number, delay = 0): Variants => ({
+  hidden: {},
+  show: { transition: { delayChildren: stagger(gap, { startDelay: delay }) } },
+});
 
 // A smooth line through the node centers, drawn behind the nodes.
 function pathThrough(n: number) {
@@ -41,6 +53,7 @@ function pathThrough(n: number) {
 export function Today({ charities, defaultId }: Props) {
   const snap = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const [step, setStep] = useState<"idle" | "confirm" | "finale">("idle");
+  const reduce = useReducedMotion();
 
   // Server render and first paint: an empty shell, filled once the device state loads.
   if (!snap) {
@@ -92,42 +105,52 @@ export function Today({ charities, defaultId }: Props) {
         <svg className="absolute inset-0 overflow-visible" width="100%" height="100%" aria-hidden="true">
           <path d={pathThrough(marks.length)} fill="none" stroke="var(--hairline)" strokeWidth="6" strokeLinecap="round" />
           {marks.filter((m) => m.state === "done").length > 0 && (
-            <path
+            <motion.path
               d={pathThrough(marks.findIndex((m) => m.state !== "done") === -1 ? marks.length : marks.findIndex((m) => m.state !== "done") + 1)}
               fill="none" stroke="var(--give)" strokeWidth="6" strokeLinecap="round"
-              pathLength={1} className="draw" style={{ ["--d" as string]: "120ms" }}
+              initial={reduce ? false : { pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 0.7, delay: 0.12, ease: "easeInOut" }}
             />
           )}
         </svg>
-        <ol className="relative" aria-label="Milestones">
+        <motion.ol className="relative" aria-label="Milestones" variants={staggered(0.045)} initial="hidden" animate="show">
           {marks.map((m, i) => (
-            <li key={m.key} className="rise absolute flex items-center gap-3" style={{ left: OFFSETS[i], top: i * ROW, ["--d" as string]: `${i * 45}ms` }}>
-              <span
-                className={`flex shrink-0 items-center justify-center rounded-full text-lg font-extrabold ${m.state === "next" ? "pop" : ""} ${
+            <motion.li key={m.key} variants={rise} className="absolute flex items-center gap-3" style={{ left: OFFSETS[i], top: i * ROW }}>
+              <motion.span
+                initial={m.state === "next" ? { scale: 0.6 } : false}
+                animate={{ scale: 1 }}
+                transition={{ type: "spring", visualDuration: 0.35, bounce: 0.3, delay: i * 0.045 + 0.25 }}
+                className={`flex shrink-0 items-center justify-center rounded-full text-lg font-extrabold ${
                   m.state === "done"
                     ? "bg-give text-white"
                     : m.state === "next"
                       ? "bg-flame-deep text-white"
                       : "border-2 border-locked-edge bg-page text-muted"
                 }`}
-                style={{ width: NODE, height: NODE, ["--d" as string]: `${i * 45 + 250}ms` }}
+                style={{ width: NODE, height: NODE }}
                 aria-hidden="true"
               >
                 {m.state === "done" ? <Check /> : m.short === "R" ? <Crescent small /> : m.short}
-              </span>
+              </motion.span>
               <span>
                 <span className={`block text-base font-bold ${m.state === "locked" ? "text-muted" : ""}`}>{m.label}</span>
                 {m.sub && <span className="block text-[13px] text-muted">{m.sub}</span>}
                 {m.state === "locked" && <span className="sr-only">Not reached yet</span>}
               </span>
-            </li>
+            </motion.li>
           ))}
-        </ol>
+        </motion.ol>
       </div>
 
       <div className="mt-auto pt-6">
         {step === "confirm" ? (
-          <section aria-live="polite" className="rise">
+          <motion.section
+            aria-live="polite"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.32, ease: EASE }}
+          >
             <p className="text-[17px] font-bold">Did you give ${DAILY_AMOUNT} to {charity.name}?</p>
             <p className="mt-1 text-sm text-muted">We only count it when you say so. Only you can see your streak.</p>
             <button
@@ -144,7 +167,7 @@ export function Today({ charities, defaultId }: Props) {
             >
               Not yet
             </button>
-          </section>
+          </motion.section>
         ) : info.givenToday ? (
           <section>
             <p className="text-[17px] font-bold">You gave today.</p>
@@ -182,34 +205,54 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
   const monthTotal = gifts.filter((g) => g.date.startsWith(monthPrefix)).reduce((s, g) => s + g.amount, 0);
   const monthName = now.toLocaleDateString("en-US", { month: "long" });
   const progress = next ? Math.round(((next.days - next.left) / next.days) * 100) : 100;
-  const shown = useCountUp(info.count);
-  const d = (ms: number) => ({ ["--d" as string]: `${ms}ms` });
+  const reduce = useReducedMotion();
+  const count = useMotionValue(reduce ? info.count : 0);
+  const shown = useTransform(() => Math.round(count.get()));
+
+  useEffect(() => {
+    if (reduce) {
+      count.set(info.count);
+      return;
+    }
+    const controls = animate(count, info.count, { duration: 0.9, delay: 0.15, ease: EASE });
+    return () => controls.stop();
+  }, [count, info.count, reduce]);
 
   return (
-    <main className="flex flex-1 flex-col bg-flame-deep px-6 pt-14 pb-7 text-white sm:rounded-[32px]">
-      <p className="rise flex items-center gap-2 text-lg font-bold">
+    <motion.main
+      variants={staggered(0.1)}
+      initial="hidden"
+      animate="show"
+      className="flex flex-1 flex-col bg-flame-deep px-6 pt-14 pb-7 text-white sm:rounded-[32px]"
+    >
+      <motion.p variants={rise} className="flex items-center gap-2 text-lg font-bold">
         <Crescent white /> {info.count === 1 ? "Your streak has started" : "You kept it going"}
-      </p>
+      </motion.p>
       <p className="mt-4 text-[min(280px,62vw)] leading-[0.82] font-extrabold tracking-[-0.04em] tabular-nums [font-stretch:75%]">
-        <span aria-hidden="true">{shown}</span>
+        <motion.span aria-hidden="true">{shown}</motion.span>
         <span className="sr-only">{info.count}</span>
       </p>
-      <p className="rise mt-2 text-[26px] font-bold" style={d(200)}>{info.count === 1 ? "day" : "days"} in a row</p>
-      <p className="rise mt-5 text-lg" style={d(320)}>Your ${DAILY_AMOUNT} went to {charityName}.</p>
+      <motion.p variants={rise} className="mt-2 text-[26px] font-bold">{info.count === 1 ? "day" : "days"} in a row</motion.p>
+      <motion.p variants={rise} className="mt-5 text-lg">Your ${DAILY_AMOUNT} went to {charityName}.</motion.p>
 
       {next && (
-        <div className="rise mt-7" style={d(440)}>
+        <motion.div variants={rise} className="mt-7">
           <div className="mb-2.5 flex justify-between text-[15px] font-bold">
             <span>Next mark: {next.days} days</span>
             <span>{next.left} to go</span>
           </div>
           <div className="h-3.5 overflow-hidden rounded-full bg-flame-dark" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} aria-label={`Progress to ${next.days} days`}>
-            <div className="grow h-3.5 rounded-full bg-white" style={{ width: `${progress}%`, ...d(700) }} />
+            <motion.div
+              className="h-3.5 w-full rounded-full bg-white"
+              initial={{ x: "-100%" }}
+              animate={{ x: `${progress - 100}%` }}
+              transition={{ duration: 0.5, delay: 0.5, ease: EASE }}
+            />
           </div>
-        </div>
+        </motion.div>
       )}
 
-      <div className="rise mt-6 flex gap-8" style={d(560)}>
+      <motion.div variants={rise} className="mt-6 flex gap-8">
         <div>
           <p className="text-[40px] leading-none font-extrabold [font-stretch:75%]">${monthTotal}</p>
           <p className="mt-1 text-sm">{monthName}</p>
@@ -218,9 +261,9 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
           <p className="text-[40px] leading-none font-extrabold [font-stretch:75%]">${(DAILY_AMOUNT * 365).toLocaleString("en-US")}</p>
           <p className="mt-1 text-sm">a year at this pace</p>
         </div>
-      </div>
+      </motion.div>
 
-      <div className="rise mt-auto pt-8" style={d(680)}>
+      <motion.div variants={rise} className="mt-auto pt-8">
         <p className="mb-3.5 text-center text-sm">Only you can see your streak.</p>
         <button
           type="button"
@@ -229,8 +272,8 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
         >
           Done
         </button>
-      </div>
-    </main>
+      </motion.div>
+    </motion.main>
   );
 }
 
