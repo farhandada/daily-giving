@@ -51,7 +51,8 @@ export function FindList({ charities, defaultId }: Props) {
 
   return (
     <>
-      <h1 className="text-[32px] leading-[1.15] font-extrabold">
+      <h1 className="sr-only">Find a charity</h1>
+      <div className="text-[32px] leading-[1.15] font-extrabold">
         <label htmlFor={selectId}>I want to help with </label>
         <span className="relative inline-flex items-center border-b-[3px] border-flame-deep text-flame-deep">
           <select
@@ -71,7 +72,7 @@ export function FindList({ charities, defaultId }: Props) {
             <path d="m6 9 6 6 6-6" />
           </svg>
         </span>
-      </h1>
+      </div>
       <label className="mt-3 flex min-h-11 w-fit cursor-pointer items-center gap-3 text-[15px]">
         <input type="checkbox" checked={zakat} onChange={(e) => setZakat(e.target.checked)} className="size-5 accent-[var(--give)]" />
         This is my zakat
