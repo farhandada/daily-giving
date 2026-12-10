@@ -17,11 +17,18 @@ export type CharitySummary = {
   fiscalYear: string; // e.g. "fiscal year ending Jun 2025"
   sourceUrl: string;
   zakatStatus: string;
+  zakatLimit: string | null; // the charity's own stated limit, if any
 };
 
 // Cause tags are stored lowercase; proper nouns get their capitals back here.
 const CAUSE_WORDS: Record<string, string> = { gaza: "Gaza", syria: "Syria", "local us need": "local US need" };
 const causeLabel = (c: string) => CAUSE_WORDS[c] ?? c;
+
+// Whole percent, but never rounded up to 100 unless it really is 100.
+function share(part: number, total: number): number {
+  const p = Math.round((part / total) * 100);
+  return p === 100 && part < total ? 99 : p;
+}
 
 function summarize(c: Raw): CharitySummary {
   const f = c.filing as unknown as Filing & { fiscalYearEnd: string; sourceUrl: string };
@@ -34,10 +41,11 @@ function summarize(c: Raw): CharitySummary {
     score: g.score,
     letter: g.letter,
     donateUrl: c.donateUrl ?? null,
-    programsPer100: e.programs !== null && e.total ? Math.round((e.programs / e.total) * 100) : null,
+    programsPer100: e.programs !== null && e.total ? share(e.programs, e.total) : null,
     fiscalYear: fiscalYearLabel(f.fiscalYearEnd),
     sourceUrl: f.sourceUrl,
     zakatStatus: (c.zakat as { status: string }).status,
+    zakatLimit: (c.zakat as { limit?: string | null }).limit ?? null,
   };
 }
 
@@ -87,7 +95,7 @@ export function charityDetail(id: string): CharityDetail | null {
   let per100: CharityDetail["per100"] = null;
   if (e.total && e.programs !== null && e.management !== null && e.fundraising !== null) {
     // Whole dollars that still add up to exactly $100.
-    const programs = Math.round((e.programs / e.total) * 100);
+    const programs = share(e.programs, e.total);
     const fundraising = Math.round((e.fundraising / e.total) * 100);
     per100 = { programs, management: 100 - programs - fundraising, fundraising };
   }

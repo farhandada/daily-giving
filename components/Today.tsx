@@ -131,7 +131,7 @@ export function Today({ charities, defaultId }: Props) {
             <button
               type="button"
               onClick={confirmGave}
-              className="mt-4 flex h-14 w-full items-center justify-center rounded-2xl bg-give text-lg font-extrabold text-white shadow-[0_4px_0_var(--give-edge)] active:translate-y-1 active:shadow-none"
+              className="mt-4 flex h-14 w-full items-center justify-center rounded-2xl bg-give text-xl font-extrabold text-white shadow-[0_4px_0_var(--give-edge)] active:translate-y-1 active:shadow-none"
             >
               Yes, I gave ${DAILY_AMOUNT}
             </button>
@@ -156,7 +156,7 @@ export function Today({ charities, defaultId }: Props) {
             <button
               type="button"
               onClick={give}
-              className="mt-3 flex h-14 w-full items-center justify-center rounded-2xl bg-give text-lg font-extrabold text-white shadow-[0_4px_0_var(--give-edge)] active:translate-y-1 active:shadow-none"
+              className="mt-3 flex h-14 w-full items-center justify-center rounded-2xl bg-give text-xl font-extrabold text-white shadow-[0_4px_0_var(--give-edge)] active:translate-y-1 active:shadow-none"
             >
               Give ${DAILY_AMOUNT} now
             </button>

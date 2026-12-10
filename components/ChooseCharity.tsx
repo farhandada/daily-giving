@@ -40,7 +40,7 @@ export function ChooseCharity({ id, name, canGive, defaultId }: Props) {
         update({ gifts: snap.gifts, charityId: id });
         router.push("/");
       }}
-      className="flex h-14 w-full items-center justify-center rounded-2xl bg-give text-lg font-extrabold text-white shadow-[0_4px_0_var(--give-edge)] active:translate-y-1 active:shadow-none"
+      className="flex h-14 w-full items-center justify-center rounded-2xl bg-give text-xl font-extrabold text-white shadow-[0_4px_0_var(--give-edge)] active:translate-y-1 active:shadow-none"
     >
       Give ${DAILY_AMOUNT} a day here
     </button>

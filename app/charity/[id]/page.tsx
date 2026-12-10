@@ -65,7 +65,7 @@ export default async function CharityPage({ params }: { params: Promise<{ id: st
       </div>
 
       <section className="mt-9">
-        <h2 className="text-lg font-extrabold">Where each $100 went</h2>
+        <h2 className="text-lg font-extrabold">Where the money went</h2>
         {parts ? (
           <>
             <div className="mt-3 flex h-4 gap-0.5 overflow-hidden rounded-full" aria-hidden="true">
@@ -80,7 +80,7 @@ export default async function CharityPage({ params }: { params: Promise<{ id: st
                     <span className={`size-2.5 shrink-0 rounded-full ${p.color}`} aria-hidden="true" />
                     {p.label}
                   </dt>
-                  <dd className="mt-0.5 text-[26px] leading-none font-extrabold [font-stretch:75%]">${p.value}</dd>
+                  <dd className="mt-0.5 text-[26px] leading-none font-extrabold [font-stretch:75%]">{p.value}%</dd>
                 </div>
               ))}
             </dl>
