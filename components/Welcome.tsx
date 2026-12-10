@@ -8,7 +8,7 @@ import { rise, staggered } from "@/lib/motion";
 const STEPS = [
   "Give to a charity we graded from its public tax filings.",
   "Pay on the charity's own site, then tap Yes, I gave. We never see your payment.",
-  "Come back tomorrow. Your streak lives on this phone. No account, no sign-up.",
+  "Come back tomorrow. One missed day a week won't break your streak.",
 ];
 
 export function Welcome({ onStart }: { onStart: () => void }) {
@@ -42,6 +42,7 @@ export function Welcome({ onStart }: { onStart: () => void }) {
       </ol>
 
       <motion.div variants={rise} className="mt-auto pt-10">
+        <p className="mb-3.5 text-center text-sm text-muted">Saved on this phone. No account needed.</p>
         <button
           type="button"
           onClick={onStart}
