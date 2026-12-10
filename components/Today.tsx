@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
+import { animate, useMotionValue, useReducedMotion, useTransform } from "motion/react";
+import * as m from "motion/react-m";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { CharitySummary } from "@/lib/charities";
 import {
@@ -120,9 +121,9 @@ export function Today({ charities, defaultId }: Props) {
       <div className="relative mt-6" style={{ height: (marks.length - 1) * ROW + NODE }}>
         <svg className="absolute inset-0 overflow-visible" width="100%" height="100%" aria-hidden="true">
           <path d={pathThrough(marks.length)} fill="none" stroke="var(--hairline)" strokeWidth="6" strokeLinecap="round" />
-          {marks.filter((m) => m.state === "done").length > 0 && (
-            <motion.path
-              d={pathThrough(marks.findIndex((m) => m.state !== "done") === -1 ? marks.length : marks.findIndex((m) => m.state !== "done") + 1)}
+          {marks.filter((mark) => mark.state === "done").length > 0 && (
+            <m.path
+              d={pathThrough(marks.findIndex((mark) => mark.state !== "done") === -1 ? marks.length : marks.findIndex((mark) => mark.state !== "done") + 1)}
               fill="none" stroke="var(--give)" strokeWidth="6" strokeLinecap="round"
               initial={reduce ? false : { pathLength: 0 }}
               animate={{ pathLength: 1 }}
@@ -130,38 +131,38 @@ export function Today({ charities, defaultId }: Props) {
             />
           )}
         </svg>
-        <motion.ol className="relative" aria-label="Milestones" variants={staggered(0.045)} initial="hidden" animate="show">
-          {marks.map((m, i) => (
-            <motion.li key={m.key} variants={rise} className="absolute flex items-center gap-3" style={{ left: OFFSETS[i], top: i * ROW }}>
-              <motion.span
-                initial={m.state === "next" ? { scale: 0.6 } : false}
+        <m.ol className="relative" aria-label="Milestones" variants={staggered(0.045)} initial="hidden" animate="show">
+          {marks.map((mark, i) => (
+            <m.li key={mark.key} variants={rise} className="absolute flex items-center gap-3" style={{ left: OFFSETS[i], top: i * ROW }}>
+              <m.span
+                initial={mark.state === "next" ? { scale: 0.6 } : false}
                 animate={{ scale: 1 }}
                 transition={{ type: "spring", visualDuration: 0.35, bounce: 0.3, delay: i * 0.045 + 0.25 }}
                 className={`flex shrink-0 items-center justify-center rounded-full text-lg font-extrabold ${
-                  m.state === "done"
+                  mark.state === "done"
                     ? "bg-give text-white"
-                    : m.state === "next"
+                    : mark.state === "next"
                       ? "bg-flame-deep text-white"
                       : "border-2 border-locked-edge bg-page text-muted"
                 }`}
                 style={{ width: NODE, height: NODE }}
                 aria-hidden="true"
               >
-                {m.state === "done" ? <Check /> : m.short === "R" ? <Crescent small /> : m.short}
-              </motion.span>
+                {mark.state === "done" ? <Check /> : mark.short === "R" ? <Crescent small /> : mark.short}
+              </m.span>
               <span>
-                <span className={`block text-base font-bold ${m.state === "locked" ? "text-muted" : ""}`}>{m.label}</span>
-                {m.sub && <span className="block text-[13px] text-muted">{m.sub}</span>}
-                {m.state === "locked" && <span className="sr-only">Not reached yet</span>}
+                <span className={`block text-base font-bold ${mark.state === "locked" ? "text-muted" : ""}`}>{mark.label}</span>
+                {mark.sub && <span className="block text-[13px] text-muted">{mark.sub}</span>}
+                {mark.state === "locked" && <span className="sr-only">Not reached yet</span>}
               </span>
-            </motion.li>
+            </m.li>
           ))}
-        </motion.ol>
+        </m.ol>
       </div>
 
       <div className="mt-auto pt-6">
         {step === "confirm" ? (
-          <motion.section
+          <m.section
             aria-live="polite"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
@@ -184,7 +185,7 @@ export function Today({ charities, defaultId }: Props) {
             >
               Not yet
             </button>
-          </motion.section>
+          </m.section>
         ) : info.givenToday ? (
           <section>
             <p className="text-[17px] font-bold">You gave today.</p>
@@ -241,40 +242,40 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
   }, [count, info.count, reduce]);
 
   return (
-    <motion.main
+    <m.main
       variants={staggered(0.1)}
       initial="hidden"
       animate="show"
       className="flex flex-1 flex-col bg-flame-deep px-6 pt-14 pb-7 text-white sm:rounded-[32px]"
     >
-      <motion.h1 ref={title} tabIndex={-1} variants={rise} className="flex items-center gap-2 text-lg font-bold outline-none">
+      <m.h1 ref={title} tabIndex={-1} variants={rise} className="flex items-center gap-2 text-lg font-bold outline-none">
         <Crescent white /> {info.count === 1 ? "Your streak has started" : "You kept it going"}
-      </motion.h1>
+      </m.h1>
       <p className="mt-4 text-[min(280px,62vw)] leading-[0.82] font-extrabold tracking-[-0.04em] tabular-nums [font-stretch:75%]">
-        <motion.span aria-hidden="true">{shown}</motion.span>
+        <m.span aria-hidden="true">{shown}</m.span>
         <span className="sr-only">{info.count}</span>
       </p>
-      <motion.p variants={rise} className="mt-2 text-[26px] font-bold">{info.count === 1 ? "day" : "days"} in a row</motion.p>
-      <motion.p variants={rise} className="mt-5 text-lg">Your ${DAILY_AMOUNT} went to {charityName}.</motion.p>
+      <m.p variants={rise} className="mt-2 text-[26px] font-bold">{info.count === 1 ? "day" : "days"} in a row</m.p>
+      <m.p variants={rise} className="mt-5 text-lg">Your ${DAILY_AMOUNT} went to {charityName}.</m.p>
 
       {next && (
-        <motion.div variants={rise} className="mt-7">
+        <m.div variants={rise} className="mt-7">
           <div className="mb-2.5 flex justify-between text-[15px] font-bold">
             <span>Next mark: {next.days} days</span>
             <span>{next.left} to go</span>
           </div>
           <div className="h-3.5 overflow-hidden rounded-full bg-flame-dark" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} aria-label={`Progress to ${next.days} days`}>
-            <motion.div
+            <m.div
               className="h-3.5 w-full rounded-full bg-white"
               initial={{ x: "-100%" }}
               animate={{ x: `${progress - 100}%` }}
               transition={{ duration: 0.5, delay: 0.5, ease: EASE }}
             />
           </div>
-        </motion.div>
+        </m.div>
       )}
 
-      <motion.div variants={rise} className="mt-6 flex gap-8">
+      <m.div variants={rise} className="mt-6 flex gap-8">
         <div>
           <p className="text-[40px] leading-none font-extrabold [font-stretch:75%]">${monthTotal}</p>
           <p className="mt-1 text-sm">{monthName}</p>
@@ -283,9 +284,9 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
           <p className="text-[40px] leading-none font-extrabold [font-stretch:75%]">${(DAILY_AMOUNT * 365).toLocaleString("en-US")}</p>
           <p className="mt-1 text-sm">a year at this pace</p>
         </div>
-      </motion.div>
+      </m.div>
 
-      <motion.div variants={rise} className="mt-auto pt-8">
+      <m.div variants={rise} className="mt-auto pt-8">
         <p className="mb-3.5 text-center text-sm">Only you can see your streak.</p>
         <button
           type="button"
@@ -294,8 +295,8 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
         >
           Done
         </button>
-      </motion.div>
-    </motion.main>
+      </m.div>
+    </m.main>
   );
 }
 

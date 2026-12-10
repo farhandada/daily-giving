@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import { DAILY_AMOUNT } from "@/lib/streak";
 import { rise, staggered } from "@/lib/motion";
 
@@ -13,35 +13,35 @@ const STEPS = [
 
 export function Welcome({ onStart }: { onStart: () => void }) {
   return (
-    <motion.main
+    <m.main
       variants={staggered(0.08)}
       initial="hidden"
       animate="show"
       className="flex flex-1 flex-col px-6 pt-12 pb-7"
     >
-      <motion.p variants={rise} className="text-flame-deep">
+      <m.p variants={rise} className="text-flame-deep">
         <span className="block text-[120px] leading-[0.82] font-extrabold tracking-[-0.03em] [font-stretch:75%]">
           ${DAILY_AMOUNT}
         </span>
         <span className="mt-1 block text-[22px] font-bold text-ink">a day</span>
-      </motion.p>
+      </m.p>
 
-      <motion.h1 variants={rise} className="mt-8 text-[30px] leading-[1.1] font-extrabold tracking-[-0.01em]">
+      <m.h1 variants={rise} className="mt-8 text-[30px] leading-[1.1] font-extrabold tracking-[-0.01em]">
         Build a daily giving habit, one small gift at a time.
-      </motion.h1>
+      </m.h1>
 
       <ol className="mt-8 space-y-5">
         {STEPS.map((s, i) => (
-          <motion.li key={i} variants={rise} className="flex gap-4">
+          <m.li key={i} variants={rise} className="flex gap-4">
             <span aria-hidden="true" className="w-5 shrink-0 text-[22px] leading-none font-extrabold text-flame-deep [font-stretch:75%]">
               {i + 1}
             </span>
             <span className="text-base leading-snug">{s}</span>
-          </motion.li>
+          </m.li>
         ))}
       </ol>
 
-      <motion.div variants={rise} className="mt-auto pt-10">
+      <m.div variants={rise} className="mt-auto pt-10">
         <p className="mb-3.5 text-center text-sm text-muted">Saved on this phone. No account needed.</p>
         <button
           type="button"
@@ -55,7 +55,7 @@ export function Welcome({ onStart }: { onStart: () => void }) {
             How we grade charities
           </Link>
         </p>
-      </motion.div>
-    </motion.main>
+      </m.div>
+    </m.main>
   );
 }
