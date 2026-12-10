@@ -4,7 +4,7 @@
 
 **How to edit:** strike any row you want out, and name any charity you want added. The cause tags drive search matching, so fix any that look wrong.
 
-**Still to fill in for each charity (next step):** its own donation page and, if it publishes one, its zakat policy page. Both will come from the charity's own website.
+**Done since the first draft:** donation pages and zakat statements are now checked on each charity's own site (`docs/research-findings.md`). Five need a human check: Islamic Relief USA, Mercy-USA, Muslim Aid America, UNICEF USA, KinderUSA.
 
 **One thing to decide about the grade:** some charities receive most of their gifts as donated goods (medicines, food, supplies), valued at market price on the return. That can push their programs share up. From each return's Part VIII, the charities where over 30% of contributions were non-cash are: MAP International 99%, Direct Relief 95%, Americares 95%, United Mission for Relief and Development 94%, Anera 72%, Baitulmaal 70%, Muslim Aid America 70%, ICNA Relief USA 49%, Mercy-USA 47%, SAMS Foundation 43%, Helping Hand 36%, MedGlobal 35%, Mercy Without Limits 33%. Donated goods are real aid, so my suggestion is to keep them and show the non-cash share on the charity's page, without changing the grade.
 
@@ -48,7 +48,7 @@
 | Anera | 52-0882226 | gaza, refugees, food, medical, education | 2025-05 | 95% | $170.0M |  |
 | UNICEF USA | 13-1760110 | children, emergency relief, water, medical | 2025-06 | 83% | $594.1M |  |
 | International Rescue Committee | 13-5660870 | refugees, emergency relief | 2025-09 | 87% | $1,276.2M |  |
-| Mercy Corps | 91-1148123 | emergency relief, food, water | 2025-06 | 75% | $387.1M |  |
+| Prosper Global (formerly Mercy Corps) | 91-1148123 | emergency relief, food, water | 2025-06 | 75% | $387.1M |  |
 | Save the Children | 06-0726487 | children, emergency relief, education, gaza | 2025-12 | 78% | $650.4M |  |
 | charity: water | 22-3936753 | water | 2025-09 | 75% | $88.7M | Legal name is Charity Global Inc. |
 | Water.org | 58-2060131 | water | 2025-09 | 80% | $37.1M |  |

@@ -246,8 +246,12 @@ def check(rec: dict) -> list[str]:
         problems.append("programs + management + fundraising does not equal total")
     if e["total"] is not None and rec["totalExpensesSummary"] not in (None, e["total"]):
         problems.append("Part IX total does not match Part I total expenses")
-    if not rec["fiscalYearEnd"]:
-        problems.append("no fiscal year end date")
+    if not rec["fiscalYearEnd"] or not rec["fiscalYearStart"]:
+        problems.append("no fiscal year dates")
+    else:
+        days = (date.fromisoformat(rec["fiscalYearEnd"]) - date.fromisoformat(rec["fiscalYearStart"])).days
+        if not 350 <= days <= 371:
+            problems.append(f"return covers {days} days, not a full year")
     return problems
 
 

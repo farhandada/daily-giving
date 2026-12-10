@@ -21,7 +21,8 @@
       "zakat": {
         "status": "unknown",
         "url": null,
-        "quote": null
+        "evidence": null,
+        "limit": null
       },
       "linksNeedCheck": "irusa.org blocks automated visits; check donate page and zakat policy by hand.",
       "launchgoodUrl": null,
@@ -78,7 +79,8 @@
       "zakat": {
         "status": "none_found",
         "url": null,
-        "quote": null
+        "evidence": null,
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -137,7 +139,8 @@
       "zakat": {
         "status": "policy",
         "url": "https://cdn.zakat.org/public-assets/zakat-foundation-of-america-public-zakat-policy-draft-version-1.0.pdf",
-        "quote": "Calculate your Zakat with our Zakat Calculator and review our Zakat Policy."
+        "evidence": "Calculate your Zakat with our Zakat Calculator and review our Zakat Policy.",
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -195,7 +198,8 @@
       "zakat": {
         "status": "policy",
         "url": "https://icnarelief.org/zakat/",
-        "quote": "ICNA Relief ensures that your Zakat and Zakat al-Fitr contributions reach those in need locally"
+        "evidence": "ICNA Relief ensures that your Zakat and Zakat al-Fitr contributions reach those in need locally",
+        "limit": "Zakat is used inside the US only."
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -254,7 +258,8 @@
       "zakat": {
         "status": "accepts",
         "url": "https://www1.hhrd.org/Zakat",
-        "quote": "Make donation as Zakat"
+        "evidence": "Make donation as Zakat",
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -313,7 +318,8 @@
       "zakat": {
         "status": "policy",
         "url": "https://www.pennyappealusa.org/zakat-policy/",
-        "quote": "Zakat entrusted to PA USA is treated as an act of worship."
+        "evidence": "Zakat entrusted to PA USA is treated as an act of worship.",
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -372,7 +378,8 @@
       "zakat": {
         "status": "accepts",
         "url": "https://www.unrwausa.org/give-zakat",
-        "quote": "Donations to UNRWA's cash assistance program are Zakat-certified."
+        "evidence": "Donations to UNRWA's cash assistance program are Zakat-certified.",
+        "limit": "Zakat covers its cash assistance program only."
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -430,7 +437,8 @@
       "zakat": {
         "status": "accepts",
         "url": "https://medglobal.org/zakat-calculator/",
-        "quote": "We invite you to fulfill your Zakat through MedGlobal, a Zakat-eligible charity in accordance with scholarly fatwa"
+        "evidence": "We invite you to fulfill your Zakat through MedGlobal, a Zakat-eligible charity in accordance with scholarly fatwa",
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -487,7 +495,8 @@
       "zakat": {
         "status": "none_found",
         "url": null,
-        "quote": null
+        "evidence": null,
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -545,7 +554,8 @@
       "zakat": {
         "status": "accepts",
         "url": "https://www.pcrf.net/zakat-fund",
-        "quote": "Zakat-eligible donations will be immediately used for these stated purposes"
+        "evidence": "Zakat-eligible donations will be immediately used for these stated purposes",
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -605,7 +615,8 @@
       "zakat": {
         "status": "policy",
         "url": "https://humanappealusa.org/zakat-policy",
-        "quote": "Zakat is a divinely mandated obligation upon eligible Muslims."
+        "evidence": "Zakat is a divinely mandated obligation upon eligible Muslims.",
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -664,7 +675,8 @@
       "zakat": {
         "status": "accepts",
         "url": "https://baitulmaal.org/donate/",
-        "quote": "Donations are tax-deductible and zakat-eligible"
+        "evidence": "Donations are tax-deductible and zakat-eligible",
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -723,7 +735,8 @@
       "zakat": {
         "status": "policy",
         "url": "https://www.umrelief.org/zakat-and-sadaqah/",
-        "quote": "we are committed to the ethical, transparent, and Shariah-compliant collection and distribution of Zakat."
+        "evidence": "we are committed to the ethical, transparent, and Shariah-compliant collection and distribution of Zakat.",
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -783,7 +796,8 @@
       "zakat": {
         "status": "accepts",
         "url": "https://mercyusa.org/Zakat",
-        "quote": "has been distributing your Zakat with careful integrity for more than 35 years"
+        "evidence": "has been distributing your Zakat with careful integrity for more than 35 years",
+        "limit": null
       },
       "linksNeedCheck": "Site Donate buttons point to /donate, which returns 404; no general donate page found.",
       "launchgoodUrl": null,
@@ -841,7 +855,8 @@
       "zakat": {
         "status": "accepts",
         "url": "https://www.imancentral.org/",
-        "quote": "please consider making a zakat-eligible donation to IMAN today."
+        "evidence": "please consider making a zakat-eligible donation to IMAN today.",
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -898,7 +913,8 @@
       "zakat": {
         "status": "accepts",
         "url": "https://imana.org/donate/donate-zakat/",
-        "quote": "The Zakat you entrust us with will be used for the direct support of IMANA's Medical Relief missions"
+        "evidence": "The Zakat you entrust us with will be used for the direct support of IMANA's Medical Relief missions",
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -956,7 +972,8 @@
       "zakat": {
         "status": "accepts",
         "url": "https://sams-usa.net/ramadan/zakat/",
-        "quote": "Make your Zakat donation in the USA with SAMS."
+        "evidence": "Make your Zakat donation in the USA with SAMS.",
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -1014,7 +1031,8 @@
       "zakat": {
         "status": "policy",
         "url": "https://rahmaww.org/Zakat-Policy",
-        "quote": "We ensure that Zakat funds are exclusively used for programs and projects aligned with the aforementioned categories."
+        "evidence": "We ensure that Zakat funds are exclusively used for programs and projects aligned with the aforementioned categories.",
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -1072,7 +1090,8 @@
       "zakat": {
         "status": "policy",
         "url": "https://mwl.org/",
-        "quote": "This Zakat policy sets out how Mercy Without Limits seeks to fulfil the Shariah requirements of receiving and administering"
+        "evidence": "This Zakat policy sets out how Mercy Without Limits seeks to fulfil the Shariah requirements of receiving and administering",
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -1131,7 +1150,8 @@
       "zakat": {
         "status": "policy",
         "url": "https://www.hidaya.org/about-us/zakat-policy/",
-        "quote": "Zakat is a central pillar of Islam"
+        "evidence": "Zakat is a central pillar of Islam",
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -1189,7 +1209,8 @@
       "zakat": {
         "status": "accepts",
         "url": "https://embracerelief.org/zakat",
-        "quote": "Give Your Zakat. Change a Life."
+        "evidence": "Give Your Zakat. Change a Life.",
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -1246,9 +1267,10 @@
       "website": "kinderusa.org",
       "donateUrl": "https://secure.kinderusa.org/np/clients/kinderusa/donation.jsp",
       "zakat": {
-        "status": "accepts",
+        "status": "unclear",
         "url": "https://secure.kinderusa.org/np/clients/kinderusa/donation.jsp",
-        "quote": "Zakat"
+        "evidence": "Zakat",
+        "limit": null
       },
       "linksNeedCheck": "Zakat appears only as a choice on the donation form; no zakat page or policy.",
       "launchgoodUrl": null,
@@ -1302,11 +1324,12 @@
         "water"
       ],
       "website": "mausa.org",
-      "donateUrl": "https://www.mausa.org/donate-now/",
+      "donateUrl": null,
       "zakat": {
         "status": "policy",
         "url": "https://www.mausa.org/zakat-policy",
-        "quote": "The Muslim Aid USA (MA-USA) Zakat policy defines the terms and sets out the principles, practices and procedures"
+        "evidence": "The Muslim Aid USA (MA-USA) Zakat policy defines the terms and sets out the principles, practices and procedures",
+        "limit": null
       },
       "linksNeedCheck": "Donate page loaded a payment processor key in test mode; check it takes real gifts before linking.",
       "launchgoodUrl": null,
@@ -1363,7 +1386,8 @@
       "zakat": {
         "status": "accepts",
         "url": "https://amhp.app.neoncrm.com/forms/donate",
-        "quote": "Some programs of AMHP are Zakat-eligible and must be specified when donating."
+        "evidence": "Some programs of AMHP are Zakat-eligible and must be specified when donating.",
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -1420,7 +1444,8 @@
       "zakat": {
         "status": "accepts",
         "url": "https://www.islamicscholarshipfund.org/donate",
-        "quote": "ISF qualifies for Zakat."
+        "evidence": "ISF qualifies for Zakat.",
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -1477,7 +1502,8 @@
       "zakat": {
         "status": "accepts",
         "url": "https://www.dil.org/donate-now/?give=J3D7WPDN",
-        "quote": "Give Zakat ... Give through a fully Shariah-compliant process, ensuring your contribution reaches those who need it most."
+        "evidence": "Give Zakat ... Give through a fully Shariah-compliant process, ensuring your contribution reaches those who need it most.",
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -1534,7 +1560,8 @@
       "zakat": {
         "status": "policy",
         "url": "https://www.tcfusa.org/tcf-zakat-compliance/",
-        "quote": "TCF is eligible to receive Zakat on education."
+        "evidence": "TCF is eligible to receive Zakat on education.",
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -1594,7 +1621,8 @@
       "zakat": {
         "status": "accepts",
         "url": "https://www.anera.org/how-to-help/zakat-giving/",
-        "quote": "Zakat contributions made to Anera will be restricted to food assistance and medical aid programs"
+        "evidence": "Zakat contributions made to Anera will be restricted to food assistance and medical aid programs",
+        "limit": "Zakat goes to food and medical aid only."
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -1652,7 +1680,8 @@
       "zakat": {
         "status": "accepts",
         "url": "https://www.healpalestine.org/zakat-landing/",
-        "quote": "we ensure that 100% of Zakat contributions are distributed to eligible recipients with full transparency and accountability."
+        "evidence": "we ensure that 100% of Zakat contributions are distributed to eligible recipients with full transparency and accountability.",
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -1709,9 +1738,10 @@
       "website": "unicefusa.org",
       "donateUrl": "https://www.unicefusa.org/how-help/donate",
       "zakat": {
-        "status": "accepts",
+        "status": "unclear",
         "url": "https://www.unicefusa.org/stories/your-zakat-unicef-helping-children-survive-syrian-crisis",
-        "quote": "Generous zakat donations have made a huge impact on children affected by the Syrian conflict"
+        "evidence": "Generous zakat donations have made a huge impact on children affected by the Syrian conflict",
+        "limit": null
       },
       "linksNeedCheck": "Only zakat evidence is a 2019 story; no current zakat fund.",
       "launchgoodUrl": null,
@@ -1768,7 +1798,8 @@
       "zakat": {
         "status": "accepts",
         "url": "https://www.rescue.org/zakat-fund",
-        "quote": "IRC will accept Zakat each year during Ramadan only."
+        "evidence": "IRC will accept Zakat each year during Ramadan only.",
+        "limit": "Accepts zakat during Ramadan only."
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -1826,7 +1857,8 @@
       "zakat": {
         "status": "none_found",
         "url": null,
-        "quote": null
+        "evidence": null,
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -1885,7 +1917,8 @@
       "zakat": {
         "status": "none_found",
         "url": null,
-        "quote": null
+        "evidence": null,
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -1941,7 +1974,8 @@
       "zakat": {
         "status": "none_found",
         "url": null,
-        "quote": null
+        "evidence": null,
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -1997,7 +2031,8 @@
       "zakat": {
         "status": "none_found",
         "url": null,
-        "quote": null
+        "evidence": null,
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -2055,7 +2090,8 @@
       "zakat": {
         "status": "accepts",
         "url": "https://wck.org/zakat/",
-        "quote": "our work in Gaza and the broader Middle East has been certified as Zakat-eligible"
+        "evidence": "our work in Gaza and the broader Middle East has been certified as Zakat-eligible",
+        "limit": "Zakat certified only for its Gaza and Middle East work."
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -2113,7 +2149,8 @@
       "zakat": {
         "status": "none_found",
         "url": null,
-        "quote": null
+        "evidence": null,
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -2170,7 +2207,8 @@
       "zakat": {
         "status": "none_found",
         "url": null,
-        "quote": null
+        "evidence": null,
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -2227,7 +2265,8 @@
       "zakat": {
         "status": "policy",
         "url": "https://www.givedirectly.org/zakat",
-        "quote": "We've previously delivered Zakat donations to families in Yemen."
+        "evidence": "We've previously delivered Zakat donations to families in Yemen.",
+        "limit": "Its zakat fundraiser is currently closed."
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -2283,7 +2322,8 @@
       "zakat": {
         "status": "none_found",
         "url": null,
-        "quote": null
+        "evidence": null,
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -2340,7 +2380,8 @@
       "zakat": {
         "status": "none_found",
         "url": null,
-        "quote": null
+        "evidence": null,
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -2398,7 +2439,8 @@
       "zakat": {
         "status": "none_found",
         "url": null,
-        "quote": null
+        "evidence": null,
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -2455,7 +2497,8 @@
       "zakat": {
         "status": "none_found",
         "url": null,
-        "quote": null
+        "evidence": null,
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -2512,7 +2555,8 @@
       "zakat": {
         "status": "none_found",
         "url": null,
-        "quote": null
+        "evidence": null,
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -2568,7 +2612,8 @@
       "zakat": {
         "status": "none_found",
         "url": null,
-        "quote": null
+        "evidence": null,
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,
@@ -2625,7 +2670,8 @@
       "zakat": {
         "status": "none_found",
         "url": null,
-        "quote": null
+        "evidence": null,
+        "limit": null
       },
       "linksNeedCheck": null,
       "launchgoodUrl": null,

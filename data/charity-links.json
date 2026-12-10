@@ -8,7 +8,8 @@
     "zakat": {
       "status": "none_found",
       "url": null,
-      "quote": null
+      "evidence": null,
+      "limit": null
     },
     "needsCheck": null,
     "notes": "Ways to Give page states 'Federal Identification Number (EIN) is 061008595'. Site has Donate One Time and Donate Monthly buttons. No zakat mention found. curl gets 403; read via browser.",
@@ -23,7 +24,8 @@
     "zakat": {
       "status": "none_found",
       "url": null,
-      "quote": null
+      "evidence": null,
+      "limit": null
     },
     "needsCheck": null,
     "notes": "Donation page offers 'Make this a recurring payment' for card gifts. EIN not printed on homepage, donation page or CharityStatus.aspx (which says it is a registered US charity without a number). No zakat mention found.",
@@ -38,7 +40,8 @@
     "zakat": {
       "status": "accepts",
       "url": "https://amhp.app.neoncrm.com/forms/donate",
-      "quote": "Some programs of AMHP are Zakat-eligible and must be specified when donating."
+      "evidence": "Some programs of AMHP are Zakat-eligible and must be specified when donating.",
+      "limit": null
     },
     "needsCheck": null,
     "notes": "amhp.us home shows 'Tax ID: 71-1013651'. Zakat statement is on the official Neon CRM donate form (not on amhp.us itself), which also asks 'Is this a Zakat donation?'. No zakat policy document found; which programs are eligible is not stated.",
@@ -53,7 +56,8 @@
     "zakat": {
       "status": "accepts",
       "url": "https://www.anera.org/how-to-help/zakat-giving/",
-      "quote": "Zakat contributions made to Anera will be restricted to food assistance and medical aid programs"
+      "evidence": "Zakat contributions made to Anera will be restricted to food assistance and medical aid programs",
+      "limit": "Zakat goes to food and medical aid only."
     },
     "needsCheck": null,
     "notes": "anera.org shows 'tax-ID number 52-0882226' (also on the support.anera.org form). Give Once / Give Monthly on form; monthly page https://support.anera.org/donate/give-monthly. Zakat form: https://support.anera.org/donate/zakat-general. No standalone zakat policy document; explainer at https://www.anera.org/blog/what-is-zakat/.",
@@ -68,7 +72,8 @@
     "zakat": {
       "status": "accepts",
       "url": "https://baitulmaal.org/donate/",
-      "quote": "Donations are tax-deductible and zakat-eligible"
+      "evidence": "Donations are tax-deductible and zakat-eligible",
+      "limit": null
     },
     "needsCheck": null,
     "notes": "Donate page shows 'EIN: 20-0942434' and a 'Help Where Most Needed' option plus 'Pay Zakat ul-Maal (2.5%)'. Recurring is offered for orphan sponsorship (monthly) and 'Automated Friday Giving'; no general monthly toggle seen. No zakat policy document found (only a zakat calculator and /zakat-campaign page).",
@@ -83,7 +88,8 @@
     "zakat": {
       "status": "none_found",
       "url": null,
-      "quote": null
+      "evidence": null,
+      "limit": null
     },
     "needsCheck": null,
     "notes": "EIN 13-1685039 on homepage. 'Donate Online' link from Ways to Give page (tracking params removed). Monthly: https://www.care.org/get-involved/ways-to-give/partners-for-change/. Site search for zakat returned nothing.",
@@ -98,7 +104,8 @@
     "zakat": {
       "status": "none_found",
       "url": null,
-      "quote": null
+      "evidence": null,
+      "limit": null
     },
     "needsCheck": null,
     "notes": "Footer: 'EIN: 22-3936753'. Monthly = The Spring (charitywater.org/donate/the-spring). charitywater.org/mytennights mentions 'Schedule your Zakat and Sadaqah' but that giving runs through the third-party MyTenNights platform (processed by Mercy Missions UK); charity: water itself makes no zakat-eligibility statement.",
@@ -113,7 +120,8 @@
     "zakat": {
       "status": "accepts",
       "url": "https://www.dil.org/donate-now/?give=J3D7WPDN",
-      "quote": "Give Zakat ... Give through a fully Shariah-compliant process, ensuring your contribution reaches those who need it most."
+      "evidence": "Give Zakat ... Give through a fully Shariah-compliant process, ensuring your contribution reaches those who need it most.",
+      "limit": null
     },
     "needsCheck": null,
     "notes": "Footer: 'Federal Tax ID: 33-0843213'. Donate page shows one-time amounts; no monthly/recurring text found (only payroll giving). Zakat is a section on the donate page; no standalone zakat policy found (dil.org/zakat/ is 404).",
@@ -128,7 +136,8 @@
     "zakat": {
       "status": "none_found",
       "url": null,
-      "quote": null
+      "evidence": null,
+      "limit": null
     },
     "needsCheck": null,
     "notes": "Footer: 'EIN: 95-1831116' linked to IRS determination letter. Homepage 'Donate Monthly' links to donate.directrelief.org/give/647931/#!/donation/checkout?recurring=1. Checkout form itself returned 403 to fetcher; not loaded.",
@@ -143,7 +152,8 @@
     "zakat": {
       "status": "none_found",
       "url": null,
-      "quote": null
+      "evidence": null,
+      "limit": null
     },
     "needsCheck": null,
     "notes": "Donate page: 'EIN: 35-242-6718' (matches 35-2426718, odd formatting). Form has One-Time/Monthly toggle (seen in screenshot).",
@@ -158,7 +168,8 @@
     "zakat": {
       "status": "accepts",
       "url": "https://embracerelief.org/zakat",
-      "quote": "Give Your Zakat. Change a Life."
+      "evidence": "Give Your Zakat. Change a Life.",
+      "limit": null
     },
     "needsCheck": null,
     "notes": "EIN 26-2393075 appears only in the homepage structured data (taxID), not in visible text. Donate page: 'Give where it is needed most', one-time plus 'Start monthly giving'. Policies page lists conflict-of-interest, whistleblower etc. but no zakat policy.",
@@ -173,7 +184,8 @@
     "zakat": {
       "status": "policy",
       "url": "https://www.givedirectly.org/zakat",
-      "quote": "We've previously delivered Zakat donations to families in Yemen."
+      "evidence": "We've previously delivered Zakat donations to families in Yemen.",
+      "limit": "Its zakat fundraiser is currently closed."
     },
     "needsCheck": null,
     "notes": "Footer: 'Tax EIN: 27-1661997'. Zakat policy PDF (Amanah Advisors certification): https://donate.givedirectly.org/uploads/pages/imported/2026/02/GiveDirectly-Zakat-Policy-1.pdf (text not extractable here). Zakat fundraiser is currently CLOSED ('Our Zakat fundraiser is closed, but you can give Sadaqah'); zakat is seasonal.",
@@ -188,7 +200,8 @@
     "zakat": {
       "status": "accepts",
       "url": "https://www.healpalestine.org/zakat-landing/",
-      "quote": "we ensure that 100% of Zakat contributions are distributed to eligible recipients with full transparency and accountability."
+      "evidence": "we ensure that 100% of Zakat contributions are distributed to eligible recipients with full transparency and accountability.",
+      "limit": null
     },
     "needsCheck": null,
     "notes": "EIN 88-2454707 on donate and zakat pages. Domain not on filing; confirmed by EIN. Zakat page explains the eight categories and dedicated zakat funds but is a landing page, not a policy document, so classed 'accepts'. Donate page: 'Give once, or make it monthly.'",
@@ -203,7 +216,8 @@
     "zakat": {
       "status": "accepts",
       "url": "https://www1.hhrd.org/Zakat",
-      "quote": "Make donation as Zakat"
+      "evidence": "Make donation as Zakat",
+      "limit": null
     },
     "needsCheck": null,
     "notes": "EIN 31-1628040 printed on the Zakat page. Donate page lets each project be given as General, Sadaqa or Zakat and has 'DONATE MONTHLY'. Policy and Governance page has refund policy, CEO pledge and vetting PDFs but no zakat policy document. curl/WebFetch get 403; read via browser.",
@@ -218,7 +232,8 @@
     "zakat": {
       "status": "policy",
       "url": "https://www.hidaya.org/about-us/zakat-policy/",
-      "quote": "Zakat is a central pillar of Islam"
+      "evidence": "Zakat is a central pillar of Islam",
+      "limit": null
     },
     "needsCheck": null,
     "notes": "Home page shows 'Tax ID 77-0502583'. Donation site has a 'General Donation' category and supports daily/weekly/monthly/quarterly/yearly recurring (per https://www.hidaya.org/donation-page/automatic-recurring-donation/). Zakat donate form: https://donation.hidaya.org/donation.aspx?projectId=40. Page is titled 'Zakat Policy' and explains how Hidaya receives, records and distributes zakat.",
@@ -233,7 +248,8 @@
     "zakat": {
       "status": "none_found",
       "url": null,
-      "quote": null
+      "evidence": null,
+      "limit": null
     },
     "needsCheck": null,
     "notes": "Main 'Donate Now' link; currently resolves to a seasonal matching campaign ('DOUBLE Your Gift...', page/FUNQYNYSUMN) with Give once/Monthly toggle, so the URL target may change. EIN not printed on homepage or More Ways to Give page (appears only inside Charity Navigator/Candid link URLs). Homepage also links a dev domain (giving.helenkelle4dev.wpengine.com), ignore it.",
@@ -248,10 +264,11 @@
     "zakat": {
       "status": "policy",
       "url": "https://humanappealusa.org/zakat-policy",
-      "quote": "Zakat is a divinely mandated obligation upon eligible Muslims."
+      "evidence": "Zakat is a divinely mandated obligation upon eligible Muslims.",
+      "limit": null
     },
     "needsCheck": null,
-    "notes": "Footer Tax ID 87-2410117. Donate page includes a 'Where Most Needed Fund' with Monthly/One Time. A 2026 policy PDF is also linked: https://humanappealusa.org/media/oyzmhwzw/2026-updated-ha-zakat-policy.pdf (via search; says up to 12.5% of zakat may cover admin costs, not personally verified).",
+    "notes": "Footer Tax ID 87-2410117. Donate page includes a 'Where Most Needed Fund' with Monthly/One Time. A 2026 zakat policy PDF is also linked: https://humanappealusa.org/media/oyzmhwzw/2026-updated-ha-zakat-policy.pdf (not read yet).",
     "checkedOn": "2026-12-10"
   },
   "icna-relief": {
@@ -263,7 +280,8 @@
     "zakat": {
       "status": "policy",
       "url": "https://icnarelief.org/zakat/",
-      "quote": "ICNA Relief ensures that your Zakat and Zakat al-Fitr contributions reach those in need locally"
+      "evidence": "ICNA Relief ensures that your Zakat and Zakat al-Fitr contributions reach those in need locally",
+      "limit": "Zakat is used inside the US only."
     },
     "needsCheck": null,
     "notes": "Footer shows 'Tax ID# 04-3810161'. /donate/ is a ways-to-give hub; its 'General Donations' CharityStack form (elementID cef594d7-b2ac-445a-a799-a770d37b8a72) says unrestricted gifts go 'where the need is most urgent', offers Once/Repeat monthly, and a fund choice of General/Sadaqa/Zakat. Zakat policy document listed as 'Zakat Policy' on https://icnarelief.org/policies/ linking https://icnarelief.org/wp-content/uploads/2026/04/Zakat-Policy-ICNA-Relief-USA.docx (a .docx download, not opened). Zakat page says zakat is used within the United States.",
@@ -278,7 +296,8 @@
     "zakat": {
       "status": "accepts",
       "url": "https://www.imancentral.org/",
-      "quote": "please consider making a zakat-eligible donation to IMAN today."
+      "evidence": "please consider making a zakat-eligible donation to IMAN today.",
+      "limit": null
     },
     "needsCheck": null,
     "notes": "Donate page has separate Chicago and Atlanta forms; Chicago Qgiv form offers One Time / 'Recurring (IMAN Sustainer)' and an 'Annual Fund' (unrestricted) designation. Zakat line is on the homepage, not the donate page. No zakat policy found. EIN not printed on pages checked.",
@@ -293,7 +312,8 @@
     "zakat": {
       "status": "accepts",
       "url": "https://imana.org/donate/donate-zakat/",
-      "quote": "The Zakat you entrust us with will be used for the direct support of IMANA's Medical Relief missions"
+      "evidence": "The Zakat you entrust us with will be used for the direct support of IMANA's Medical Relief missions",
+      "limit": null
     },
     "needsCheck": null,
     "notes": "Shows 'Tax ID: #36-4166125'. Donate page is a cause picker (Zakat, Sadaqah, IMANA Fund, Endowment, country programs); no explicit 'most needed' fund, IMANA Fund is the closest general option. Monthly giving via https://imana.org/monthly-giving/. No zakat policy document found.",
@@ -308,7 +328,8 @@
     "zakat": {
       "status": "none_found",
       "url": null,
-      "quote": null
+      "evidence": null,
+      "limit": null
     },
     "needsCheck": null,
     "notes": "Homepage: 'International Medical Corps' tax identification number is 95-3949646.' Monthly: https://intlmedcorps.donorsupport.co/page/Sustainer&appeal=DPHGNZZZZ . appeal= codes are tracking codes; footer uses appeal=DPHFBZZZZ.",
@@ -323,7 +344,8 @@
     "zakat": {
       "status": "accepts",
       "url": "https://www.rescue.org/zakat-fund",
-      "quote": "IRC will accept Zakat each year during Ramadan only."
+      "evidence": "IRC will accept Zakat each year during Ramadan only.",
+      "limit": "Accepts zakat during Ramadan only."
     },
     "needsCheck": null,
     "notes": "Footer: 'EIN number 13-5660870'. General donate form says 'support where it is needed most', currently framed as a matching campaign. Zakat fund is seasonal (Ramadan only; page says live again Ramadan 2027) and links a fatwa (https://www.rescue.org/irc-document/irc-zakat-fund-fatwa), not a policy document. FAQ: https://www.rescue.org/page/rescue-zakat-fund-frequently-asked-questions.",
@@ -338,7 +360,8 @@
     "zakat": {
       "status": "unknown",
       "url": null,
-      "quote": null
+      "evidence": null,
+      "limit": null
     },
     "needsCheck": "irusa.org blocks automated visits; check donate page and zakat policy by hand.",
     "notes": "UNVERIFIED. Every irusa.org URL (home, /zakat/, /zakat-policy/, PDFs) returned HTTP 410 from Cloudflare to curl, WebFetch and the built-in browser on 2026-12-10, so nothing could be read on the site. Search index lists a published policy at https://irusa.org/zakat-policy/ (likely zakat_status=policy) but it was not confirmed on the page. Retry from another network or by hand.",
@@ -353,7 +376,8 @@
     "zakat": {
       "status": "accepts",
       "url": "https://www.islamicscholarshipfund.org/donate",
-      "quote": "ISF qualifies for Zakat."
+      "evidence": "ISF qualifies for Zakat.",
+      "limit": null
     },
     "needsCheck": null,
     "notes": "EIN 20-8540050 on donate page. Only a one-line statement on the donate page; no zakat page or policy found (/zakat returned nothing). Not to be confused with SeekersGuidance's 'Islamic Scholars Fund', which shows up in searches.",
@@ -366,9 +390,10 @@
     "donatePlatform": "Own subdomain secure.kinderusa.org (hosted form, vendor not confirmed)",
     "recurringOption": "yes",
     "zakat": {
-      "status": "accepts",
+      "status": "unclear",
       "url": "https://secure.kinderusa.org/np/clients/kinderusa/donation.jsp",
-      "quote": "Zakat"
+      "evidence": "Zakat",
+      "limit": null
     },
     "needsCheck": "Zakat appears only as a choice on the donation form; no zakat page or policy.",
     "notes": "Footer: 'EIN number: 75-2999028'. Weak zakat evidence: 'Zakat' is only a designation option on the donation form (alongside 'Where Needed Most'); no zakat page, statement or policy found on kinderusa.org, FAQ does not mention zakat. Treat as accepts-by-designation only. Form offers 'Give Monthly'.",
@@ -383,7 +408,8 @@
     "zakat": {
       "status": "none_found",
       "url": null,
-      "quote": null
+      "evidence": null,
+      "limit": null
     },
     "needsCheck": null,
     "notes": "EIN 36-2586390 on homepage. Monthly form: https://www.map.org/?form=FUNXTYPZLDF. Site search for 'zakat' returned 0 results. Faith-based (Christian) org. map.org.uk (Medical Aid for Palestinians) is a different charity that does take zakat; do not confuse.",
@@ -398,7 +424,8 @@
     "zakat": {
       "status": "accepts",
       "url": "https://medglobal.org/zakat-calculator/",
-      "quote": "We invite you to fulfill your Zakat through MedGlobal, a Zakat-eligible charity in accordance with scholarly fatwa"
+      "evidence": "We invite you to fulfill your Zakat through MedGlobal, a Zakat-eligible charity in accordance with scholarly fatwa",
+      "limit": null
     },
     "needsCheck": null,
     "notes": "EIN 82-2517347 not found on medglobal.org home, /donate/, /financials-reports/, or the Donorbox page; domain matched by name only (site says 'Registered 501(c)3 Nonprofit'). Landing page on own domain: https://medglobal.org/donate/. No zakat policy document found; no zakat-specific form.",
@@ -413,7 +440,8 @@
     "zakat": {
       "status": "none_found",
       "url": null,
-      "quote": null
+      "evidence": null,
+      "limit": null
     },
     "needsCheck": null,
     "notes": "NAME/DOMAIN CHANGE: mercycorps.org now 301-redirects to prosperglobal.org. Site says 'Mercy Corps is now Prosper Global. New name. Same organization.' and 'Prosper Global is a 501(c)(3) Tax ID # 91-1148123' (matches EIN). Monthly: https://www.prosperglobal.org/donate/become-monthly-giver. No zakat mention found on home/donate pages or via search.",
@@ -428,7 +456,8 @@
     "zakat": {
       "status": "accepts",
       "url": "https://mercyusa.org/Zakat",
-      "quote": "has been distributing your Zakat with careful integrity for more than 35 years"
+      "evidence": "has been distributing your Zakat with careful integrity for more than 35 years",
+      "limit": null
     },
     "needsCheck": "Site Donate buttons point to /donate, which returns 404; no general donate page found.",
     "notes": "No general/most-needed donate page found. mercyusa.org/donate is 404 even though site pages link to it. Homepage 'Donate Now' has no link. Candidates: zakat form https://mercyusa.org/zakat/?form=FUNWFQHHUPM ; https://mercyusa.org/EOY-2025-General (titled General but its buttons open a Yemen food aid form ?form=FUNFKQJEKYJ). No zakat policy document found. EIN not seen on homepage or /financial-information.",
@@ -443,7 +472,8 @@
     "zakat": {
       "status": "policy",
       "url": "https://mwl.org/",
-      "quote": "This Zakat policy sets out how Mercy Without Limits seeks to fulfil the Shariah requirements of receiving and administering"
+      "evidence": "This Zakat policy sets out how Mercy Without Limits seeks to fulfil the Shariah requirements of receiving and administering",
+      "limit": null
     },
     "needsCheck": null,
     "notes": "Filing website mwlimits.org 301-redirects to mwl.org (note: mwl.org is not the Muslim World League here; footer reads 'Mercy Without Limits Inc.' and 'Tax ID: 45-5297608'). The donation form with One Time/Monthly and 'Where Most Needed' is on the homepage; header 'Donate' goes to a project list (https://mwl.org/projects/). Zakat policy text is embedded on the homepage under 'ZAKAT POLICY'; no standalone policy URL (/zakat-policy/ is 404).",
@@ -458,7 +488,8 @@
     "zakat": {
       "status": "none_found",
       "url": null,
-      "quote": null
+      "evidence": null,
+      "limit": null
     },
     "needsCheck": null,
     "notes": "EIN 13-3433452 on donate page. Homepage links a monthly version (?recurring=12). No zakat page found on the US site; MSF Canada (doctorswithoutborders.ca) and MSF Switzerland (msf.ch) do accept zakat, but those are separate entities, not this EIN.",
@@ -467,17 +498,19 @@
   "muslim-aid-america": {
     "officialDomain": "mausa.org",
     "einSeenOnSite": true,
-    "donateUrl": "https://www.mausa.org/donate-now/",
+    "donateUrl": null,
     "donatePlatform": "own site (Stripe)",
     "recurringOption": "yes",
     "zakat": {
       "status": "policy",
       "url": "https://www.mausa.org/zakat-policy",
-      "quote": "The Muslim Aid USA (MA-USA) Zakat policy defines the terms and sets out the principles, practices and procedures"
+      "evidence": "The Muslim Aid USA (MA-USA) Zakat policy defines the terms and sets out the principles, practices and procedures",
+      "limit": null
     },
     "needsCheck": "Donate page loaded a payment processor key in test mode; check it takes real gifts before linking.",
     "notes": "Site calls itself 'Muslim Aid USA'; footer 'Tax ID # 46-2504422' matches the filing. Donate-now page is a list of appeals with ONE-OFF/Monthly; 'Where needed most' appears as a fund type. SURPRISING: the donate page loads Stripe with a pk_test_ (test-mode) publishable key, and several appeals show the identical '$847,320 raised, 85% of $1M goal' counter, which looks like placeholder content. Worth a human check before linking.",
-    "checkedOn": "2026-12-10"
+    "checkedOn": "2026-12-10",
+    "donateUrlUnverified": "https://www.mausa.org/donate-now/"
   },
   "pcrf": {
     "officialDomain": "pcrf.net",
@@ -488,7 +521,8 @@
     "zakat": {
       "status": "accepts",
       "url": "https://www.pcrf.net/zakat-fund",
-      "quote": "Zakat-eligible donations will be immediately used for these stated purposes"
+      "evidence": "Zakat-eligible donations will be immediately used for these stated purposes",
+      "limit": null
     },
     "needsCheck": null,
     "notes": "pcrf.net/donate is an appeal chooser; its 'PCRF General Fund' link (campaigns/342) renders as a peer-to-peer page titled 'The PCRF Missions and Projects', no recurring option seen. Zakat Fund page says zakat gifts are used under guidance of a Dar Al Iftaa letter (no standalone policy document found); zakat donate link pcrf1.app.neoncrm.com/campaigns/1953. EIN not shown on site pages checked (only 990 PDFs at pcrf.net/pcrf-financials).",
@@ -503,7 +537,8 @@
     "zakat": {
       "status": "policy",
       "url": "https://www.pennyappealusa.org/zakat-policy/",
-      "quote": "Zakat entrusted to PA USA is treated as an act of worship."
+      "evidence": "Zakat entrusted to PA USA is treated as an act of worship.",
+      "limit": null
     },
     "needsCheck": null,
     "notes": "Footer: 'Tax-ID/EIN #: 47-5165837'. Donate page has a 'Where Most Needed' appeal with one-time/monthly toggle. Zakat donation page: https://www.pennyappealusa.org/zakat/",
@@ -518,7 +553,8 @@
     "zakat": {
       "status": "none_found",
       "url": null,
-      "quote": null
+      "evidence": null,
+      "limit": null
     },
     "needsCheck": null,
     "notes": "Footer: '501(c)(3) nonprofit · EIN 04-3567502'. https://www.pih.org/donate is a ways-to-give page; the Donate Now button opens the Fundraise Up form (Give once / Monthly). https://www.pih.org/pages/donate/give-today returns 404. No zakat mention found.",
@@ -533,7 +569,8 @@
     "zakat": {
       "status": "policy",
       "url": "https://rahmaww.org/Zakat-Policy",
-      "quote": "We ensure that Zakat funds are exclusively used for programs and projects aligned with the aforementioned categories."
+      "evidence": "We ensure that Zakat funds are exclusively used for programs and projects aligned with the aforementioned categories.",
+      "limit": null
     },
     "needsCheck": null,
     "notes": "Donate form has One-time/Monthly toggle; sector 'Greatest needs'. Footer address Beverly Hills, MI matches IRS listing for EIN 47-1304361 (per third-party directories), but EIN not printed on site pages checked. Zakat donate: https://rahmaww.org/Donate/Zakat",
@@ -548,7 +585,8 @@
     "zakat": {
       "status": "none_found",
       "url": null,
-      "quote": null
+      "evidence": null,
+      "limit": null
     },
     "needsCheck": null,
     "notes": "EIN seen on https://www.redcross.org/faq.html ('Tax ID: 53-0196605'). Donate form defaults to 'Where It Is Needed Most' and has a Monthly option; https://www.redcross.org/donate/where-it-is-needed-most.html also exists. Site blocks WebFetch (403); read via browser. No zakat mention (British Red Cross has a zakat page, but that is a different organization).",
@@ -563,7 +601,8 @@
     "zakat": {
       "status": "accepts",
       "url": "https://sams-usa.net/ramadan/zakat/",
-      "quote": "Make your Zakat donation in the USA with SAMS."
+      "evidence": "Make your Zakat donation in the USA with SAMS.",
+      "limit": null
     },
     "needsCheck": null,
     "notes": "EIN 16-1717058 on donate page. Separate monthly page at https://sams-usa.net/monthly-giving/. Zakat page lists asnaf categories but no standalone policy document found.",
@@ -578,7 +617,8 @@
     "zakat": {
       "status": "none_found",
       "url": null,
-      "quote": null
+      "evidence": null,
+      "limit": null
     },
     "needsCheck": null,
     "notes": "EIN 06-0726487 on donate form. The old US zakat page (/us/charity-stories/zakat-sadaqah-giving) now redirects to a Ramadan Sadaqah page; the US site invites Sadaqah, not zakat. Save the Children UK has a zakat policy, but that is a separate entity. curl gets 403; read via browser.",
@@ -593,7 +633,8 @@
     "zakat": {
       "status": "policy",
       "url": "https://www.tcfusa.org/tcf-zakat-compliance/",
-      "quote": "TCF is eligible to receive Zakat on education."
+      "evidence": "TCF is eligible to receive Zakat on education.",
+      "limit": null
     },
     "needsCheck": null,
     "notes": "About section: '(Federal Tax ID #41-2046295)'. Donation form says gifts support 'TCF's general education fund' with designations General/Zakat/Sadqah/Fitrana, Give Once/Monthly. Header Donate button goes to a girls-education campaign page instead. Zakat page is a compliance statement (wakala model) with a compliance certificate PDF: https://www.tcfusa.org/wp-content/uploads/2026/10/TCF-Annual-Report-Zakat-2026-27.pdf. Zakat giving page: https://www.tcfusa.org/zakat/.",
@@ -608,7 +649,8 @@
     "zakat": {
       "status": "policy",
       "url": "https://www.umrelief.org/zakat-and-sadaqah/",
-      "quote": "we are committed to the ethical, transparent, and Shariah-compliant collection and distribution of Zakat."
+      "evidence": "we are committed to the ethical, transparent, and Shariah-compliant collection and distribution of Zakat.",
+      "limit": null
     },
     "needsCheck": null,
     "notes": "EIN 27-3175543 printed on the zakat page and homepage. The site's Donate button opens a Fundraise Up form, default designation 'Where Needed Most', with Give once / Monthly. The policy is a section titled 'UMR Zakat Policy' on the zakat page, not a separate PDF.",
@@ -621,9 +663,10 @@
     "donatePlatform": "Own site; Donate Now opens a Fundraise Up-style overlay (?form=donate); monthly ?form=FUNMQCUVJVT",
     "recurringOption": "yes",
     "zakat": {
-      "status": "accepts",
+      "status": "unclear",
       "url": "https://www.unicefusa.org/stories/your-zakat-unicef-helping-children-survive-syrian-crisis",
-      "quote": "Generous zakat donations have made a huge impact on children affected by the Syrian conflict"
+      "evidence": "Generous zakat donations have made a huge impact on children affected by the Syrian conflict",
+      "limit": null
     },
     "needsCheck": "Only zakat evidence is a 2019 story; no current zakat fund.",
     "notes": "Donate page: 'Our Federal Identification Number: 13-1760110'. Zakat evidence is a 2019 story only; no current zakat policy or zakat fund page found, and the donate page does not mention zakat. Treat as weak/dated. Site blocks WebFetch (403); read via browser. Monthly page: https://www.unicefusa.org/how-help/donate/donate-monthly",
@@ -638,7 +681,8 @@
     "zakat": {
       "status": "accepts",
       "url": "https://www.unrwausa.org/give-zakat",
-      "quote": "Donations to UNRWA's cash assistance program are Zakat-certified."
+      "evidence": "Donations to UNRWA's cash assistance program are Zakat-certified.",
+      "limit": "Zakat covers its cash assistance program only."
     },
     "needsCheck": null,
     "notes": "EIN appears only inside Candid/Charity Navigator link URLs, not as printed text. Zakat page lists certification letters (National Zakat Foundation Worldwide, Jerusalem Islamic Council, Al-Azhar) but no policy document. Zakat is limited to the cash/food assistance program.",
@@ -653,7 +697,8 @@
     "zakat": {
       "status": "none_found",
       "url": null,
-      "quote": null
+      "evidence": null,
+      "limit": null
     },
     "needsCheck": null,
     "notes": "Footer: 'EIN: 58-2060131'. Monthly giving page: https://water.org/monthly-giving/. WebFetch got 403; read via browser. No zakat mention on homepage; site search found none.",
@@ -668,7 +713,8 @@
     "zakat": {
       "status": "accepts",
       "url": "https://wck.org/zakat/",
-      "quote": "our work in Gaza and the broader Middle East has been certified as Zakat-eligible"
+      "evidence": "our work in Gaza and the broader Middle East has been certified as Zakat-eligible",
+      "limit": "Zakat certified only for its Gaza and Middle East work."
     },
     "needsCheck": null,
     "notes": "wck.org footer shows EIN 27-3521132. Landing page https://wck.org/donate/; monthly form https://donate.wck.org/campaign/749394/donate. Zakat is restricted to Gaza/Middle East work (certified by Jordan's General Fatwa Office and Royal Aal al-Bayt Institute); zakat form https://donate.wck.org/campaign/749617/donate. No zakat policy document, only news posts.",
@@ -683,7 +729,8 @@
     "zakat": {
       "status": "policy",
       "url": "https://cdn.zakat.org/public-assets/zakat-foundation-of-america-public-zakat-policy-draft-version-1.0.pdf",
-      "quote": "Calculate your Zakat with our Zakat Calculator and review our Zakat Policy."
+      "evidence": "Calculate your Zakat with our Zakat Calculator and review our Zakat Policy.",
+      "limit": null
     },
     "needsCheck": null,
     "notes": "Footer: 'Tax ID 36-4476244'. Donate page titled 'General Donation' with 'Where Most Needed' and 'Zakat Fund' options; no monthly option seen on the page (may be at checkout). The 'Zakat Policy' link on the donate page points to a PDF whose filename says 'draft version 1.0'. Quote is from the donate page (link text), PDF text could not be extracted.",
