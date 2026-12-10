@@ -15,6 +15,7 @@ import {
   update,
   type Gift,
 } from "@/lib/streak";
+import { useCountUp } from "@/lib/useCountUp";
 import { TabBar } from "./TabBar";
 
 type Props = { charities: CharitySummary[]; defaultId: string };
@@ -94,21 +95,22 @@ export function Today({ charities, defaultId }: Props) {
             <path
               d={pathThrough(marks.findIndex((m) => m.state !== "done") === -1 ? marks.length : marks.findIndex((m) => m.state !== "done") + 1)}
               fill="none" stroke="var(--give)" strokeWidth="6" strokeLinecap="round"
+              pathLength={1} className="draw" style={{ ["--d" as string]: "120ms" }}
             />
           )}
         </svg>
         <ol className="relative" aria-label="Milestones">
           {marks.map((m, i) => (
-            <li key={m.key} className="absolute flex items-center gap-3" style={{ left: OFFSETS[i], top: i * ROW }}>
+            <li key={m.key} className="rise absolute flex items-center gap-3" style={{ left: OFFSETS[i], top: i * ROW, ["--d" as string]: `${i * 45}ms` }}>
               <span
-                className={`flex shrink-0 items-center justify-center rounded-full text-lg font-extrabold ${
+                className={`flex shrink-0 items-center justify-center rounded-full text-lg font-extrabold ${m.state === "next" ? "pop" : ""} ${
                   m.state === "done"
                     ? "bg-give text-white"
                     : m.state === "next"
                       ? "bg-flame-deep text-white"
                       : "border-2 border-locked-edge bg-page text-muted"
                 }`}
-                style={{ width: NODE, height: NODE }}
+                style={{ width: NODE, height: NODE, ["--d" as string]: `${i * 45 + 250}ms` }}
                 aria-hidden="true"
               >
                 {m.state === "done" ? <Check /> : m.short === "R" ? <Crescent small /> : m.short}
@@ -125,7 +127,7 @@ export function Today({ charities, defaultId }: Props) {
 
       <div className="mt-auto pt-6">
         {step === "confirm" ? (
-          <section aria-live="polite">
+          <section aria-live="polite" className="rise">
             <p className="text-[17px] font-bold">Did you give ${DAILY_AMOUNT} to {charity.name}?</p>
             <p className="mt-1 text-sm text-muted">We only count it when you say so. Only you can see your streak.</p>
             <button
@@ -180,31 +182,34 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
   const monthTotal = gifts.filter((g) => g.date.startsWith(monthPrefix)).reduce((s, g) => s + g.amount, 0);
   const monthName = now.toLocaleDateString("en-US", { month: "long" });
   const progress = next ? Math.round(((next.days - next.left) / next.days) * 100) : 100;
+  const shown = useCountUp(info.count);
+  const d = (ms: number) => ({ ["--d" as string]: `${ms}ms` });
 
   return (
     <main className="flex flex-1 flex-col bg-flame-deep px-6 pt-14 pb-7 text-white sm:rounded-[32px]">
-      <p className="flex items-center gap-2 text-lg font-bold">
+      <p className="rise flex items-center gap-2 text-lg font-bold">
         <Crescent white /> {info.count === 1 ? "Your streak has started" : "You kept it going"}
       </p>
-      <p className="mt-4 text-[min(280px,62vw)] leading-[0.82] font-extrabold tracking-[-0.04em] [font-stretch:75%]">
-        {info.count}
+      <p className="mt-4 text-[min(280px,62vw)] leading-[0.82] font-extrabold tracking-[-0.04em] tabular-nums [font-stretch:75%]">
+        <span aria-hidden="true">{shown}</span>
+        <span className="sr-only">{info.count}</span>
       </p>
-      <p className="mt-2 text-[26px] font-bold">{info.count === 1 ? "day" : "days"} in a row</p>
-      <p className="mt-5 text-lg">Your ${DAILY_AMOUNT} went to {charityName}.</p>
+      <p className="rise mt-2 text-[26px] font-bold" style={d(200)}>{info.count === 1 ? "day" : "days"} in a row</p>
+      <p className="rise mt-5 text-lg" style={d(320)}>Your ${DAILY_AMOUNT} went to {charityName}.</p>
 
       {next && (
-        <div className="mt-7">
+        <div className="rise mt-7" style={d(440)}>
           <div className="mb-2.5 flex justify-between text-[15px] font-bold">
             <span>Next mark: {next.days} days</span>
             <span>{next.left} to go</span>
           </div>
           <div className="h-3.5 overflow-hidden rounded-full bg-flame-dark" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} aria-label={`Progress to ${next.days} days`}>
-            <div className="h-3.5 rounded-full bg-white" style={{ width: `${progress}%` }} />
+            <div className="grow h-3.5 rounded-full bg-white" style={{ width: `${progress}%`, ...d(700) }} />
           </div>
         </div>
       )}
 
-      <div className="mt-6 flex gap-8">
+      <div className="rise mt-6 flex gap-8" style={d(560)}>
         <div>
           <p className="text-[40px] leading-none font-extrabold [font-stretch:75%]">${monthTotal}</p>
           <p className="mt-1 text-sm">{monthName}</p>
@@ -215,12 +220,12 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
         </div>
       </div>
 
-      <div className="mt-auto pt-8">
+      <div className="rise mt-auto pt-8" style={d(680)}>
         <p className="mb-3.5 text-center text-sm">Only you can see your streak.</p>
         <button
           type="button"
           onClick={onDone}
-          className="flex h-[60px] w-full items-center justify-center rounded-2xl bg-white text-lg font-extrabold text-ink shadow-[0_4px_0_var(--flame-dark)] active:translate-y-1 active:shadow-none"
+          className="flex h-[60px] w-full items-center justify-center rounded-2xl bg-white text-xl font-extrabold text-ink shadow-[0_4px_0_var(--flame-dark)] active:translate-y-1 active:shadow-none"
         >
           Done
         </button>
