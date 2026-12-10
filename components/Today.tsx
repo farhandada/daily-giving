@@ -113,7 +113,7 @@ export function Today({ charities, defaultId }: Props) {
     <main className="flex flex-1 flex-col px-6 pt-7 pb-1">
       <header className="flex items-start justify-between">
         <h1 ref={heading} tabIndex={-1} className="text-flame-deep outline-none">
-          <span className="block text-[88px] leading-[0.85] font-extrabold tracking-[-0.03em] [font-stretch:75%]">{info.count}</span>
+          <span className="block text-[88px] leading-[0.85] font-extrabold tracking-[-0.03em] [font-stretch:75%]">{info.count}</span>{" "}
           <span className="mt-1 block text-[17px] font-bold text-ink">{info.count === 1 ? "day" : "days"} in a row</span>
         </h1>
         <p className="mt-2 text-base font-bold">${DAILY_AMOUNT} a day</p>
