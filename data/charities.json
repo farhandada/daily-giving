@@ -44,7 +44,19 @@
         "contributions": 148989550,
         "assetsEndOfYear": 232371467,
         "liabilitiesEndOfYear": 4099558,
-        "netAssetsEndOfYear": 228271909
+        "netAssetsEndOfYear": 228271909,
+        "noncashContributions": 3538215,
+        "governmentGrants": 5151755,
+        "governance": {
+          "votingBoardMembers": 6,
+          "independentBoardMembers": 6,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -83,7 +95,19 @@
         "contributions": 2389394020,
         "assetsEndOfYear": 1292290030,
         "liabilitiesEndOfYear": 44018107,
-        "netAssetsEndOfYear": 1248271923
+        "netAssetsEndOfYear": 1248271923,
+        "noncashContributions": 2266474746,
+        "governmentGrants": null,
+        "governance": {
+          "votingBoardMembers": 16,
+          "independentBoardMembers": 16,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -124,7 +148,19 @@
         "contributions": 34864321,
         "assetsEndOfYear": 37099545,
         "liabilitiesEndOfYear": 1553127,
-        "netAssetsEndOfYear": 35546418
+        "netAssetsEndOfYear": 35546418,
+        "noncashContributions": 523908,
+        "governmentGrants": null,
+        "governance": {
+          "votingBoardMembers": 6,
+          "independentBoardMembers": 5,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -164,7 +200,19 @@
         "contributions": 57911661,
         "assetsEndOfYear": 16247270,
         "liabilitiesEndOfYear": 29941,
-        "netAssetsEndOfYear": 16217329
+        "netAssetsEndOfYear": 16217329,
+        "noncashContributions": 28090527,
+        "governmentGrants": 2284882,
+        "governance": {
+          "votingBoardMembers": 12,
+          "independentBoardMembers": 12,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -205,7 +253,19 @@
         "contributions": 88242583,
         "assetsEndOfYear": 81068924,
         "liabilitiesEndOfYear": 2638699,
-        "netAssetsEndOfYear": 78430225
+        "netAssetsEndOfYear": 78430225,
+        "noncashContributions": 31409927,
+        "governmentGrants": null,
+        "governance": {
+          "votingBoardMembers": 12,
+          "independentBoardMembers": 12,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -246,7 +306,19 @@
         "contributions": 5337934,
         "assetsEndOfYear": 4769021,
         "liabilitiesEndOfYear": 960982,
-        "netAssetsEndOfYear": 3808039
+        "netAssetsEndOfYear": 3808039,
+        "noncashContributions": 664037,
+        "governmentGrants": 316389,
+        "governance": {
+          "votingBoardMembers": 4,
+          "independentBoardMembers": 3,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -287,7 +359,19 @@
         "contributions": 51400864,
         "assetsEndOfYear": 11191043,
         "liabilitiesEndOfYear": 394593,
-        "netAssetsEndOfYear": 10796450
+        "netAssetsEndOfYear": 10796450,
+        "noncashContributions": null,
+        "governmentGrants": null,
+        "governance": {
+          "votingBoardMembers": 13,
+          "independentBoardMembers": 13,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": false
+        }
       }
     },
     {
@@ -327,7 +411,19 @@
         "contributions": 33542803,
         "assetsEndOfYear": 15657236,
         "liabilitiesEndOfYear": 1867549,
-        "netAssetsEndOfYear": 13789687
+        "netAssetsEndOfYear": 13789687,
+        "noncashContributions": 11905172,
+        "governmentGrants": null,
+        "governance": {
+          "votingBoardMembers": 15,
+          "independentBoardMembers": 15,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -366,7 +462,19 @@
         "contributions": 751694927,
         "assetsEndOfYear": 434345054,
         "liabilitiesEndOfYear": 170655094,
-        "netAssetsEndOfYear": 263689960
+        "netAssetsEndOfYear": 263689960,
+        "noncashContributions": 40444384,
+        "governmentGrants": null,
+        "governance": {
+          "votingBoardMembers": 12,
+          "independentBoardMembers": 11,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -406,7 +514,19 @@
         "contributions": 90831925,
         "assetsEndOfYear": 129883738,
         "liabilitiesEndOfYear": 6680294,
-        "netAssetsEndOfYear": 123203444
+        "netAssetsEndOfYear": 123203444,
+        "noncashContributions": 23988,
+        "governmentGrants": null,
+        "governance": {
+          "votingBoardMembers": 11,
+          "independentBoardMembers": 11,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": false,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -448,7 +568,19 @@
         "contributions": 35510010,
         "assetsEndOfYear": 14074685,
         "liabilitiesEndOfYear": 1650414,
-        "netAssetsEndOfYear": 12424271
+        "netAssetsEndOfYear": 12424271,
+        "noncashContributions": 459171,
+        "governmentGrants": null,
+        "governance": {
+          "votingBoardMembers": 6,
+          "independentBoardMembers": 6,
+          "conflictOfInterestPolicy": false,
+          "whistleblowerPolicy": false,
+          "documentRetentionPolicy": false,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -489,7 +621,19 @@
         "contributions": 75110002,
         "assetsEndOfYear": 15122789,
         "liabilitiesEndOfYear": 1752752,
-        "netAssetsEndOfYear": 13370037
+        "netAssetsEndOfYear": 13370037,
+        "noncashContributions": 52365889,
+        "governmentGrants": null,
+        "governance": {
+          "votingBoardMembers": 5,
+          "independentBoardMembers": 5,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -530,7 +674,19 @@
         "contributions": 96373801,
         "assetsEndOfYear": 1790988,
         "liabilitiesEndOfYear": 1361347,
-        "netAssetsEndOfYear": 429641
+        "netAssetsEndOfYear": 429641,
+        "noncashContributions": 90240110,
+        "governmentGrants": null,
+        "governance": {
+          "votingBoardMembers": 6,
+          "independentBoardMembers": 4,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -572,7 +728,19 @@
         "contributions": 34540948,
         "assetsEndOfYear": 3558923,
         "liabilitiesEndOfYear": 2270556,
-        "netAssetsEndOfYear": 1288367
+        "netAssetsEndOfYear": 1288367,
+        "noncashContributions": 16218089,
+        "governmentGrants": null,
+        "governance": {
+          "votingBoardMembers": 7,
+          "independentBoardMembers": 7,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -612,7 +780,19 @@
         "contributions": 14833752,
         "assetsEndOfYear": 18312708,
         "liabilitiesEndOfYear": 4096751,
-        "netAssetsEndOfYear": 14215957
+        "netAssetsEndOfYear": 14215957,
+        "noncashContributions": null,
+        "governmentGrants": 1555869,
+        "governance": {
+          "votingBoardMembers": 18,
+          "independentBoardMembers": 18,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -651,7 +831,19 @@
         "contributions": 2806494,
         "assetsEndOfYear": 8314231,
         "liabilitiesEndOfYear": 58093,
-        "netAssetsEndOfYear": 8256138
+        "netAssetsEndOfYear": 8256138,
+        "noncashContributions": null,
+        "governmentGrants": 49738,
+        "governance": {
+          "votingBoardMembers": 11,
+          "independentBoardMembers": 11,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -691,7 +883,19 @@
         "contributions": 60261313,
         "assetsEndOfYear": 32633344,
         "liabilitiesEndOfYear": 7727185,
-        "netAssetsEndOfYear": 24906159
+        "netAssetsEndOfYear": 24906159,
+        "noncashContributions": 26031585,
+        "governmentGrants": 4070585,
+        "governance": {
+          "votingBoardMembers": 11,
+          "independentBoardMembers": 11,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": false,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -731,7 +935,19 @@
         "contributions": 22488817,
         "assetsEndOfYear": 10948961,
         "liabilitiesEndOfYear": 42069,
-        "netAssetsEndOfYear": 10906892
+        "netAssetsEndOfYear": 10906892,
+        "noncashContributions": 2359472,
+        "governmentGrants": null,
+        "governance": {
+          "votingBoardMembers": 5,
+          "independentBoardMembers": 5,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": false,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -771,7 +987,19 @@
         "contributions": 33830169,
         "assetsEndOfYear": 20397042,
         "liabilitiesEndOfYear": 3062396,
-        "netAssetsEndOfYear": 17334646
+        "netAssetsEndOfYear": 17334646,
+        "noncashContributions": 11299416,
+        "governmentGrants": null,
+        "governance": {
+          "votingBoardMembers": 5,
+          "independentBoardMembers": 5,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -812,7 +1040,19 @@
         "contributions": 13947966,
         "assetsEndOfYear": 4121802,
         "liabilitiesEndOfYear": 59,
-        "netAssetsEndOfYear": 4121743
+        "netAssetsEndOfYear": 4121743,
+        "noncashContributions": 1783470,
+        "governmentGrants": null,
+        "governance": {
+          "votingBoardMembers": 5,
+          "independentBoardMembers": 4,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -852,7 +1092,19 @@
         "contributions": 4104991,
         "assetsEndOfYear": 754504,
         "liabilitiesEndOfYear": 145140,
-        "netAssetsEndOfYear": 609364
+        "netAssetsEndOfYear": 609364,
+        "noncashContributions": 676421,
+        "governmentGrants": null,
+        "governance": {
+          "votingBoardMembers": 6,
+          "independentBoardMembers": 6,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -893,7 +1145,19 @@
         "contributions": 2053166,
         "assetsEndOfYear": 2702910,
         "liabilitiesEndOfYear": 8452,
-        "netAssetsEndOfYear": 2694458
+        "netAssetsEndOfYear": 2694458,
+        "noncashContributions": 26692,
+        "governmentGrants": null,
+        "governance": {
+          "votingBoardMembers": 6,
+          "independentBoardMembers": 6,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -933,7 +1197,19 @@
         "contributions": 27465860,
         "assetsEndOfYear": 3997359,
         "liabilitiesEndOfYear": 981496,
-        "netAssetsEndOfYear": 3015863
+        "netAssetsEndOfYear": 3015863,
+        "noncashContributions": 19119403,
+        "governmentGrants": null,
+        "governance": {
+          "votingBoardMembers": 10,
+          "independentBoardMembers": 10,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -972,7 +1248,19 @@
         "contributions": 415318,
         "assetsEndOfYear": 303089,
         "liabilitiesEndOfYear": 2735,
-        "netAssetsEndOfYear": 300354
+        "netAssetsEndOfYear": 300354,
+        "noncashContributions": null,
+        "governmentGrants": null,
+        "governance": {
+          "votingBoardMembers": 5,
+          "independentBoardMembers": 0,
+          "conflictOfInterestPolicy": false,
+          "whistleblowerPolicy": false,
+          "documentRetentionPolicy": false,
+          "boardMinutesKept": false,
+          "ceoPayReviewed": false,
+          "auditedFinancials": false
+        }
       }
     },
     {
@@ -1011,7 +1299,19 @@
         "contributions": 1649733,
         "assetsEndOfYear": 3445836,
         "liabilitiesEndOfYear": 63533,
-        "netAssetsEndOfYear": 3382303
+        "netAssetsEndOfYear": 3382303,
+        "noncashContributions": null,
+        "governmentGrants": null,
+        "governance": {
+          "votingBoardMembers": 5,
+          "independentBoardMembers": 5,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": false
+        }
       }
     },
     {
@@ -1050,7 +1350,19 @@
         "contributions": 2966733,
         "assetsEndOfYear": 3552668,
         "liabilitiesEndOfYear": 27122,
-        "netAssetsEndOfYear": 3525546
+        "netAssetsEndOfYear": 3525546,
+        "noncashContributions": null,
+        "governmentGrants": null,
+        "governance": {
+          "votingBoardMembers": 9,
+          "independentBoardMembers": 9,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -1089,7 +1401,19 @@
         "contributions": 21435979,
         "assetsEndOfYear": 9144565,
         "liabilitiesEndOfYear": 380372,
-        "netAssetsEndOfYear": 8764193
+        "netAssetsEndOfYear": 8764193,
+        "noncashContributions": 453429,
+        "governmentGrants": null,
+        "governance": {
+          "votingBoardMembers": 14,
+          "independentBoardMembers": 14,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -1131,7 +1455,19 @@
         "contributions": 175331187,
         "assetsEndOfYear": 66090029,
         "liabilitiesEndOfYear": 19769312,
-        "netAssetsEndOfYear": 46320717
+        "netAssetsEndOfYear": 46320717,
+        "noncashContributions": 125629248,
+        "governmentGrants": 355670,
+        "governance": {
+          "votingBoardMembers": 33,
+          "independentBoardMembers": 33,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": false
+        }
       }
     },
     {
@@ -1171,7 +1507,19 @@
         "contributions": 19979279,
         "assetsEndOfYear": 12506983,
         "liabilitiesEndOfYear": 365991,
-        "netAssetsEndOfYear": 12140992
+        "netAssetsEndOfYear": 12140992,
+        "noncashContributions": null,
+        "governmentGrants": null,
+        "governance": {
+          "votingBoardMembers": 7,
+          "independentBoardMembers": 6,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": false,
+          "documentRetentionPolicy": false,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -1212,7 +1560,19 @@
         "contributions": 830604668,
         "assetsEndOfYear": 514509936,
         "liabilitiesEndOfYear": 72742787,
-        "netAssetsEndOfYear": 441767149
+        "netAssetsEndOfYear": 441767149,
+        "noncashContributions": 131364060,
+        "governmentGrants": null,
+        "governance": {
+          "votingBoardMembers": 18,
+          "independentBoardMembers": 17,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -1251,7 +1611,19 @@
         "contributions": 1270063152,
         "assetsEndOfYear": 696968906,
         "liabilitiesEndOfYear": 400992620,
-        "netAssetsEndOfYear": 295976286
+        "netAssetsEndOfYear": 295976286,
+        "noncashContributions": 21289639,
+        "governmentGrants": 746602240,
+        "governance": {
+          "votingBoardMembers": 36,
+          "independentBoardMembers": 35,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -1291,7 +1663,19 @@
         "contributions": 374420664,
         "assetsEndOfYear": 383273167,
         "liabilitiesEndOfYear": 291149251,
-        "netAssetsEndOfYear": 92123916
+        "netAssetsEndOfYear": 92123916,
+        "noncashContributions": 4028425,
+        "governmentGrants": 222911907,
+        "governance": {
+          "votingBoardMembers": 13,
+          "independentBoardMembers": 12,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -1332,7 +1716,19 @@
         "contributions": 605122859,
         "assetsEndOfYear": 497204330,
         "liabilitiesEndOfYear": 145580100,
-        "netAssetsEndOfYear": 351624230
+        "netAssetsEndOfYear": 351624230,
+        "noncashContributions": 33824277,
+        "governmentGrants": 204774995,
+        "governance": {
+          "votingBoardMembers": 32,
+          "independentBoardMembers": 31,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -1370,7 +1766,19 @@
         "contributions": 76932333,
         "assetsEndOfYear": 144138029,
         "liabilitiesEndOfYear": 45461941,
-        "netAssetsEndOfYear": 98676088
+        "netAssetsEndOfYear": 98676088,
+        "noncashContributions": 938153,
+        "governmentGrants": null,
+        "governance": {
+          "votingBoardMembers": 12,
+          "independentBoardMembers": 11,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -1408,7 +1816,19 @@
         "contributions": 29547531,
         "assetsEndOfYear": 49815703,
         "liabilitiesEndOfYear": 9305550,
-        "netAssetsEndOfYear": 40510153
+        "netAssetsEndOfYear": 40510153,
+        "noncashContributions": 558822,
+        "governmentGrants": null,
+        "governance": {
+          "votingBoardMembers": 16,
+          "independentBoardMembers": 15,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -1448,7 +1868,19 @@
         "contributions": 428237074,
         "assetsEndOfYear": 243177888,
         "liabilitiesEndOfYear": 40187637,
-        "netAssetsEndOfYear": 202990251
+        "netAssetsEndOfYear": 202990251,
+        "noncashContributions": 3389236,
+        "governmentGrants": null,
+        "governance": {
+          "votingBoardMembers": 6,
+          "independentBoardMembers": 6,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -1488,7 +1920,19 @@
         "contributions": 809478986,
         "assetsEndOfYear": 612669143,
         "liabilitiesEndOfYear": 227134496,
-        "netAssetsEndOfYear": 385534647
+        "netAssetsEndOfYear": 385534647,
+        "noncashContributions": 54674156,
+        "governmentGrants": 267935237,
+        "governance": {
+          "votingBoardMembers": 25,
+          "independentBoardMembers": 24,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -1527,7 +1971,19 @@
         "contributions": 231907596,
         "assetsEndOfYear": 132578637,
         "liabilitiesEndOfYear": 47099729,
-        "netAssetsEndOfYear": 85478908
+        "netAssetsEndOfYear": 85478908,
+        "noncashContributions": 7170615,
+        "governmentGrants": 185161039,
+        "governance": {
+          "votingBoardMembers": 11,
+          "independentBoardMembers": 10,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -1566,7 +2022,19 @@
         "contributions": 201022303,
         "assetsEndOfYear": 246022604,
         "liabilitiesEndOfYear": 44047638,
-        "netAssetsEndOfYear": 201974966
+        "netAssetsEndOfYear": 201974966,
+        "noncashContributions": 5848631,
+        "governmentGrants": 21140031,
+        "governance": {
+          "votingBoardMembers": 4,
+          "independentBoardMembers": 3,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -1604,7 +2072,19 @@
         "contributions": 274851811,
         "assetsEndOfYear": 386648956,
         "liabilitiesEndOfYear": 47639130,
-        "netAssetsEndOfYear": 339009826
+        "netAssetsEndOfYear": 339009826,
+        "noncashContributions": 8239356,
+        "governmentGrants": 25432141,
+        "governance": {
+          "votingBoardMembers": 24,
+          "independentBoardMembers": 23,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -1643,7 +2123,19 @@
         "contributions": 1846800182,
         "assetsEndOfYear": 372542711,
         "liabilitiesEndOfYear": 31854134,
-        "netAssetsEndOfYear": 340688577
+        "netAssetsEndOfYear": 340688577,
+        "noncashContributions": 1762473692,
+        "governmentGrants": 3138521,
+        "governance": {
+          "votingBoardMembers": 22,
+          "independentBoardMembers": 21,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -1683,7 +2175,19 @@
         "contributions": 114726365,
         "assetsEndOfYear": 166255533,
         "liabilitiesEndOfYear": 42496521,
-        "netAssetsEndOfYear": 123759012
+        "netAssetsEndOfYear": 123759012,
+        "noncashContributions": 352906,
+        "governmentGrants": 20327644,
+        "governance": {
+          "votingBoardMembers": 30,
+          "independentBoardMembers": 30,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -1722,7 +2226,19 @@
         "contributions": 119395632,
         "assetsEndOfYear": 288354,
         "liabilitiesEndOfYear": 0,
-        "netAssetsEndOfYear": 288354
+        "netAssetsEndOfYear": 288354,
+        "noncashContributions": null,
+        "governmentGrants": null,
+        "governance": {
+          "votingBoardMembers": 5,
+          "independentBoardMembers": 5,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": false,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": false,
+          "auditedFinancials": false
+        }
       }
     },
     {
@@ -1761,7 +2277,19 @@
         "contributions": 1312795481,
         "assetsEndOfYear": 5052941623,
         "liabilitiesEndOfYear": 936710734,
-        "netAssetsEndOfYear": 4116230889
+        "netAssetsEndOfYear": 4116230889,
+        "noncashContributions": 16028062,
+        "governmentGrants": 61231977,
+        "governance": {
+          "votingBoardMembers": 12,
+          "independentBoardMembers": 10,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -1799,7 +2327,19 @@
         "contributions": 1375423949,
         "assetsEndOfYear": 363727957,
         "liabilitiesEndOfYear": 5032534,
-        "netAssetsEndOfYear": 358695423
+        "netAssetsEndOfYear": 358695423,
+        "noncashContributions": 1362540228,
+        "governmentGrants": null,
+        "governance": {
+          "votingBoardMembers": 18,
+          "independentBoardMembers": 17,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     },
     {
@@ -1838,7 +2378,19 @@
         "contributions": 17611453,
         "assetsEndOfYear": 5308975,
         "liabilitiesEndOfYear": 3505413,
-        "netAssetsEndOfYear": 1803562
+        "netAssetsEndOfYear": 1803562,
+        "noncashContributions": null,
+        "governmentGrants": 16508554,
+        "governance": {
+          "votingBoardMembers": 12,
+          "independentBoardMembers": 12,
+          "conflictOfInterestPolicy": true,
+          "whistleblowerPolicy": true,
+          "documentRetentionPolicy": true,
+          "boardMinutesKept": true,
+          "ceoPayReviewed": true,
+          "auditedFinancials": true
+        }
       }
     }
   ]

@@ -189,6 +189,14 @@ def amount(root, path: str):
     return None if t is None else int(t)
 
 
+def flag(root, path: str):
+    """A yes/no box on the return: True, False, or None when not answered."""
+    t = text(root, path)
+    if t is None:
+        return None
+    return t.lower() in ("1", "true", "x")
+
+
 def read_return(xml_path: Path) -> dict:
     root = ET.parse(xml_path).getroot()
     f = "ReturnData/IRS990/"
@@ -211,6 +219,19 @@ def read_return(xml_path: Path) -> dict:
         "assetsEndOfYear": amount(root, f + "TotalAssetsEOYAmt"),
         "liabilitiesEndOfYear": amount(root, f + "TotalLiabilitiesEOYAmt"),
         "netAssetsEndOfYear": amount(root, f + "NetAssetsOrFundBalancesEOYAmt"),
+        "noncashContributions": amount(root, f + "NoncashContributionsAmt"),
+        "governmentGrants": amount(root, f + "GovernmentGrantsAmt"),
+        # Part VI (governance) and Part XII (audit), as answered on the return
+        "governance": {
+            "votingBoardMembers": amount(root, f + "VotingMembersGoverningBodyCnt"),
+            "independentBoardMembers": amount(root, f + "VotingMembersIndependentCnt"),
+            "conflictOfInterestPolicy": flag(root, f + "ConflictOfInterestPolicyInd"),
+            "whistleblowerPolicy": flag(root, f + "WhistleblowerPolicyInd"),
+            "documentRetentionPolicy": flag(root, f + "DocumentRetentionPolicyInd"),
+            "boardMinutesKept": flag(root, f + "MinutesOfGoverningBodyInd"),
+            "ceoPayReviewed": flag(root, f + "CompensationProcessCEOInd"),
+            "auditedFinancials": flag(root, f + "FSAuditedInd"),
+        },
     }
 
 
