@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { CharitySummary } from "@/lib/charities";
 import {
   DAILY_AMOUNT,
@@ -44,6 +44,16 @@ function pathThrough(n: number) {
 export function Today({ charities, defaultId }: Props) {
   const snap = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const [step, setStep] = useState<"idle" | "confirm" | "finale">("idle");
+  const heading = useRef<HTMLHeadingElement>(null);
+  const backFromFinale = useRef(false);
+
+  // The finale replaces the whole screen, so put focus back on the streak when it closes.
+  useEffect(() => {
+    if (step === "idle" && backFromFinale.current) {
+      backFromFinale.current = false;
+      heading.current?.focus();
+    }
+  }, [step]);
   const reduce = useReducedMotion();
   const welcomed = useSyncExternalStore(subscribeWelcome, getWelcomed, getServerWelcomed);
 
@@ -84,13 +94,23 @@ export function Today({ charities, defaultId }: Props) {
   }
 
   if (step === "finale") {
-    return <Finale gifts={gifts} now={now} charityName={charity.name} onDone={() => setStep("idle")} />;
+    return (
+      <Finale
+        gifts={gifts}
+        now={now}
+        charityName={charity.name}
+        onDone={() => {
+          backFromFinale.current = true;
+          setStep("idle");
+        }}
+      />
+    );
   }
 
   return (
     <main className="flex flex-1 flex-col px-6 pt-7 pb-1">
       <header className="flex items-start justify-between">
-        <h1 className="text-flame-deep">
+        <h1 ref={heading} tabIndex={-1} className="text-flame-deep outline-none">
           <span className="block text-[88px] leading-[0.85] font-extrabold tracking-[-0.03em] [font-stretch:75%]">{info.count}</span>
           <span className="mt-1 block text-[17px] font-bold text-ink">{info.count === 1 ? "day" : "days"} in a row</span>
         </h1>
@@ -152,6 +172,7 @@ export function Today({ charities, defaultId }: Props) {
             <button
               type="button"
               onClick={confirmGave}
+              autoFocus
               className="mt-4 flex h-14 w-full items-center justify-center rounded-2xl bg-give text-xl font-extrabold text-white shadow-[0_4px_0_var(--give-edge)] active:translate-y-1 active:shadow-none"
             >
               Yes, I gave ${DAILY_AMOUNT}
@@ -204,6 +225,11 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
   const reduce = useReducedMotion();
   const count = useMotionValue(reduce ? info.count : 0);
   const shown = useTransform(() => Math.round(count.get()));
+  const title = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    title.current?.focus();
+  }, []);
 
   useEffect(() => {
     if (reduce) {
@@ -221,9 +247,9 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
       animate="show"
       className="flex flex-1 flex-col bg-flame-deep px-6 pt-14 pb-7 text-white sm:rounded-[32px]"
     >
-      <motion.p variants={rise} className="flex items-center gap-2 text-lg font-bold">
+      <motion.h1 ref={title} tabIndex={-1} variants={rise} className="flex items-center gap-2 text-lg font-bold outline-none">
         <Crescent white /> {info.count === 1 ? "Your streak has started" : "You kept it going"}
-      </motion.p>
+      </motion.h1>
       <p className="mt-4 text-[min(280px,62vw)] leading-[0.82] font-extrabold tracking-[-0.04em] tabular-nums [font-stretch:75%]">
         <motion.span aria-hidden="true">{shown}</motion.span>
         <span className="sr-only">{info.count}</span>
