@@ -133,7 +133,7 @@ export function milestoneViews(info: StreakInfo, gifts: Gift[], now: Date): Mile
         for (let i = 0; i < day; i++) if (given.has(dayKey(addDays(now, -i)))) count++;
         return { key: "ramadan", label: "Ramadan", sub: `${count} of ${day} days so far`, short: "R", state: "next" };
       }
-      return { key: "ramadan", label: "Ramadan", sub: "Give every day of the month", short: "R", state: "locked" };
+      return { key: "ramadan", label: "Ramadan", sub: "", short: "R", state: "locked" };
     }
     const reached = info.count >= m.days;
     if (reached) {
@@ -144,7 +144,7 @@ export function milestoneViews(info: StreakInfo, gifts: Gift[], now: Date): Mile
       const left = m.days - info.count;
       return { key: `d${m.days}`, label: `${m.days} days`, sub: `${left} to go`, short: String(m.days), state: "next" };
     }
-    return { key: `d${m.days}`, label: `${m.days} days`, sub: m.days === 30 ? "A full month" : "Not yet", short: String(m.days), state: "locked" };
+    return { key: `d${m.days}`, label: `${m.days} days`, sub: "", short: String(m.days), state: "locked" };
   });
 }
 

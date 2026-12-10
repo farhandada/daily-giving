@@ -20,7 +20,22 @@ import { TabBar } from "./TabBar";
 type Props = { charities: CharitySummary[]; defaultId: string };
 
 // Zigzag offsets for the milestone path, from the picked design.
-const OFFSETS = [4, 76, 120, 76, 4, 56];
+const OFFSETS = [0, 72, 116, 72, 0, 52];
+const NODE = 52;
+const ROW = 64;
+
+// A smooth line through the node centers, drawn behind the nodes.
+function pathThrough(n: number) {
+  const pts = OFFSETS.slice(0, n).map((x, i) => [x + NODE / 2, i * ROW + NODE / 2]);
+  return pts
+    .map(([x, y], i) => {
+      if (i === 0) return `M${x} ${y}`;
+      const [px, py] = pts[i - 1];
+      const my = (py + y) / 2;
+      return `C${px} ${my} ${x} ${my} ${x} ${y}`;
+    })
+    .join(" ");
+}
 
 export function Today({ charities, defaultId }: Props) {
   const snap = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
@@ -64,37 +79,49 @@ export function Today({ charities, defaultId }: Props) {
 
   return (
     <main className="flex flex-1 flex-col px-6 pt-7 pb-1">
-      <header className="flex items-center justify-between">
-        <h1 className="flex items-center gap-2 text-[28px] font-extrabold text-flame-deep">
-          <Crescent />
-          <span>{info.count}</span>
-          <span className="sr-only">{info.count === 1 ? "day" : "days"} in your streak</span>
+      <header className="flex items-start justify-between">
+        <h1 className="text-flame-deep">
+          <span className="block text-[88px] leading-[0.85] font-extrabold tracking-[-0.03em] [font-stretch:75%]">{info.count}</span>
+          <span className="mt-1 block text-[17px] font-bold text-ink">{info.count === 1 ? "day" : "days"} in a row</span>
         </h1>
-        <p className="text-base font-bold">${DAILY_AMOUNT} a day</p>
+        <p className="mt-2 text-base font-bold">${DAILY_AMOUNT} a day</p>
       </header>
 
-      <ol className="mt-5 flex flex-col gap-2.5" aria-label="Milestones">
-        {marks.map((m, i) => (
-          <li key={m.key} className="flex items-center gap-3.5" style={{ marginLeft: OFFSETS[i] }}>
-            <span
-              className={`flex size-[58px] shrink-0 items-center justify-center rounded-full text-xl font-extrabold ${
-                m.state === "done"
-                  ? "bg-give text-white shadow-[0_5px_0_var(--give-edge)]"
-                  : m.state === "next"
-                    ? "bg-flame text-white shadow-[0_5px_0_var(--flame-deep)]"
-                    : "bg-hairline text-muted shadow-[0_5px_0_var(--locked-edge)]"
-              }`}
-              aria-hidden="true"
-            >
-              {m.state === "done" ? <Check /> : m.short === "R" ? <Crescent small /> : m.short}
-            </span>
-            <span>
-              <span className="block text-[17px] font-bold">{m.label}</span>
-              <span className="block text-[13px] text-muted">{m.sub}</span>
-            </span>
-          </li>
-        ))}
-      </ol>
+      <div className="relative mt-6" style={{ height: (marks.length - 1) * ROW + NODE }}>
+        <svg className="absolute inset-0 overflow-visible" width="100%" height="100%" aria-hidden="true">
+          <path d={pathThrough(marks.length)} fill="none" stroke="var(--hairline)" strokeWidth="6" strokeLinecap="round" />
+          {marks.filter((m) => m.state === "done").length > 0 && (
+            <path
+              d={pathThrough(marks.findIndex((m) => m.state !== "done") === -1 ? marks.length : marks.findIndex((m) => m.state !== "done") + 1)}
+              fill="none" stroke="var(--give)" strokeWidth="6" strokeLinecap="round"
+            />
+          )}
+        </svg>
+        <ol className="relative" aria-label="Milestones">
+          {marks.map((m, i) => (
+            <li key={m.key} className="absolute flex items-center gap-3" style={{ left: OFFSETS[i], top: i * ROW }}>
+              <span
+                className={`flex shrink-0 items-center justify-center rounded-full text-lg font-extrabold ${
+                  m.state === "done"
+                    ? "bg-give text-white"
+                    : m.state === "next"
+                      ? "bg-flame-deep text-white"
+                      : "border-2 border-locked-edge bg-page text-muted"
+                }`}
+                style={{ width: NODE, height: NODE }}
+                aria-hidden="true"
+              >
+                {m.state === "done" ? <Check /> : m.short === "R" ? <Crescent small /> : m.short}
+              </span>
+              <span>
+                <span className={`block text-base font-bold ${m.state === "locked" ? "text-muted" : ""}`}>{m.label}</span>
+                {m.sub && <span className="block text-[13px] text-muted">{m.sub}</span>}
+                {m.state === "locked" && <span className="sr-only">Not reached yet</span>}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
 
       <div className="mt-auto pt-6">
         {step === "confirm" ? (
@@ -123,17 +150,9 @@ export function Today({ charities, defaultId }: Props) {
           </section>
         ) : (
           <section>
-            <p className="text-sm text-muted">
+            <p className="text-[15px] text-muted">
               Today goes to <span className="font-bold text-ink">{charity.name}</span>, grade {charity.letter}
             </p>
-            {charity.programsPer100 !== null && (
-              <p className="mt-1 text-[13px] text-muted">
-                ${charity.programsPer100} of every $100 went to programs ({charity.fiscalYear}).{" "}
-                <a href={charity.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-give-edge underline underline-offset-2">
-                  See the filing
-                </a>
-              </p>
-            )}
             <button
               type="button"
               onClick={give}
@@ -143,7 +162,7 @@ export function Today({ charities, defaultId }: Props) {
             </button>
             <p className="mt-1 text-center">
               <Link href="/find" className="inline-flex h-11 items-center text-[15px] font-semibold text-give-edge">
-                Choose a different charity
+                Change charity
               </Link>
             </p>
           </section>
@@ -223,7 +242,7 @@ function Crescent({ small, white }: { small?: boolean; white?: boolean }) {
 
 function Check() {
   return (
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M20 6 9 17l-5-5" />
     </svg>
   );
