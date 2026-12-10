@@ -1,0 +1,413 @@
+{
+  "builtOn": "2026-12-10",
+  "sources": [
+    "IRS Form 990 e-file XML (apps.irs.gov/pub/epostcard/990/xml)",
+    "IRS Publication 78 and auto-revocation list"
+  ],
+  "charities": [
+    {
+      "id": "islamic-relief-usa",
+      "name": "Islamic Relief USA",
+      "ein": "95-4453134",
+      "causes": [
+        "emergency relief",
+        "gaza",
+        "water",
+        "orphans",
+        "food"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": "https://irusa.org/zakat-policy/",
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202600439349301145",
+        "formType": "990",
+        "submittedYear": 2026,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/954453134",
+        "filingName": "ISLAMIC RELIEF USA",
+        "fiscalYearStart": "2024-01-01",
+        "fiscalYearEnd": "2024-12-31",
+        "amended": true,
+        "website": "WWW.IRUSA.ORG",
+        "mission": "ISLAMIC RELIEF USA PROVIDES RELIEF AND DEVELOPMENT IN A DIGNIFIED MANNER REGARDLESS OF GENDER, RACE, OR RELIGION, AND WORKS TO EMPOWER INDIVIDUALS IN THEIR COMMUNITIES AND GIVE THEM A VOICE IN THE WORLD.",
+        "expenses": {
+          "total": 155029031,
+          "programs": 124179919,
+          "management": 3461594,
+          "fundraising": 27387518
+        },
+        "revenue": 147232658,
+        "contributions": 148989550,
+        "assetsEndOfYear": 232371467,
+        "liabilitiesEndOfYear": 4099558,
+        "netAssetsEndOfYear": 228271909
+      }
+    },
+    {
+      "id": "direct-relief",
+      "name": "Direct Relief",
+      "ein": "95-1831116",
+      "causes": [
+        "medical",
+        "emergency relief"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202610449349301656",
+        "formType": "990",
+        "submittedYear": 2026,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/951831116",
+        "filingName": "DIRECT RELIEF",
+        "fiscalYearStart": "2024-07-01",
+        "fiscalYearEnd": "2025-06-30",
+        "amended": false,
+        "website": "WWW.DIRECTRELIEF.ORG",
+        "mission": "DIRECT RELIEF IS A HUMANITARIAN AID ORGANIZATION, ACTIVE IN ALL 50 STATES AND MORE THAN 80 COUNTRIES, WITH A MISSION TO IMPROVE THE HEALTH AND LIVES OF PEOPLE AFFECTED BY POVERTY OR EMERGENCIES - WITHOUT REGARD TO POLITICS, RELIGION, OR ABILITY TO PAY.",
+        "expenses": {
+          "total": 2307002152,
+          "programs": 2291611627,
+          "management": 12065073,
+          "fundraising": 3325452
+        },
+        "revenue": 2398998642,
+        "contributions": 2389394020,
+        "assetsEndOfYear": 1292290030,
+        "liabilitiesEndOfYear": 44018107,
+        "netAssetsEndOfYear": 1248271923
+      }
+    },
+    {
+      "id": "zakat-foundation",
+      "name": "Zakat Foundation of America",
+      "ein": "36-4476244",
+      "causes": [
+        "emergency relief",
+        "orphans",
+        "food",
+        "water"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": "https://cdn.zakat.org/public-assets/zakat-foundation-of-america-public-zakat-policy-draft-version-1.0.pdf",
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202631349349308303",
+        "formType": "990",
+        "submittedYear": 2026,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/364476244",
+        "filingName": "THE ZAKAT FOUNDATION OF AMERICA",
+        "fiscalYearStart": "2024-07-01",
+        "fiscalYearEnd": "2025-06-30",
+        "amended": false,
+        "website": "WWW.ZAKAT.ORG",
+        "mission": "ZAKAT FOUNDATION OF AMERICA FOSTERS CHARITABLE GIVING TO ALLEVIATE THE IMMEDIATE NEEDS OF DESTITUTE COMMUNITIES AND TO ESTABLISH LONGTERM DEVELOPMENT PROJECTS THAT ENSURE THE INDIVIDUAL AND COMMUNITY GROWTH. THE ORGANIZATION QUICKLY RESPONDS TO EMERGENCIES AND DISASTERS ANYWHERE IN THE WORLD.",
+        "expenses": {
+          "total": 36818000,
+          "programs": 34365532,
+          "management": 1198626,
+          "fundraising": 1253842
+        },
+        "revenue": 34923926,
+        "contributions": 34864321,
+        "assetsEndOfYear": 37099545,
+        "liabilitiesEndOfYear": 1553127,
+        "netAssetsEndOfYear": 35546418
+      }
+    },
+    {
+      "id": "icna-relief",
+      "name": "ICNA Relief USA",
+      "ein": "04-3810161",
+      "causes": [
+        "local us need",
+        "food",
+        "housing"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202513189349316161",
+        "formType": "990",
+        "submittedYear": 2025,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/043810161",
+        "filingName": "ICNA RELIEF USA PROGRAMS INC",
+        "fiscalYearStart": "2024-01-01",
+        "fiscalYearEnd": "2024-12-31",
+        "amended": false,
+        "website": "WWW.ICNARELIEF.ORG",
+        "mission": "TO PROVIDE FOOD, MEDICINES, CLOTHING, SHELTER AND OTHER HUMANITARIAN HELP TO THE NEEDY, POOR, SICK, DISABLED AND DESTITUDE INDIVIDUALS WITHIN THE UNITED STATES.",
+        "expenses": {
+          "total": 60526577,
+          "programs": 56792351,
+          "management": 1182884,
+          "fundraising": 2551342
+        },
+        "revenue": 58008025,
+        "contributions": 57911661,
+        "assetsEndOfYear": 16247270,
+        "liabilitiesEndOfYear": 29941,
+        "netAssetsEndOfYear": 16217329
+      }
+    },
+    {
+      "id": "hhrd",
+      "name": "Helping Hand for Relief and Development",
+      "ein": "31-1628040",
+      "causes": [
+        "emergency relief",
+        "orphans",
+        "water",
+        "medical"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202612899349300116",
+        "formType": "990",
+        "submittedYear": 2026,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/311628040",
+        "filingName": "HELPING HAND FOR RELIEF AND DEVELOPMENT INC",
+        "fiscalYearStart": "2025-01-01",
+        "fiscalYearEnd": "2025-12-31",
+        "amended": false,
+        "website": "WWW.HHRD.ORG",
+        "mission": "HHRD IS COMMITTED TO SERVE HUMANITY BY INTEGRATING RESOURCES FOR PEOPLE IN NEED. WE STRIVE TO PROVIDE IMMEDIATE RESPONSE IN DISASTERS, AND EFFECTIVE PROGRAMS IN PLACES OF SUFFERING, FOR THE PLEASURE OF ALLAH.",
+        "expenses": {
+          "total": 89628719,
+          "programs": 81149976,
+          "management": 2369155,
+          "fundraising": 6109588
+        },
+        "revenue": 87803721,
+        "contributions": 88242583,
+        "assetsEndOfYear": 81068924,
+        "liabilitiesEndOfYear": 2638699,
+        "netAssetsEndOfYear": 78430225
+      }
+    },
+    {
+      "id": "penny-appeal-usa",
+      "name": "Penny Appeal USA",
+      "ein": "47-5165837",
+      "causes": [
+        "emergency relief",
+        "orphans",
+        "water",
+        "food"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202622809349301312",
+        "formType": "990",
+        "submittedYear": 2026,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/475165837",
+        "filingName": "PENNY APPEAL USA INC",
+        "fiscalYearStart": "2025-01-01",
+        "fiscalYearEnd": "2025-12-31",
+        "amended": false,
+        "website": "WWW.PENNYAPPEALUSA.ORG",
+        "mission": "WE ARE WORKING TO ALLEVIATE POVERTY THROUGH SUSTAINABLE PROGRAMS AND EMERGENCY RELIEF. OUR MISSION IS TO BRING ABOUT AN EQUITABLE WORLD BY TACKLING THE ROOT CAUSES OF POVERTY. OUR INTERVENTIONS FOCUS ON PROVIDING COMMUNITIES WITH ACCESS TO WATER, EDUCATION AND INCOME OPPORTUNITIES.",
+        "expenses": {
+          "total": 5330078,
+          "programs": 3808348,
+          "management": 399138,
+          "fundraising": 1122592
+        },
+        "revenue": 5264722,
+        "contributions": 5337934,
+        "assetsEndOfYear": 4769021,
+        "liabilitiesEndOfYear": 960982,
+        "netAssetsEndOfYear": 3808039
+      }
+    },
+    {
+      "id": "unrwa-usa",
+      "name": "UNRWA USA",
+      "ein": "20-2714426",
+      "causes": [
+        "gaza",
+        "refugees",
+        "education",
+        "medical"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202533219349317108",
+        "formType": "990",
+        "submittedYear": 2025,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/202714426",
+        "filingName": "UNRWA USA NATIONAL COMMITTEE INC",
+        "fiscalYearStart": "2024-01-01",
+        "fiscalYearEnd": "2024-12-31",
+        "amended": false,
+        "website": "unrwausa.org",
+        "mission": "THE UNRWA USA MISSION IS TO LIFT UP THE VOICES AND EXPERIENCES OF PALESTINE REFUGEES, SECURE AMERICAN SUPPORT FOR RESOURCES ESSENTIAL TO THEIR WELL-BEING, AND ADVOCATE FOR A BETTER LIFE FOR THEM.",
+        "expenses": {
+          "total": 48936214,
+          "programs": 46608827,
+          "management": 847768,
+          "fundraising": 1479619
+        },
+        "revenue": 51495126,
+        "contributions": 51400864,
+        "assetsEndOfYear": 11191043,
+        "liabilitiesEndOfYear": 394593,
+        "netAssetsEndOfYear": 10796450
+      }
+    },
+    {
+      "id": "medglobal",
+      "name": "MedGlobal",
+      "ein": "82-2517347",
+      "causes": [
+        "medical",
+        "gaza",
+        "emergency relief"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202503219349322390",
+        "formType": "990",
+        "submittedYear": 2025,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/822517347",
+        "filingName": "MedGlobal Inc",
+        "fiscalYearStart": "2024-01-01",
+        "fiscalYearEnd": "2024-12-31",
+        "amended": false,
+        "website": "N/A",
+        "mission": "MedGlobal is a humanitarian non-governmental organization working to serve vulnerable communities around the world by providing innovative, free, and sustainable healthcare. Our health services support refugees, displaced persons, and other marginalized communities in crisis-affected and low-resource settings. MedGlobal supports local medical providers and humanitarian partners, builds capacity through critical health training, works with local communities on critical public health responses, deploys healthcare volunteers, and donates medical equipment, medications and supplies. These services provide life-saving and life-sustaining care, based on needs-assessments and best practices, to the most vulnerable around the world.",
+        "expenses": {
+          "total": 24364433,
+          "programs": 20714590,
+          "management": 1957349,
+          "fundraising": 1692494
+        },
+        "revenue": 33542803,
+        "contributions": 33542803,
+        "assetsEndOfYear": 15657236,
+        "liabilitiesEndOfYear": 1867549,
+        "netAssetsEndOfYear": 13789687
+      }
+    },
+    {
+      "id": "msf-usa",
+      "name": "Doctors Without Borders USA",
+      "ein": "13-3433452",
+      "causes": [
+        "medical",
+        "emergency relief"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202503179349303040",
+        "formType": "990",
+        "submittedYear": 2025,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/133433452",
+        "filingName": "MEDECINS SANS FRONTIERES USA INC",
+        "fiscalYearStart": "2024-01-01",
+        "fiscalYearEnd": "2024-12-31",
+        "amended": false,
+        "website": "WWW.DOCTORSWITHOUTBORDERS.ORG",
+        "mission": "TO PROVIDE INDEPENDENT MEDICAL HUMANITARIAN EMERGENCY AID TO PEOPLE AFFECTED BY ARMED CONFLICT, EPIDEMICS, MALNUTRITION, NATURAL DISASTERS AND EXCLUSION FROM HEALTH CARE.",
+        "expenses": {
+          "total": 774314841,
+          "programs": 646884301,
+          "management": 12299251,
+          "fundraising": 115131289
+        },
+        "revenue": 776922926,
+        "contributions": 751694927,
+        "assetsEndOfYear": 434345054,
+        "liabilitiesEndOfYear": 170655094,
+        "netAssetsEndOfYear": 263689960
+      }
+    },
+    {
+      "id": "pcrf",
+      "name": "Palestine Children's Relief Fund",
+      "ein": "93-1057665",
+      "causes": [
+        "gaza",
+        "medical",
+        "children"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202513219349303276",
+        "formType": "990",
+        "submittedYear": 2025,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/931057665",
+        "filingName": "PALESTINE CHILDREN'S RELIEF FUND",
+        "fiscalYearStart": "2024-01-01",
+        "fiscalYearEnd": "2024-12-31",
+        "amended": false,
+        "website": "WWW.PCRF.NET",
+        "mission": "NON-POLITICAL HUMANITARIAN RELIEF FOCUSED ON HEALTHCARE FOR CHILDREN IN PALESTINE.",
+        "expenses": {
+          "total": 47628253,
+          "programs": 41548350,
+          "management": 3968375,
+          "fundraising": 2111528
+        },
+        "revenue": 94873840,
+        "contributions": 90831925,
+        "assetsEndOfYear": 129883738,
+        "liabilitiesEndOfYear": 6680294,
+        "netAssetsEndOfYear": 123203444
+      }
+    }
+  ]
+}
