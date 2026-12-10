@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { animate, motion, stagger, useMotionValue, useReducedMotion, useTransform, type Variants } from "motion/react";
+import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import type { CharitySummary } from "@/lib/charities";
 import {
@@ -16,7 +16,10 @@ import {
   update,
   type Gift,
 } from "@/lib/streak";
+import { EASE, rise, staggered } from "@/lib/motion";
+import { getServerWelcomed, getWelcomed, markWelcomed, subscribeWelcome } from "@/lib/welcome";
 import { TabBar } from "./TabBar";
+import { Welcome } from "./Welcome";
 
 type Props = { charities: CharitySummary[]; defaultId: string };
 
@@ -24,18 +27,6 @@ type Props = { charities: CharitySummary[]; defaultId: string };
 const OFFSETS = [0, 72, 116, 72, 0, 52];
 const NODE = 52;
 const ROW = 64;
-
-const EASE = [0.2, 0.8, 0.2, 1] as const;
-
-// Short, one-time entrances. MotionConfig (reducedMotion "user") drops the movement for people who ask for less.
-const rise: Variants = {
-  hidden: { opacity: 0, y: 10 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.38, ease: EASE } },
-};
-const staggered = (gap: number, delay = 0): Variants => ({
-  hidden: {},
-  show: { transition: { delayChildren: stagger(gap, { startDelay: delay }) } },
-});
 
 // A smooth line through the node centers, drawn behind the nodes.
 function pathThrough(n: number) {
@@ -54,6 +45,7 @@ export function Today({ charities, defaultId }: Props) {
   const snap = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const [step, setStep] = useState<"idle" | "confirm" | "finale">("idle");
   const reduce = useReducedMotion();
+  const welcomed = useSyncExternalStore(subscribeWelcome, getWelcomed, getServerWelcomed);
 
   // Server render and first paint: an empty shell, filled once the device state loads.
   if (!snap) {
@@ -67,6 +59,10 @@ export function Today({ charities, defaultId }: Props) {
   }
 
   const { gifts, now } = snap;
+
+  if (!welcomed && gifts.length === 0) {
+    return <Welcome onStart={markWelcomed} />;
+  }
   const saved = snap.charityId ? charities.find((c) => c.id === snap.charityId && c.donateUrl) : undefined;
   const charity = saved ?? charities.find((c) => c.id === defaultId)!;
   const info = streak(gifts, now);
