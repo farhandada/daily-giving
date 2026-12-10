@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".cache"
 LIST_FILE = ROOT / "data" / "charity-list.csv"
 OUT_FILE = ROOT / "data" / "charities.json"
+LINKS_FILE = ROOT / "data" / "charity-links.json"  # checked by hand on each charity's own site
 
 IRS_XML = "https://apps.irs.gov/pub/epostcard/990/xml"
 INDEX_YEARS = [2024, 2025, 2026]  # year the return was submitted to the IRS
@@ -257,6 +258,7 @@ def main() -> int:
     with open(LIST_FILE, newline="", encoding="utf-8") as f:
         wanted = [r for r in csv.DictReader(f) if r["ein"].strip()]
     eins = {r["ein"].replace("-", "").zfill(9) for r in wanted}
+    links = json.loads(LINKS_FILE.read_text())
 
     print("Loading IRS indexes and status lists")
     index = load_index_rows(eins)
@@ -291,8 +293,11 @@ def main() -> int:
             "name": row["name"],
             "ein": f"{ein[:2]}-{ein[2:]}",
             "causes": [c.strip() for c in row["causes"].split(";") if c.strip()],
-            "donateUrl": row["donate_url"] or None,
-            "zakatPolicyUrl": row["zakat_policy_url"] or None,
+            # From the charity's own website, not the filing (see charity-links.json)
+            "website": links.get(row["id"], {}).get("officialDomain"),
+            "donateUrl": links.get(row["id"], {}).get("donateUrl"),
+            "zakat": links.get(row["id"], {}).get("zakat", {"status": "unknown"}),
+            "linksNeedCheck": links.get(row["id"], {}).get("needsCheck"),
             "launchgoodUrl": row.get("launchgood_url") or None,
             "irsStatus": {"inPub78": True, "revoked": False},
             "filing": {

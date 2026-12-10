@@ -16,8 +16,14 @@
         "orphans",
         "food"
       ],
+      "website": "irusa.org",
       "donateUrl": null,
-      "zakatPolicyUrl": "https://irusa.org/zakat-policy/",
+      "zakat": {
+        "status": "unknown",
+        "url": null,
+        "quote": null
+      },
+      "linksNeedCheck": "irusa.org blocks automated visits; check donate page and zakat policy by hand.",
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -67,8 +73,14 @@
         "medical",
         "emergency relief"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "directrelief.org",
+      "donateUrl": "https://www.directrelief.org/donate",
+      "zakat": {
+        "status": "none_found",
+        "url": null,
+        "quote": null
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -120,8 +132,14 @@
         "food",
         "water"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": "https://cdn.zakat.org/public-assets/zakat-foundation-of-america-public-zakat-policy-draft-version-1.0.pdf",
+      "website": "zakat.org",
+      "donateUrl": "https://www.zakat.org/donate",
+      "zakat": {
+        "status": "policy",
+        "url": "https://cdn.zakat.org/public-assets/zakat-foundation-of-america-public-zakat-policy-draft-version-1.0.pdf",
+        "quote": "Calculate your Zakat with our Zakat Calculator and review our Zakat Policy."
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -172,8 +190,14 @@
         "food",
         "housing"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "icnarelief.org",
+      "donateUrl": "https://icnarelief.org/donate/",
+      "zakat": {
+        "status": "policy",
+        "url": "https://icnarelief.org/zakat/",
+        "quote": "ICNA Relief ensures that your Zakat and Zakat al-Fitr contributions reach those in need locally"
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -225,8 +249,14 @@
         "water",
         "medical"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "hhrd.org",
+      "donateUrl": "https://www1.hhrd.org/DetailDonate",
+      "zakat": {
+        "status": "accepts",
+        "url": "https://www1.hhrd.org/Zakat",
+        "quote": "Make donation as Zakat"
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -278,8 +308,14 @@
         "water",
         "food"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "pennyappealusa.org",
+      "donateUrl": "https://www.pennyappealusa.org/donatenow/",
+      "zakat": {
+        "status": "policy",
+        "url": "https://www.pennyappealusa.org/zakat-policy/",
+        "quote": "Zakat entrusted to PA USA is treated as an act of worship."
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -331,8 +367,14 @@
         "education",
         "medical"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "unrwausa.org",
+      "donateUrl": "https://www.unrwausa.org/donate",
+      "zakat": {
+        "status": "accepts",
+        "url": "https://www.unrwausa.org/give-zakat",
+        "quote": "Donations to UNRWA's cash assistance program are Zakat-certified."
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -383,8 +425,14 @@
         "gaza",
         "emergency relief"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "medglobal.org",
+      "donateUrl": "https://donorbox.org/medglobal",
+      "zakat": {
+        "status": "accepts",
+        "url": "https://medglobal.org/zakat-calculator/",
+        "quote": "We invite you to fulfill your Zakat through MedGlobal, a Zakat-eligible charity in accordance with scholarly fatwa"
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -434,8 +482,14 @@
         "medical",
         "emergency relief"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "doctorswithoutborders.org",
+      "donateUrl": "https://donate.doctorswithoutborders.org/secure/donate",
+      "zakat": {
+        "status": "none_found",
+        "url": null,
+        "quote": null
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -486,8 +540,14 @@
         "medical",
         "children"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "pcrf.net",
+      "donateUrl": "https://pcrf1.app.neoncrm.com/campaigns/342",
+      "zakat": {
+        "status": "accepts",
+        "url": "https://www.pcrf.net/zakat-fund",
+        "quote": "Zakat-eligible donations will be immediately used for these stated purposes"
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -540,8 +600,14 @@
         "water",
         "food"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "humanappealusa.org",
+      "donateUrl": "https://humanappealusa.org/donate",
+      "zakat": {
+        "status": "policy",
+        "url": "https://humanappealusa.org/zakat-policy",
+        "quote": "Zakat is a divinely mandated obligation upon eligible Muslims."
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -593,8 +659,14 @@
         "orphans",
         "food"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "baitulmaal.org",
+      "donateUrl": "https://baitulmaal.org/donate/",
+      "zakat": {
+        "status": "accepts",
+        "url": "https://baitulmaal.org/donate/",
+        "quote": "Donations are tax-deductible and zakat-eligible"
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -646,8 +718,14 @@
         "food",
         "medical"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "umrelief.org",
+      "donateUrl": "https://www.umrelief.org/?form=FUNAMAPWBWU",
+      "zakat": {
+        "status": "policy",
+        "url": "https://www.umrelief.org/zakat-and-sadaqah/",
+        "quote": "we are committed to the ethical, transparent, and Shariah-compliant collection and distribution of Zakat."
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -700,8 +778,14 @@
         "education",
         "orphans"
       ],
+      "website": "mercyusa.org",
       "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "zakat": {
+        "status": "accepts",
+        "url": "https://mercyusa.org/Zakat",
+        "quote": "has been distributing your Zakat with careful integrity for more than 35 years"
+      },
+      "linksNeedCheck": "Site Donate buttons point to /donate, which returns 404; no general donate page found.",
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -752,8 +836,14 @@
         "medical",
         "housing"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "imancentral.org",
+      "donateUrl": "https://imancentral.org/donate/",
+      "zakat": {
+        "status": "accepts",
+        "url": "https://www.imancentral.org/",
+        "quote": "please consider making a zakat-eligible donation to IMAN today."
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -803,8 +893,14 @@
         "medical",
         "emergency relief"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "imana.org",
+      "donateUrl": "https://imana.org/donate",
+      "zakat": {
+        "status": "accepts",
+        "url": "https://imana.org/donate/donate-zakat/",
+        "quote": "The Zakat you entrust us with will be used for the direct support of IMANA's Medical Relief missions"
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -855,8 +951,14 @@
         "syria",
         "emergency relief"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "sams-usa.net",
+      "donateUrl": "https://sams-usa.net/donate/",
+      "zakat": {
+        "status": "accepts",
+        "url": "https://sams-usa.net/ramadan/zakat/",
+        "quote": "Make your Zakat donation in the USA with SAMS."
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -907,8 +1009,14 @@
         "medical",
         "syria"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "rahmaww.org",
+      "donateUrl": "https://rahmaww.org/Donate/Greatest-needs",
+      "zakat": {
+        "status": "policy",
+        "url": "https://rahmaww.org/Zakat-Policy",
+        "quote": "We ensure that Zakat funds are exclusively used for programs and projects aligned with the aforementioned categories."
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -959,8 +1067,14 @@
         "women",
         "orphans"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "mwl.org",
+      "donateUrl": "https://mwl.org/",
+      "zakat": {
+        "status": "policy",
+        "url": "https://mwl.org/",
+        "quote": "This Zakat policy sets out how Mercy Without Limits seeks to fulfil the Shariah requirements of receiving and administering"
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -1012,8 +1126,14 @@
         "orphans",
         "education"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "hidaya.org",
+      "donateUrl": "https://donation.hidaya.org/donate/",
+      "zakat": {
+        "status": "policy",
+        "url": "https://www.hidaya.org/about-us/zakat-policy/",
+        "quote": "Zakat is a central pillar of Islam"
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -1064,8 +1184,14 @@
         "orphans",
         "emergency relief"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "embracerelief.org",
+      "donateUrl": "https://embracerelief.org/donate",
+      "zakat": {
+        "status": "accepts",
+        "url": "https://embracerelief.org/zakat",
+        "quote": "Give Your Zakat. Change a Life."
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -1117,8 +1243,14 @@
         "food",
         "education"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "kinderusa.org",
+      "donateUrl": "https://secure.kinderusa.org/np/clients/kinderusa/donation.jsp",
+      "zakat": {
+        "status": "accepts",
+        "url": "https://secure.kinderusa.org/np/clients/kinderusa/donation.jsp",
+        "quote": "Zakat"
+      },
+      "linksNeedCheck": "Zakat appears only as a choice on the donation form; no zakat page or policy.",
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -1169,8 +1301,14 @@
         "food",
         "water"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "mausa.org",
+      "donateUrl": "https://www.mausa.org/donate-now/",
+      "zakat": {
+        "status": "policy",
+        "url": "https://www.mausa.org/zakat-policy",
+        "quote": "The Muslim Aid USA (MA-USA) Zakat policy defines the terms and sets out the principles, practices and procedures"
+      },
+      "linksNeedCheck": "Donate page loaded a payment processor key in test mode; check it takes real gifts before linking.",
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -1220,8 +1358,14 @@
         "medical",
         "local us need"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "amhp.us",
+      "donateUrl": "https://amhp.app.neoncrm.com/forms/donate",
+      "zakat": {
+        "status": "accepts",
+        "url": "https://amhp.app.neoncrm.com/forms/donate",
+        "quote": "Some programs of AMHP are Zakat-eligible and must be specified when donating."
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -1271,8 +1415,14 @@
         "education",
         "local us need"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "islamicscholarshipfund.org",
+      "donateUrl": "https://www.islamicscholarshipfund.org/donate",
+      "zakat": {
+        "status": "accepts",
+        "url": "https://www.islamicscholarshipfund.org/donate",
+        "quote": "ISF qualifies for Zakat."
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -1322,8 +1472,14 @@
         "education",
         "women"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "dil.org",
+      "donateUrl": "https://dil.org/donate-now/",
+      "zakat": {
+        "status": "accepts",
+        "url": "https://www.dil.org/donate-now/?give=J3D7WPDN",
+        "quote": "Give Zakat ... Give through a fully Shariah-compliant process, ensuring your contribution reaches those who need it most."
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -1373,8 +1529,14 @@
         "education",
         "children"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "tcfusa.org",
+      "donateUrl": "https://www.tcfusa.org/donation-online/",
+      "zakat": {
+        "status": "policy",
+        "url": "https://www.tcfusa.org/tcf-zakat-compliance/",
+        "quote": "TCF is eligible to receive Zakat on education."
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -1427,8 +1589,14 @@
         "medical",
         "education"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "anera.org",
+      "donateUrl": "https://support.anera.org/donate/now",
+      "zakat": {
+        "status": "accepts",
+        "url": "https://www.anera.org/how-to-help/zakat-giving/",
+        "quote": "Zakat contributions made to Anera will be restricted to food assistance and medical aid programs"
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -1479,8 +1647,14 @@
         "medical",
         "children"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "healpalestine.org",
+      "donateUrl": "https://www.healpalestine.org/donate/",
+      "zakat": {
+        "status": "accepts",
+        "url": "https://www.healpalestine.org/zakat-landing/",
+        "quote": "we ensure that 100% of Zakat contributions are distributed to eligible recipients with full transparency and accountability."
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -1532,8 +1706,14 @@
         "water",
         "medical"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "unicefusa.org",
+      "donateUrl": "https://www.unicefusa.org/how-help/donate",
+      "zakat": {
+        "status": "accepts",
+        "url": "https://www.unicefusa.org/stories/your-zakat-unicef-helping-children-survive-syrian-crisis",
+        "quote": "Generous zakat donations have made a huge impact on children affected by the Syrian conflict"
+      },
+      "linksNeedCheck": "Only zakat evidence is a 2019 story; no current zakat fund.",
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -1583,8 +1763,14 @@
         "refugees",
         "emergency relief"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "rescue.org",
+      "donateUrl": "https://help.rescue.org/donate",
+      "zakat": {
+        "status": "accepts",
+        "url": "https://www.rescue.org/zakat-fund",
+        "quote": "IRC will accept Zakat each year during Ramadan only."
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -1628,15 +1814,21 @@
     },
     {
       "id": "mercy-corps",
-      "name": "Mercy Corps",
+      "name": "Prosper Global (formerly Mercy Corps)",
       "ein": "91-1148123",
       "causes": [
         "emergency relief",
         "food",
         "water"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "prosperglobal.org",
+      "donateUrl": "https://www.prosperglobal.org/donate",
+      "zakat": {
+        "status": "none_found",
+        "url": null,
+        "quote": null
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -1688,8 +1880,14 @@
         "education",
         "gaza"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "savethechildren.org",
+      "donateUrl": "https://support.savethechildren.org/site/Donation2?df_id=1620&mfc_pref=T&1620.donation=form1",
+      "zakat": {
+        "status": "none_found",
+        "url": null,
+        "quote": null
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -1738,8 +1936,14 @@
       "causes": [
         "water"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "charitywater.org",
+      "donateUrl": "https://www.charitywater.org/donate",
+      "zakat": {
+        "status": "none_found",
+        "url": null,
+        "quote": null
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -1788,8 +1992,14 @@
       "causes": [
         "water"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "water.org",
+      "donateUrl": "https://water.org/donate/",
+      "zakat": {
+        "status": "none_found",
+        "url": null,
+        "quote": null
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -1840,8 +2050,14 @@
         "emergency relief",
         "gaza"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "wck.org",
+      "donateUrl": "https://donate.wck.org/campaign/749360/donate",
+      "zakat": {
+        "status": "accepts",
+        "url": "https://wck.org/zakat/",
+        "quote": "our work in Gaza and the broader Middle East has been certified as Zakat-eligible"
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -1892,8 +2108,14 @@
         "food",
         "women"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "care.org",
+      "donateUrl": "https://my.care.org/site/Donation2?df_id=47923&mfc_pref=T&47923.donation=form1",
+      "zakat": {
+        "status": "none_found",
+        "url": null,
+        "quote": null
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -1943,8 +2165,14 @@
         "medical",
         "emergency relief"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "internationalmedicalcorps.org",
+      "donateUrl": "https://intlmedcorps.donorsupport.co/page/mainpage&appeal=DPHNAZZZZ",
+      "zakat": {
+        "status": "none_found",
+        "url": null,
+        "quote": null
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -1994,8 +2222,14 @@
         "poverty",
         "emergency relief"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "givedirectly.org",
+      "donateUrl": "https://donate.givedirectly.org/",
+      "zakat": {
+        "status": "policy",
+        "url": "https://www.givedirectly.org/zakat",
+        "quote": "We've previously delivered Zakat donations to families in Yemen."
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -2044,8 +2278,14 @@
       "causes": [
         "medical"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "pih.org",
+      "donateUrl": "https://www.pih.org/?form=donate",
+      "zakat": {
+        "status": "none_found",
+        "url": null,
+        "quote": null
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -2095,8 +2335,14 @@
         "medical",
         "emergency relief"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "americares.org",
+      "donateUrl": "https://my.americares.org/give/460978/#!/donation/checkout",
+      "zakat": {
+        "status": "none_found",
+        "url": null,
+        "quote": null
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -2147,8 +2393,14 @@
         "food",
         "children"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "helenkellerintl.org",
+      "donateUrl": "https://giving.helenkellerintl.org/-/XNLWLYAM",
+      "zakat": {
+        "status": "none_found",
+        "url": null,
+        "quote": null
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -2198,8 +2450,14 @@
         "medical",
         "children"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "againstmalaria.com",
+      "donateUrl": "https://www.againstmalaria.com/Donation.aspx",
+      "zakat": {
+        "status": "none_found",
+        "url": null,
+        "quote": null
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -2249,8 +2507,14 @@
         "emergency relief",
         "local us need"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "redcross.org",
+      "donateUrl": "https://www.redcross.org/donate/donation.html",
+      "zakat": {
+        "status": "none_found",
+        "url": null,
+        "quote": null
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -2299,8 +2563,14 @@
       "causes": [
         "medical"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "map.org",
+      "donateUrl": "https://www.map.org/?form=FUNYYRYJQTM",
+      "zakat": {
+        "status": "none_found",
+        "url": null,
+        "quote": null
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,
@@ -2350,8 +2620,14 @@
         "medical",
         "refugees"
       ],
-      "donateUrl": null,
-      "zakatPolicyUrl": null,
+      "website": "doctorsoftheworld.org",
+      "donateUrl": "https://doctorsoftheworld.org/donate/",
+      "zakat": {
+        "status": "none_found",
+        "url": null,
+        "quote": null
+      },
+      "linksNeedCheck": null,
       "launchgoodUrl": null,
       "irsStatus": {
         "inPub78": true,

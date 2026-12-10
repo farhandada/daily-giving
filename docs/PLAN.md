@@ -42,14 +42,14 @@ Who gets left out: charities with no e-filed full Form 990 (990-EZ has no Part I
 
 ## The grade
 
-A number out of 100 with a letter (A+ to F), built only from the stored figures. Every factor is shown with its inputs.
+A number out of 100 with a letter (A+ to F), built only from the stored figures. Every factor is shown with its inputs. Thresholds and sources: `docs/research-findings.md` section 2.
 
 | Factor | Measure | Proposed weight |
 |---|---|---|
-| Money reaching programs | Program services / total expenses | 35 |
+| Money reaching programs | Program services / total expenses | 40 |
 | Fundraising efficiency | Fundraising cost per $1 of contributions | 20 |
 | Financial stability | Months of spending covered by net assets; liabilities vs assets | 20 |
-| Accountability | Files a full e-filed 990, in good IRS standing, recent filing | 25 |
+| Governance | Independent board, audit, policies, as answered on the 990 | 20 |
 
 Overhead (admin + fundraising) is shown on the "Where $100 goes" bar but is not its own factor, so a charity is not punished twice. This follows the "Overhead Myth" letter that Charity Navigator, GuideStar and BBB signed in 2013.
 
