@@ -232,7 +232,23 @@ def read_return(xml_path: Path) -> dict:
             "boardMinutesKept": flag(root, f + "MinutesOfGoverningBodyInd"),
             "ceoPayReviewed": flag(root, f + "CompensationProcessCEOInd"),
             "auditedFinancials": flag(root, f + "FSAuditedInd"),
+            "form990SharedWithBoard": flag(root, f + "Form990ProvidedToGvrnBodyInd"),
         },
+        # Part IV and VI disclosures. Shown as information, never scored.
+        "disclosures": {
+            "diversionOfAssets": flag(root, f + "MaterialDiversionOrMisuseInd"),
+            "excessBenefitTransaction": flag(root, f + "EngagedInExcessBenefitTransInd"),
+            "excessBenefitPriorYear": flag(root, f + "PYExcessBenefitTransInd"),
+            "loanWithInsider": flag(root, f + "LoanOutstandingInd"),
+            "familyOrBusinessTiesAmongLeaders": flag(root, f + "FamilyOrBusinessRlnInd"),
+            "businessWithBoardMember": flag(root, f + "BusinessRlnWithOrgMemInd"),
+            "businessWithLeaderFamily": flag(root, f + "BusinessRlnWithFamMemInd"),
+            "businessWithLeaderOwnedEntity": flag(root, f + "BusinessRlnWith35CtrlEntInd"),
+            "usesProfessionalFundraisers": flag(root, f + "ProfessionalFundraisingInd"),
+            "posts990OnOwnWebsite": flag(root, f + "OwnWebsiteInd"),
+        },
+        "employees": amount(root, f + "TotalEmployeeCnt"),
+        "volunteers": amount(root, f + "TotalVolunteersCnt"),
     }
 
 
@@ -246,6 +262,10 @@ def check(rec: dict) -> list[str]:
         problems.append("programs + management + fundraising does not equal total")
     if e["total"] is not None and rec["totalExpensesSummary"] not in (None, e["total"]):
         problems.append("Part IX total does not match Part I total expenses")
+    d = rec["disclosures"]
+    if d["diversionOfAssets"] or d["excessBenefitTransaction"] or d["excessBenefitPriorYear"]:
+        problems.append("return reports diversion of assets or an excess benefit transaction; "
+                        "read the return before including this charity")
     if not rec["fiscalYearEnd"] or not rec["fiscalYearStart"]:
         problems.append("no fiscal year dates")
     else:

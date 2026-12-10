@@ -66,3 +66,18 @@ Rules:
 - Months of reserve uses total net assets, which includes buildings, so it can overstate cash on hand.
 - Audit answers are as the charity reported them. UNRWA USA and Anera answered "No" to audited financials on these returns; check their filing PDFs before the app shows it.
 - Zero reserve points (Mercy-USA, UMR, Against Malaria Foundation) are real figures: each ended the year with net assets under 1 month of spending.
+
+## 3. More factors: scored or shown? (decided Dec 10)
+
+**Decision: keep the grade at its five factors and show the rest as "Good to know" facts on each charity's page.**
+
+Why, from the 46 returns:
+- **The serious red flags don't vary.** All 46 answered No to diversion of assets and to excess benefit transactions (this year and last). Scoring them would give everyone the same points and push even more charities to 100. The build now stops if any return ever answers Yes, so a person reads it first.
+- **The ones that do vary are disclosures, not findings.** A loan with an insider (1 charity), family or business ties among leaders (5), the 990 not shown to the board (4). Taking points off a named charity for a box nobody has read behind is the riskiest thing this app could do.
+- **A short grade is easier to trust.** Five factors, each tied to one line of the return, is something a donor can check.
+
+**Good to know (shown, not scored),** from `lib/insights.ts`. Fixed sentences filled only with stored figures, each citing its part of the Form 990: total spending, months in reserve, donated goods share (over 30%), government grants share (20% or more), independent board members, audit answer, volunteers, posts its 990 on its own website, uses paid outside fundraisers.
+
+**Stored but kept off screen for now:** insider loans and family or business ties. Schedule L gives the detail (for example, Zakat Foundation of America reports a loan to a controlled entity and three relatives of its executive director on staff). If shown, they must be worded as "reported on its return" with the Schedule L detail, after a person has read it.
+
+**Looked at and left for later:** averaging 3 years of returns like Charity Navigator does. It would steady one-off years, but adds about 100 downloads and breaks the "one return per charity" labels. Below the cut line.
