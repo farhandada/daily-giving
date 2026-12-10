@@ -111,6 +111,9 @@ export default async function CharityPage({ params }: { params: Promise<{ id: st
         {c.factors.some((f) => f.points === null) && (
           <p className="mt-2 text-[13px] text-muted">Parts marked Not available are left out, and the score is out of the rest.</p>
         )}
+        <Link href="/how-we-grade" className="mt-1 inline-flex min-h-11 items-center text-[15px] font-semibold text-give-edge underline underline-offset-2">
+          How we grade
+        </Link>
       </section>
 
       <section className="mt-9">

@@ -94,7 +94,12 @@ export function FindList({ charities, defaultId }: Props) {
               <p className="mt-1 text-[13px] text-muted">spent on programs</p>
             </div>
           </div>
-          <p className="mt-3 text-[13px] text-muted">From its tax return for the {pick.fiscalYear}.</p>
+          <p className="mt-3 text-[13px] text-muted">
+            From its tax return for the {pick.fiscalYear}.{" "}
+            <Link href="/how-we-grade" className="font-semibold text-give-edge underline underline-offset-2">
+              How we grade
+            </Link>
+          </p>
           {zakat && (
             <p className="mt-2 text-[15px]">
               {pick.zakatStatus === "policy" ? "Publishes a zakat policy." : "Says on its website that it accepts zakat."}
