@@ -408,6 +408,1438 @@
         "liabilitiesEndOfYear": 6680294,
         "netAssetsEndOfYear": 123203444
       }
+    },
+    {
+      "id": "human-appeal",
+      "name": "Human Appeal USA",
+      "ein": "87-2410117",
+      "causes": [
+        "emergency relief",
+        "gaza",
+        "orphans",
+        "water",
+        "food"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202620779349301237",
+        "formType": "990",
+        "submittedYear": 2026,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/872410117",
+        "filingName": "HUMAN APPEAL",
+        "fiscalYearStart": "2024-01-01",
+        "fiscalYearEnd": "2024-12-31",
+        "amended": true,
+        "website": "WWW.HUMANAPPEALUSA.ORG",
+        "mission": "HUMAN APPEAL IS A GLOBAL HUMANITARIAN AND DEVELOPMENT ORGANIZATION; THAT SAVES LIVES, ALLEVIATES POVERTY, TRANSFORMS AND EMPOWERS LOCAL COMMUNITIES WHILST CHAMPIONING HUMANITY, IMPARTIALITY, NEUTRALITY, AND INDEPENDENCE.",
+        "expenses": {
+          "total": 28590228,
+          "programs": 19751081,
+          "management": 779375,
+          "fundraising": 8059772
+        },
+        "revenue": 35510010,
+        "contributions": 35510010,
+        "assetsEndOfYear": 14074685,
+        "liabilitiesEndOfYear": 1650414,
+        "netAssetsEndOfYear": 12424271
+      }
+    },
+    {
+      "id": "baitulmaal",
+      "name": "Baitulmaal",
+      "ein": "20-0942434",
+      "causes": [
+        "emergency relief",
+        "gaza",
+        "orphans",
+        "food"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202620139349303207",
+        "formType": "990",
+        "submittedYear": 2026,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/200942434",
+        "filingName": "BAITULMAAL INC",
+        "fiscalYearStart": "2024-01-01",
+        "fiscalYearEnd": "2024-12-31",
+        "amended": true,
+        "website": "WWW.BAITULMAAL.ORG",
+        "mission": "BAITULMAAL PROVIDES LIFE-SAVING, LIFE-SUSTAINING AND LIFE-ENRICHING HUMANITARIAN AID TO UNDER-SERVED POPULATIONS AROUND THE WORLD REGARDLESS OF FAITH OR NATIONALITY.",
+        "expenses": {
+          "total": 71493881,
+          "programs": 66894863,
+          "management": 2264139,
+          "fundraising": 2334879
+        },
+        "revenue": 76144403,
+        "contributions": 75110002,
+        "assetsEndOfYear": 15122789,
+        "liabilitiesEndOfYear": 1752752,
+        "netAssetsEndOfYear": 13370037
+      }
+    },
+    {
+      "id": "umr",
+      "name": "United Mission for Relief and Development",
+      "ein": "27-3175543",
+      "causes": [
+        "emergency relief",
+        "gaza",
+        "food",
+        "medical"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202612889349302636",
+        "formType": "990",
+        "submittedYear": 2026,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/273175543",
+        "filingName": "United Mission For Relief & Development",
+        "fiscalYearStart": "2025-01-01",
+        "fiscalYearEnd": "2025-12-31",
+        "amended": false,
+        "website": "N/A",
+        "mission": "PROVIDE HUMANITARIAN ASSISTANCE SUCH AS MEDICINES, HEALTHCARE, FOOD, WATER, AND HYGIENE SUPPLIES TO DISPLACED, DISADVANTAGED PERSONS, AND REFUGEES DUE TO DISASTERS AND WARS.",
+        "expenses": {
+          "total": 97214630,
+          "programs": 93058123,
+          "management": 1390084,
+          "fundraising": 2766423
+        },
+        "revenue": 96422728,
+        "contributions": 96373801,
+        "assetsEndOfYear": 1790988,
+        "liabilitiesEndOfYear": 1361347,
+        "netAssetsEndOfYear": 429641
+      }
+    },
+    {
+      "id": "mercy-usa",
+      "name": "Mercy-USA for Aid and Development",
+      "ein": "38-2846307",
+      "causes": [
+        "emergency relief",
+        "water",
+        "food",
+        "education",
+        "orphans"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202543089349302819",
+        "formType": "990",
+        "submittedYear": 2025,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/382846307",
+        "filingName": "MERCY-USA FOR AID & DEVELOPMENTINC",
+        "fiscalYearStart": "2024-01-01",
+        "fiscalYearEnd": "2024-12-31",
+        "amended": false,
+        "website": "WWW.MERCYUSA.ORG",
+        "mission": "MERCY-USA IS DEDICATED TO ALLEVIATING HUMAN SUFFERING AND SUPPORTING INDIVIDUALS AND THEIR COMMUNITIES IN THEIR OWN EFFORTS TO BECOME MORE SELF-SUFFICIENT.",
+        "expenses": {
+          "total": 37360820,
+          "programs": 35854889,
+          "management": 385435,
+          "fundraising": 1120496
+        },
+        "revenue": 34922507,
+        "contributions": 34540948,
+        "assetsEndOfYear": 3558923,
+        "liabilitiesEndOfYear": 2270556,
+        "netAssetsEndOfYear": 1288367
+      }
+    },
+    {
+      "id": "iman",
+      "name": "Inner-City Muslim Action Network",
+      "ein": "36-4167433",
+      "causes": [
+        "local us need",
+        "medical",
+        "housing"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202543149349305004",
+        "formType": "990",
+        "submittedYear": 2025,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/364167433",
+        "filingName": "INNER-CITY MUSLIM ACTION NETWORK",
+        "fiscalYearStart": "2024-01-01",
+        "fiscalYearEnd": "2024-12-31",
+        "amended": false,
+        "website": "www.imancentral.org",
+        "mission": "IMANS MISSION IS TO FOSTER HEALTH, WELLNESS, AND HEALING IN THE INNER-CITY BY ORGANIZING FOR SOCIAL CHANGE, CULTIVATING THE ARTS, AND OPERATING A HOLISTIC HEALTH CENTER .",
+        "expenses": {
+          "total": 18915530,
+          "programs": 12515037,
+          "management": 5952225,
+          "fundraising": 448268
+        },
+        "revenue": 18475567,
+        "contributions": 14833752,
+        "assetsEndOfYear": 18312708,
+        "liabilitiesEndOfYear": 4096751,
+        "netAssetsEndOfYear": 14215957
+      }
+    },
+    {
+      "id": "imana",
+      "name": "Islamic Medical Association of North America",
+      "ein": "36-4166125",
+      "causes": [
+        "medical",
+        "emergency relief"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202622439349301482",
+        "formType": "990",
+        "submittedYear": 2026,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/364166125",
+        "filingName": "ISLAMIC MEDICAL ASSOCIATION",
+        "fiscalYearStart": "2025-01-01",
+        "fiscalYearEnd": "2025-12-31",
+        "amended": false,
+        "website": "IMANA.ORG",
+        "mission": "IMANA FOSTERS HEALTH PROMOTION, DISEASE PREVENTION, AND HEALTH MAINTENANCE IN COMMUNITIES AROUND THE WORLD THROUGH DIRECT PATIENT CARE, HEALTH PROGRAMS, AND ADVOCACY.",
+        "expenses": {
+          "total": 3201064,
+          "programs": 2362689,
+          "management": 435284,
+          "fundraising": 403091
+        },
+        "revenue": 2940788,
+        "contributions": 2806494,
+        "assetsEndOfYear": 8314231,
+        "liabilitiesEndOfYear": 58093,
+        "netAssetsEndOfYear": 8256138
+      }
+    },
+    {
+      "id": "sams-foundation",
+      "name": "Syrian American Medical Society Foundation",
+      "ein": "16-1717058",
+      "causes": [
+        "medical",
+        "syria",
+        "emergency relief"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202642729349301164",
+        "formType": "990",
+        "submittedYear": 2026,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/161717058",
+        "filingName": "SYRIAN AMERICAN MEDICAL SOCIETY",
+        "fiscalYearStart": "2025-01-01",
+        "fiscalYearEnd": "2025-12-31",
+        "amended": false,
+        "website": "HTTPS://WWW.SAMS-USA.NET/",
+        "mission": "WE ARE DEDICATED TO DELIVERING LIFE-SAVING SERVICES, REVITALIZING HEALTH SYSTEMS DURING CRISIS AND PROMOTING MEDICAL EDUCATION VIA A NETWORK OF HUMANITARIANS IN SYRIA, THE US, AND BEYOND.",
+        "expenses": {
+          "total": 67268370,
+          "programs": 63013277,
+          "management": 2403217,
+          "fundraising": 1851876
+        },
+        "revenue": 64047120,
+        "contributions": 60261313,
+        "assetsEndOfYear": 32633344,
+        "liabilitiesEndOfYear": 7727185,
+        "netAssetsEndOfYear": 24906159
+      }
+    },
+    {
+      "id": "rahma-worldwide",
+      "name": "Rahma Worldwide",
+      "ein": "47-1304361",
+      "causes": [
+        "emergency relief",
+        "medical",
+        "syria"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202543189349302824",
+        "formType": "990",
+        "submittedYear": 2025,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/471304361",
+        "filingName": "RAHMA WORLDWIDE AID AND DEVELOPMENT",
+        "fiscalYearStart": "2024-01-01",
+        "fiscalYearEnd": "2024-12-31",
+        "amended": false,
+        "website": "www.rahmaww.org",
+        "mission": "RAHMA DELIVERS EMERGENCY AND DEVELOPMENT PROGRAMS TO NEEDY COMMUNITIES, WITHOUT DISCRIMINATION BASED ON GENDER, RACE, RELIGION, OR LOCATION. WE AIM TO EMPOWER AND DEVELOP INDIVIDUALS AND COMMUNITIES AFFECTED BY HARDSHIP GLOBALLY.",
+        "expenses": {
+          "total": 15643867,
+          "programs": 12489121,
+          "management": 1140290,
+          "fundraising": 2014456
+        },
+        "revenue": 22813171,
+        "contributions": 22488817,
+        "assetsEndOfYear": 10948961,
+        "liabilitiesEndOfYear": 42069,
+        "netAssetsEndOfYear": 10906892
+      }
+    },
+    {
+      "id": "mercy-without-limits",
+      "name": "Mercy Without Limits",
+      "ein": "45-5297608",
+      "causes": [
+        "education",
+        "women",
+        "orphans"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202521139349301922",
+        "formType": "990",
+        "submittedYear": 2025,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/455297608",
+        "filingName": "Mercy Without Limits",
+        "fiscalYearStart": "2023-01-01",
+        "fiscalYearEnd": "2023-12-31",
+        "amended": true,
+        "website": "https://mwlimits.org/",
+        "mission": "To educate and empower women and children by enabling them to have an effective and positive role in constructing a better society.",
+        "expenses": {
+          "total": 25919786,
+          "programs": 22890861,
+          "management": 1423373,
+          "fundraising": 1605552
+        },
+        "revenue": 33840877,
+        "contributions": 33830169,
+        "assetsEndOfYear": 20397042,
+        "liabilitiesEndOfYear": 3062396,
+        "netAssetsEndOfYear": 17334646
+      }
+    },
+    {
+      "id": "hidaya",
+      "name": "Hidaya Foundation",
+      "ein": "77-0502583",
+      "causes": [
+        "emergency relief",
+        "water",
+        "orphans",
+        "education"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202502169349300000",
+        "formType": "990",
+        "submittedYear": 2025,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/770502583",
+        "filingName": "HIDAYA FOUNDATION",
+        "fiscalYearStart": "2024-01-01",
+        "fiscalYearEnd": "2024-12-31",
+        "amended": false,
+        "website": "WWW.HIDAYA.ORG",
+        "mission": "TO IMPLEMENT EDUCATIONAL, ENVIRONMENTAL, SOCIAL WELFARE, AND HEALTH CARE PROGRAMS IN ECONOMICALLY DEPRESSED AREAS OF ASIA, AFRICA AND NORTH AMERICA, WITH FOCUS ON PROJECTS WHICH PROMOTE SELF-EMPLOYMENT.",
+        "expenses": {
+          "total": 14394842,
+          "programs": 13631314,
+          "management": 486699,
+          "fundraising": 276829
+        },
+        "revenue": 14190451,
+        "contributions": 13947966,
+        "assetsEndOfYear": 4121802,
+        "liabilitiesEndOfYear": 59,
+        "netAssetsEndOfYear": 4121743
+      }
+    },
+    {
+      "id": "embrace-relief",
+      "name": "Embrace Relief",
+      "ein": "26-2393075",
+      "causes": [
+        "water",
+        "orphans",
+        "emergency relief"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202602049349301315",
+        "formType": "990",
+        "submittedYear": 2026,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/262393075",
+        "filingName": "EMBRACE RELIEF FOUNDATION INC",
+        "fiscalYearStart": "2025-01-01",
+        "fiscalYearEnd": "2025-12-31",
+        "amended": false,
+        "website": "www.embracerelief.org",
+        "mission": "Delivering research-based, sustainable solutions to achieve immediate and lasting improvements in situations of humanitarian emergency and improving the quality of life of individuals and communities enduring chronic hardships.",
+        "expenses": {
+          "total": 4134530,
+          "programs": 3651536,
+          "management": 288489,
+          "fundraising": 194505
+        },
+        "revenue": 4173489,
+        "contributions": 4104991,
+        "assetsEndOfYear": 754504,
+        "liabilitiesEndOfYear": 145140,
+        "netAssetsEndOfYear": 609364
+      }
+    },
+    {
+      "id": "kinder-usa",
+      "name": "KinderUSA",
+      "ein": "75-2999028",
+      "causes": [
+        "gaza",
+        "children",
+        "food",
+        "education"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202631209349301508",
+        "formType": "990",
+        "submittedYear": 2026,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/752999028",
+        "filingName": "KIDS IN NEED OF DEVELOPMENT EDUCATION",
+        "fiscalYearStart": "2025-01-01",
+        "fiscalYearEnd": "2025-12-31",
+        "amended": false,
+        "website": "WWW.KINDERUSA.ORG",
+        "mission": "OUR MISSION IS TO IMPROVE THE LIVES OF PALESTINIAN CHILDREN AND OTHER CHILDREN IN CRISIS THROUGH DEVELOPMENT AND EMERGENCY RELIEF.",
+        "expenses": {
+          "total": 2113785,
+          "programs": 1875043,
+          "management": 121513,
+          "fundraising": 117229
+        },
+        "revenue": 2116594,
+        "contributions": 2053166,
+        "assetsEndOfYear": 2702910,
+        "liabilitiesEndOfYear": 8452,
+        "netAssetsEndOfYear": 2694458
+      }
+    },
+    {
+      "id": "muslim-aid-america",
+      "name": "Muslim Aid America",
+      "ein": "46-2504422",
+      "causes": [
+        "emergency relief",
+        "food",
+        "water"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202622439349301957",
+        "formType": "990",
+        "submittedYear": 2026,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/462504422",
+        "filingName": "MUSLIM AID AMERICA",
+        "fiscalYearStart": "2025-01-01",
+        "fiscalYearEnd": "2025-12-31",
+        "amended": false,
+        "website": "WWW.MAUSA.ORG",
+        "mission": "PROVIDE HELP TO PEOPLE WHO ARE VICTIMS OF NATURAL DISASTERS OR CONFLICTS OR SUFFERING FROM POVERTY, HUNGER, DISEASE, ILLITERACY, DISCRIMINATION, HOMELESSNESS, DEBT, UNEMPLOYMENT, INJUSTICE, OR LACK OF SKILLS OR ECONOMIC OPPORTUNITY.",
+        "expenses": {
+          "total": 28722154,
+          "programs": 27152029,
+          "management": 552152,
+          "fundraising": 1017973
+        },
+        "revenue": 27331347,
+        "contributions": 27465860,
+        "assetsEndOfYear": 3997359,
+        "liabilitiesEndOfYear": 981496,
+        "netAssetsEndOfYear": 3015863
+      }
+    },
+    {
+      "id": "amhp",
+      "name": "American Muslim Health Professionals",
+      "ein": "71-1013651",
+      "causes": [
+        "medical",
+        "local us need"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202513169349301536",
+        "formType": "990",
+        "submittedYear": 2025,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/711013651",
+        "filingName": "American Muslim Health Professionals",
+        "fiscalYearStart": "2024-01-01",
+        "fiscalYearEnd": "2024-12-31",
+        "amended": false,
+        "website": "amhp.us",
+        "mission": "We are a non-profit organization bringing together and strengthening the impact of Muslim health professionals to improve the health and wellness of all Americans.",
+        "expenses": {
+          "total": 384169,
+          "programs": 282545,
+          "management": 101624,
+          "fundraising": 0
+        },
+        "revenue": 469756,
+        "contributions": 415318,
+        "assetsEndOfYear": 303089,
+        "liabilitiesEndOfYear": 2735,
+        "netAssetsEndOfYear": 300354
+      }
+    },
+    {
+      "id": "islamic-scholarship-fund",
+      "name": "Islamic Scholarship Fund",
+      "ein": "20-8540050",
+      "causes": [
+        "education",
+        "local us need"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202501639349301760",
+        "formType": "990",
+        "submittedYear": 2025,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/208540050",
+        "filingName": "Islamic Scholarship Fund",
+        "fiscalYearStart": "2024-01-01",
+        "fiscalYearEnd": "2024-12-31",
+        "amended": false,
+        "website": "islamicscholarshipfund.org",
+        "mission": "Islamic Scholarship Fund's mission is to support American Muslim storytelling & increase representation in fields & occupations that make public policy & influence public opinion by providing scholarships, internships, fellowships, film grants, & mentorship opportunities.",
+        "expenses": {
+          "total": 1329513,
+          "programs": 954798,
+          "management": 204378,
+          "fundraising": 170337
+        },
+        "revenue": 1922887,
+        "contributions": 1649733,
+        "assetsEndOfYear": 3445836,
+        "liabilitiesEndOfYear": 63533,
+        "netAssetsEndOfYear": 3382303
+      }
+    },
+    {
+      "id": "dil",
+      "name": "Developments in Literacy",
+      "ein": "33-0843213",
+      "causes": [
+        "education",
+        "women"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202602589349300405",
+        "formType": "990",
+        "submittedYear": 2026,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/330843213",
+        "filingName": "DEVELOPMENTS IN LITERACY INC",
+        "fiscalYearStart": "2025-01-01",
+        "fiscalYearEnd": "2025-12-31",
+        "amended": false,
+        "website": "www.dil.org",
+        "mission": "DEVELOPMENTS IN LITERACY (DIL) EDUCATES AND EMPOWERS UNDERPRIVILEGED STUDENTS, ESPECIALLY GIRLS, BY OPERATING STUDENT-CENTERED MODEL SCHOOLS; AND PROVIDES HIGH QUALITY",
+        "expenses": {
+          "total": 2720250,
+          "programs": 2542348,
+          "management": 100527,
+          "fundraising": 77375
+        },
+        "revenue": 3021652,
+        "contributions": 2966733,
+        "assetsEndOfYear": 3552668,
+        "liabilitiesEndOfYear": 27122,
+        "netAssetsEndOfYear": 3525546
+      }
+    },
+    {
+      "id": "tcf-usa",
+      "name": "The Citizens Foundation USA",
+      "ein": "41-2046295",
+      "causes": [
+        "education",
+        "children"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202522489349300437",
+        "formType": "990",
+        "submittedYear": 2025,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/412046295",
+        "filingName": "THE CITIZENS FOUNDATION USA",
+        "fiscalYearStart": "2024-01-01",
+        "fiscalYearEnd": "2024-12-31",
+        "amended": false,
+        "website": "WWW.TCFUSA.ORG",
+        "mission": "TCF-USA PROVIDES QUALITY EDUCATION FOR UNDERPRIVILEGED CHILDREN IN PAKISTAN. THE GOAL IS TO BUILD CIVIL SOCIETY AND PROMOTE GENDER EQUALITY. AN ALL-FEMALE FACULTY ENCOURAGES PARENTS TO ENROLL THEIR GIRLS, WHILE SIMULTANEOUSLY CREATING EMPLOYMENT OPPORTUNITIES AS TEACHERS AND PRINCIPALS FOR THOUSANDS OF WOMEN. TCF GRADUATES ARE PROVIDED SUPPORT FOR COLLEGE AND VOCATIONAL TRAINING.",
+        "expenses": {
+          "total": 20041260,
+          "programs": 17718488,
+          "management": 476259,
+          "fundraising": 1846513
+        },
+        "revenue": 21703144,
+        "contributions": 21435979,
+        "assetsEndOfYear": 9144565,
+        "liabilitiesEndOfYear": 380372,
+        "netAssetsEndOfYear": 8764193
+      }
+    },
+    {
+      "id": "anera",
+      "name": "Anera",
+      "ein": "52-0882226",
+      "causes": [
+        "gaza",
+        "refugees",
+        "food",
+        "medical",
+        "education"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202621079349300022",
+        "formType": "990",
+        "submittedYear": 2026,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/520882226",
+        "filingName": "AMERICAN NEAR EAST REFUGEE AID",
+        "fiscalYearStart": "2024-06-01",
+        "fiscalYearEnd": "2025-05-31",
+        "amended": false,
+        "website": "WWW.ANERA.ORG",
+        "mission": "ANERA ADDRESSES THE DEVELOPMENT AND HUMANITARIAN NEEDS OF PALESTINIANS AND OTHER COMMUNITIES IN THE MIDDLE EAST.",
+        "expenses": {
+          "total": 169989821,
+          "programs": 162232402,
+          "management": 5454842,
+          "fundraising": 2302577
+        },
+        "revenue": 176317328,
+        "contributions": 175331187,
+        "assetsEndOfYear": 66090029,
+        "liabilitiesEndOfYear": 19769312,
+        "netAssetsEndOfYear": 46320717
+      }
+    },
+    {
+      "id": "heal-palestine",
+      "name": "HEAL Palestine",
+      "ein": "88-2454707",
+      "causes": [
+        "gaza",
+        "medical",
+        "children"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202640719349301414",
+        "formType": "990",
+        "submittedYear": 2026,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/882454707",
+        "filingName": "HEAL PALESTINE INC",
+        "fiscalYearStart": "2024-01-01",
+        "fiscalYearEnd": "2024-12-31",
+        "amended": true,
+        "website": "N/A",
+        "mission": "HEAL PALESTINE IS A U.S. 501(C)(3) NONPROFIT ORGANIZATION DEDICATED TO IMPROVING THE WELL-BEING OF CHILDREN AND YOUTH IN PALESTINE THROUGH PROGRAMS IN HEALTH, EDUCATION HUMNITARIAN AID, AND LEADERSHIP DEVELOPMENT. THE ORGANIZATION SUPPORTS MEDICAL CARE, MENTAL HEALTH, AND REHABILITATION SERVICES, EXPANDS EDUCATIONS OPPORTUNITIES, PROVIDES ESSENTIAL RELIEF FOR FAMILIEIS FACING HARDSHIP, AND OFFERS YOUTH-FOCUSED INITIATIVES THAT BUILD SKILLS, RESILIENCE, AND COMMUNITY ENGAGEMENT. TOGETHER, THESE PROGRAMS ADVANCE HEALS MISSION TO SUPPORT THE LONG-TERM STABILITY AND DEVELOPMENT OF PALESTINIAN CHILDREN AND THEIR COMMUNITIES.",
+        "expenses": {
+          "total": 8166276,
+          "programs": 7162793,
+          "management": 429810,
+          "fundraising": 573673
+        },
+        "revenue": 20307268,
+        "contributions": 19979279,
+        "assetsEndOfYear": 12506983,
+        "liabilitiesEndOfYear": 365991,
+        "netAssetsEndOfYear": 12140992
+      }
+    },
+    {
+      "id": "unicef-usa",
+      "name": "UNICEF USA",
+      "ein": "13-1760110",
+      "causes": [
+        "children",
+        "emergency relief",
+        "water",
+        "medical"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202630309349300223",
+        "formType": "990",
+        "submittedYear": 2026,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/131760110",
+        "filingName": "UNITED STATES FUND FOR UNICEF",
+        "fiscalYearStart": "2024-07-01",
+        "fiscalYearEnd": "2025-06-30",
+        "amended": false,
+        "website": "WWW.UNICEFUSA.ORG",
+        "mission": "THE ORGANIZATION'S MISSION IS TO RELENTLESSLY PURSUE A BETTER WORLD FOR EVERY CHILD. UNICEF USA ADVANCES THE GLOBAL MISSION OF UNICEF BY RALLYING THE AMERICAN PUBLIC TO SUPPORT THE WORLD'S MOST VULNERABLE CHILDREN. THROUGH FUNDRAISING, ADVOCACY AND EDUCATION IN THE UNITED STATES, THAT DELIVER THE ESSENTIALS THAT GIVE EVERY CHILD A BETTER CHANCE IN LIFE (SEE SCHEDULE O)",
+        "expenses": {
+          "total": 594076448,
+          "programs": 493604863,
+          "management": 19403526,
+          "fundraising": 81068059
+        },
+        "revenue": 835217861,
+        "contributions": 830604668,
+        "assetsEndOfYear": 514509936,
+        "liabilitiesEndOfYear": 72742787,
+        "netAssetsEndOfYear": 441767149
+      }
+    },
+    {
+      "id": "irc",
+      "name": "International Rescue Committee",
+      "ein": "13-5660870",
+      "causes": [
+        "refugees",
+        "emergency relief"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202601529349301355",
+        "formType": "990",
+        "submittedYear": 2026,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/135660870",
+        "filingName": "International Rescue Committee INC",
+        "fiscalYearStart": "2024-10-01",
+        "fiscalYearEnd": "2025-09-30",
+        "amended": false,
+        "website": "WWW.RESCUE.ORG",
+        "mission": "The International Rescue Committee responds to the world's worst humanitarian crises and helps people whose lives and livelihoods are shattered by conflict and disaster to survive, recover, and gain control of their future.",
+        "expenses": {
+          "total": 1276197438,
+          "programs": 1107839558,
+          "management": 100426134,
+          "fundraising": 67931746
+        },
+        "revenue": 1314041795,
+        "contributions": 1270063152,
+        "assetsEndOfYear": 696968906,
+        "liabilitiesEndOfYear": 400992620,
+        "netAssetsEndOfYear": 295976286
+      }
+    },
+    {
+      "id": "mercy-corps",
+      "name": "Mercy Corps",
+      "ein": "91-1148123",
+      "causes": [
+        "emergency relief",
+        "food",
+        "water"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202620309349300817",
+        "formType": "990",
+        "submittedYear": 2026,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/911148123",
+        "filingName": "Mercy Corps",
+        "fiscalYearStart": "2024-07-01",
+        "fiscalYearEnd": "2025-06-30",
+        "amended": false,
+        "website": "www.mercycorps.org",
+        "mission": "Our mission is to alleviate suffering, poverty and oppression by helping people build secure, productive and just communities.",
+        "expenses": {
+          "total": 387107008,
+          "programs": 292097944,
+          "management": 75987508,
+          "fundraising": 19021556
+        },
+        "revenue": 376251780,
+        "contributions": 374420664,
+        "assetsEndOfYear": 383273167,
+        "liabilitiesEndOfYear": 291149251,
+        "netAssetsEndOfYear": 92123916
+      }
+    },
+    {
+      "id": "save-the-children",
+      "name": "Save the Children",
+      "ein": "06-0726487",
+      "causes": [
+        "children",
+        "emergency relief",
+        "education",
+        "gaza"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202642759349301919",
+        "formType": "990",
+        "submittedYear": 2026,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/060726487",
+        "filingName": "SAVE THE CHILDREN FEDERATION INC",
+        "fiscalYearStart": "2025-01-01",
+        "fiscalYearEnd": "2025-12-31",
+        "amended": false,
+        "website": "WWW.SAVETHECHILDREN.ORG",
+        "mission": "SAVE THE CHILDREN BELIEVES EVERY CHILD DESERVES A FUTURE. SINCE OUR FOUNDING OVER 100 YEARS AGO, WE'VE CHANGED THE LIVES OF OVER 1 BILLION CHILDREN. IN THE UNITED STATES AND AROUND THE WORLD, WE WORK EVERY DAY TO GIVE CHILDREN A HEALTHY START IN LIFE, THE OPPORTUNITY TO LEARN, AND PROTECTION FROM HARM. FOR MORE INFORMATION, SEE SCHEDULE O.",
+        "expenses": {
+          "total": 650444223,
+          "programs": 504647689,
+          "management": 67125143,
+          "fundraising": 78671391
+        },
+        "revenue": 619275810,
+        "contributions": 605122859,
+        "assetsEndOfYear": 497204330,
+        "liabilitiesEndOfYear": 145580100,
+        "netAssetsEndOfYear": 351624230
+      }
+    },
+    {
+      "id": "charity-water",
+      "name": "charity: water",
+      "ein": "22-3936753",
+      "causes": [
+        "water"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202602299349300300",
+        "formType": "990",
+        "submittedYear": 2026,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/223936753",
+        "filingName": "CHARITY GLOBAL INC",
+        "fiscalYearStart": "2024-10-01",
+        "fiscalYearEnd": "2025-09-30",
+        "amended": false,
+        "website": "WWW.CHARITYWATER.ORG",
+        "mission": "CHARITY: WATER IS A NON-PROFIT ORGANIZATION BRINGING CLEAN AND SAFE WATER TO PEOPLE AROUND THE WORLD. CONTINUED ON SCHEDULE O.",
+        "expenses": {
+          "total": 88718803,
+          "programs": 66187055,
+          "management": 10115354,
+          "fundraising": 12416394
+        },
+        "revenue": 82267852,
+        "contributions": 76932333,
+        "assetsEndOfYear": 144138029,
+        "liabilitiesEndOfYear": 45461941,
+        "netAssetsEndOfYear": 98676088
+      }
+    },
+    {
+      "id": "water-org",
+      "name": "Water.org",
+      "ein": "58-2060131",
+      "causes": [
+        "water"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202612049349301461",
+        "formType": "990",
+        "submittedYear": 2026,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/582060131",
+        "filingName": "WATERORG",
+        "fiscalYearStart": "2024-10-01",
+        "fiscalYearEnd": "2025-09-30",
+        "amended": false,
+        "website": "WWW.WATER.ORG",
+        "mission": "WATER.ORG'S GOAL IS TO BRING SAFE WATER AND SANITATION TO THE WORLD THROUGH MARKET-DRIVEN SOLUTIONS.",
+        "expenses": {
+          "total": 37137567,
+          "programs": 29597994,
+          "management": 3341664,
+          "fundraising": 4197909
+        },
+        "revenue": 31261309,
+        "contributions": 29547531,
+        "assetsEndOfYear": 49815703,
+        "liabilitiesEndOfYear": 9305550,
+        "netAssetsEndOfYear": 40510153
+      }
+    },
+    {
+      "id": "wck",
+      "name": "World Central Kitchen",
+      "ein": "27-3521132",
+      "causes": [
+        "food",
+        "emergency relief",
+        "gaza"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202632809349300823",
+        "formType": "990",
+        "submittedYear": 2026,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/273521132",
+        "filingName": "WORLD CENTRAL KITCHEN INC",
+        "fiscalYearStart": "2025-01-01",
+        "fiscalYearEnd": "2025-12-31",
+        "amended": false,
+        "website": "WWW.WCK.ORG",
+        "mission": "WORLD CENTRAL KITCHEN (WCK) IS FIRST TO THE FRONTLINES, PROVIDING MEALS IN RESPONSE TO HUMANITARIAN, CLIMATE, AND COMMUNITY CRISES.",
+        "expenses": {
+          "total": 427568770,
+          "programs": 388523755,
+          "management": 20391544,
+          "fundraising": 18653471
+        },
+        "revenue": 434429252,
+        "contributions": 428237074,
+        "assetsEndOfYear": 243177888,
+        "liabilitiesEndOfYear": 40187637,
+        "netAssetsEndOfYear": 202990251
+      }
+    },
+    {
+      "id": "care",
+      "name": "CARE",
+      "ein": "13-1685039",
+      "causes": [
+        "emergency relief",
+        "food",
+        "women"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202523579349300712",
+        "formType": "990",
+        "submittedYear": 2025,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/131685039",
+        "filingName": "COOPERATIVE FOR ASSISTANCE AND RELIEF",
+        "fiscalYearStart": "2024-07-01",
+        "fiscalYearEnd": "2025-06-30",
+        "amended": false,
+        "website": "WWW.CARE.ORG",
+        "mission": "THE COOPERATIVE FOR ASSISTANCE AND RELIEF EVERYWHERE, INC. AND ITS SUBSIDIARIES (CARE OR THE ORGANIZATION) WAS ESTABLISHED IN 1945 AND IS AN INTERNATIONAL HUMANITARIAN ORGANIZATION DELIVERING EMERGENCY RELIEF AND LONG-TERM INTERNATIONAL DEVELOPMENT PROGRAMS. CARE'S MISSION IS TO WORK AROUND THE GLOBE TO SAVE LIVES, DEFEAT POVERTY AND ACHIEVE SOCIAL JUSTICE. CARE SEEKS A WORLD OF HOPE, INCLUSION, AND SOCIAL JUSTICE, WHERE POVERTY HAS BEEN OVERCOME AND ALL PEOPLE LIVE WITH DIGNITY AND SECURITY. CARE OPERATES PROGRAMS IN MORE THAN 46 COUNTRIES THROUGHOUT AFRICA, ASIA, EUROPE, AND THE AMERICAS.",
+        "expenses": {
+          "total": 836532086,
+          "programs": 751224764,
+          "management": 29778692,
+          "fundraising": 55528630
+        },
+        "revenue": 832911696,
+        "contributions": 809478986,
+        "assetsEndOfYear": 612669143,
+        "liabilitiesEndOfYear": 227134496,
+        "netAssetsEndOfYear": 385534647
+      }
+    },
+    {
+      "id": "imc",
+      "name": "International Medical Corps",
+      "ein": "95-3949646",
+      "causes": [
+        "medical",
+        "emergency relief"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202611289349300921",
+        "formType": "990",
+        "submittedYear": 2026,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/953949646",
+        "filingName": "INTERNATIONAL MEDICAL CORPS",
+        "fiscalYearStart": "2024-07-01",
+        "fiscalYearEnd": "2025-06-30",
+        "amended": false,
+        "website": "WWW.INTERNATIONALMEDICALCORPS.ORG",
+        "mission": "TO SAVE LIVES & RELIEVE SUFFERING THROUGH HEALTH INTERVENTIONS & RELATED ACTIVITIES THAT STRENGTHEN COMMUNITIES AFFECTED BY CONFLICT, NATURAL DISASTERS & DISEASE OUTBREAKS.",
+        "expenses": {
+          "total": 224942687,
+          "programs": 195807354,
+          "management": 23224634,
+          "fundraising": 5910699
+        },
+        "revenue": 235323065,
+        "contributions": 231907596,
+        "assetsEndOfYear": 132578637,
+        "liabilitiesEndOfYear": 47099729,
+        "netAssetsEndOfYear": 85478908
+      }
+    },
+    {
+      "id": "givedirectly",
+      "name": "GiveDirectly",
+      "ein": "27-1661997",
+      "causes": [
+        "poverty",
+        "emergency relief"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202523109349303682",
+        "formType": "990",
+        "submittedYear": 2025,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/271661997",
+        "filingName": "GIVEDIRECTLY INC",
+        "fiscalYearStart": "2024-01-01",
+        "fiscalYearEnd": "2024-12-31",
+        "amended": false,
+        "website": "WWW.GIVEDIRECTLY.ORG",
+        "mission": "TO REDUCE POVERTY BY PROVIDING FINANCIAL ASSISTANCE DIRECTLY TO THOSE IN NEED.",
+        "expenses": {
+          "total": 130406116,
+          "programs": 113567081,
+          "management": 9518089,
+          "fundraising": 7320946
+        },
+        "revenue": 206811067,
+        "contributions": 201022303,
+        "assetsEndOfYear": 246022604,
+        "liabilitiesEndOfYear": 44047638,
+        "netAssetsEndOfYear": 201974966
+      }
+    },
+    {
+      "id": "pih",
+      "name": "Partners In Health",
+      "ein": "04-3567502",
+      "causes": [
+        "medical"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202640999349300744",
+        "formType": "990",
+        "submittedYear": 2026,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/043567502",
+        "filingName": "PARTNERS IN HEALTH A NONPROFIT CORPORATION",
+        "fiscalYearStart": "2024-07-01",
+        "fiscalYearEnd": "2025-06-30",
+        "amended": false,
+        "website": "www.pih.org",
+        "mission": "Partners In Health (PIH) is a non-profit, global health organization that fights social injustice by bringing the benefits of modern medical science first and foremost to the most vulnerable communities worldwide. In Haiti, Malawi, Rwanda, Sierra Leone, Liberia, Lesotho, Peru, Mexico, Kazakhstan, U.S., and Navajo Nation, PIH's work focuses on those who would not otherwise have access to quality health care. PIH partners with the world's leading academic institutions to create rigorous evidence that shapes more sound and all-inclusive global health policies. PIH also supports local governments' efforts to build capacity and strengthen national health systems.",
+        "expenses": {
+          "total": 240340061,
+          "programs": 208171998,
+          "management": 19788597,
+          "fundraising": 12379466
+        },
+        "revenue": 284697820,
+        "contributions": 274851811,
+        "assetsEndOfYear": 386648956,
+        "liabilitiesEndOfYear": 47639130,
+        "netAssetsEndOfYear": 339009826
+      }
+    },
+    {
+      "id": "americares",
+      "name": "Americares",
+      "ein": "06-1008595",
+      "causes": [
+        "medical",
+        "emergency relief"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202641249349302669",
+        "formType": "990",
+        "submittedYear": 2026,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/061008595",
+        "filingName": "AMERICARES FOUNDATION INC",
+        "fiscalYearStart": "2024-07-01",
+        "fiscalYearEnd": "2025-06-30",
+        "amended": false,
+        "website": "WWW.AMERICARES.ORG",
+        "mission": "SEE SCHEDULE O",
+        "expenses": {
+          "total": 1898801276,
+          "programs": 1862025613,
+          "management": 15708644,
+          "fundraising": 21067019
+        },
+        "revenue": 1851063617,
+        "contributions": 1846800182,
+        "assetsEndOfYear": 372542711,
+        "liabilitiesEndOfYear": 31854134,
+        "netAssetsEndOfYear": 340688577
+      }
+    },
+    {
+      "id": "hki",
+      "name": "Helen Keller Intl",
+      "ein": "13-5562162",
+      "causes": [
+        "medical",
+        "food",
+        "children"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202610919349301471",
+        "formType": "990",
+        "submittedYear": 2026,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/135562162",
+        "filingName": "HELEN KELLER INTERNATIONAL",
+        "fiscalYearStart": "2024-07-01",
+        "fiscalYearEnd": "2025-06-30",
+        "amended": false,
+        "website": "WWW.HELENKELLERINTL.ORG",
+        "mission": "GUIDED BY HER REMARKABLE LEGACY OF ITS CO-FOUNDER, HELEN KELLER, HELEN KELLER INTL PARTNERS WITH COMMUNITIES THAT ARE STRIVING TO OVERCOME LONGSTANDING CYCLES OF POVERTY. BY DELIVERING THE ESSENTIAL BUILDING BLOCKS OF GOOD HEALTH, SOUND NUTRITION, AND CLEAR VISION, WE HELP MILLIONS OF PEOPLE CREATE LASTING CHANGE IN THEIR OWN LIVES. WORKING IN 20 COUNTRIES WITH NEARLY 1,000 STAFF ACROSS AFRICA, ASIA, EUROPE, AND THE UNITED STATES, AND TOGETHER WITH A GLOBAL COMMUNITY OF SUPPORTERS, WE HELP ENSURE EVERY PERSON HAS THE OPPORTUNITY AS HELEN DID TO REACH THEIR TRUE POTENTIAL.",
+        "expenses": {
+          "total": 115343527,
+          "programs": 94330464,
+          "management": 16373434,
+          "fundraising": 4639629
+        },
+        "revenue": 120225051,
+        "contributions": 114726365,
+        "assetsEndOfYear": 166255533,
+        "liabilitiesEndOfYear": 42496521,
+        "netAssetsEndOfYear": 123759012
+      }
+    },
+    {
+      "id": "amf",
+      "name": "Against Malaria Foundation",
+      "ein": "20-3069841",
+      "causes": [
+        "medical",
+        "children"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202512959349302251",
+        "formType": "990",
+        "submittedYear": 2025,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/203069841",
+        "filingName": "The Against Malaria Foundation",
+        "fiscalYearStart": "2024-07-01",
+        "fiscalYearEnd": "2025-06-30",
+        "amended": false,
+        "website": "www.againstmalaria.com",
+        "mission": "To help towards the control over, and eventual eradication of malaria.",
+        "expenses": {
+          "total": 119155737,
+          "programs": 119155737,
+          "management": 0,
+          "fundraising": 0
+        },
+        "revenue": 119395632,
+        "contributions": 119395632,
+        "assetsEndOfYear": 288354,
+        "liabilitiesEndOfYear": 0,
+        "netAssetsEndOfYear": 288354
+      }
+    },
+    {
+      "id": "red-cross",
+      "name": "American Red Cross",
+      "ein": "53-0196605",
+      "causes": [
+        "emergency relief",
+        "local us need"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202640829349300109",
+        "formType": "990",
+        "submittedYear": 2026,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/530196605",
+        "filingName": "American National Red Cross & Its Constituent Chapters and Branches",
+        "fiscalYearStart": "2024-07-01",
+        "fiscalYearEnd": "2025-06-30",
+        "amended": false,
+        "website": "WWW.REDCROSS.ORG",
+        "mission": "THE AMERICAN RED CROSS PREVENTS AND ALLEVIATES HUMAN SUFFERING IN THE FACE OF EMERGENCIES BY MOBILIZING THE POWER OF VOLUNTEERS AND THE GENEROSITY OF DONORS.",
+        "expenses": {
+          "total": 3285857544,
+          "programs": 2985109298,
+          "management": 105697639,
+          "fundraising": 195050607
+        },
+        "revenue": 3916983933,
+        "contributions": 1312795481,
+        "assetsEndOfYear": 5052941623,
+        "liabilitiesEndOfYear": 936710734,
+        "netAssetsEndOfYear": 4116230889
+      }
+    },
+    {
+      "id": "map-international",
+      "name": "MAP International",
+      "ein": "36-2586390",
+      "causes": [
+        "medical"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202620559349302102",
+        "formType": "990",
+        "submittedYear": 2026,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/362586390",
+        "filingName": "MAP International Inc",
+        "fiscalYearStart": "2024-10-01",
+        "fiscalYearEnd": "2025-09-30",
+        "amended": false,
+        "website": "www.map.org",
+        "mission": "MAP International is a Christian organization providing life-changing medicines and health supplies to people in need.",
+        "expenses": {
+          "total": 1344450882,
+          "programs": 1337791201,
+          "management": 1541355,
+          "fundraising": 5118326
+        },
+        "revenue": 1379040410,
+        "contributions": 1375423949,
+        "assetsEndOfYear": 363727957,
+        "liabilitiesEndOfYear": 5032534,
+        "netAssetsEndOfYear": 358695423
+      }
+    },
+    {
+      "id": "doctors-of-the-world",
+      "name": "Doctors of the World USA",
+      "ein": "35-2426718",
+      "causes": [
+        "medical",
+        "refugees"
+      ],
+      "donateUrl": null,
+      "zakatPolicyUrl": null,
+      "launchgoodUrl": null,
+      "irsStatus": {
+        "inPub78": true,
+        "revoked": false
+      },
+      "filing": {
+        "objectId": "202533159349305398",
+        "formType": "990",
+        "submittedYear": 2025,
+        "sourceUrl": "https://projects.propublica.org/nonprofits/organizations/352426718",
+        "filingName": "DOCTORS OF THE WORLD USA INC",
+        "fiscalYearStart": "2024-01-01",
+        "fiscalYearEnd": "2024-12-31",
+        "amended": false,
+        "website": "WWW.DOCTORSOFTHEWORLD.ORG",
+        "mission": "DOCTORS OF THE WORLD USA (DOTW USA) PROVIDES EMERGENCY AND LONG-TERM MEDICAL CARE TO VULNERABLE PEOPLE, WORLDWIDE. AS PART OF THE MEDECINS DU MONDE (MDM) INTERNATIONAL NETWORK, WE STRENGTHEN PEOPLE'S ACCESS TO QUALITY MEDICAL SERVICES AND ADVOCATE TO END INEQUITIES.",
+        "expenses": {
+          "total": 17573818,
+          "programs": 16984468,
+          "management": 274512,
+          "fundraising": 314838
+        },
+        "revenue": 17671630,
+        "contributions": 17611453,
+        "assetsEndOfYear": 5308975,
+        "liabilitiesEndOfYear": 3505413,
+        "netAssetsEndOfYear": 1803562
+      }
     }
   ]
 }
