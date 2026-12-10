@@ -32,7 +32,8 @@ Full context lives in `docs/BUILD_HANDOFF.md`. Read it before any build work. Th
 - Verify facts before stating them. Never guess a number.
 - When he says something "looks AI", ask what specifically is off.
 
-## Status (Dec 10)
-- Design direction picked (above).
-- Stack proposed, **awaiting his approval**: Next.js + TypeScript + Tailwind on Vercel, charity data as checked-in JSON built by a script, one server route calling Claude for matching, localStorage for streak, web app manifest.
-- Still open: app name (repo is `daily-giving` for now), score weights, default daily amount, Claude API key, teammates, ProPublica program/admin/fundraising split (handoff section 7).
+## Status (Dec 10, afternoon)
+- Stack approved and live: https://daily-giving.vercel.app (Vercel, auto-deploys from `main`).
+- Plan with research findings: `docs/PLAN.md` (wins over the handoff where they differ).
+- Data: `python3 scripts/build_data.py` builds `data/charities.json` from IRS 990 e-file XML. 46 charities pass. Draft for Farhan: `docs/charity-list-draft.md`.
+- Still open: app name, grade weights, daily amount ($3 proposed), Claude API key, donation and zakat policy URLs per charity, how to treat donated goods in the grade.

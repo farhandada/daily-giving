@@ -6,7 +6,7 @@
 
 **Still to fill in for each charity (next step):** its own donation page and, if it publishes one, its zakat policy page. Both will come from the charity's own website.
 
-**One thing to decide about the grade:** Direct Relief, Americares and MAP International mostly give donated medicines, valued at market price. That makes their programs share look close to 100%. Options: keep them as they are, add a note on their page, or leave them out.
+**One thing to decide about the grade:** some charities receive most of their gifts as donated goods (medicines, food, supplies), valued at market price on the return. That can push their programs share up. From each return's Part VIII, the charities where over 30% of contributions were non-cash are: MAP International 99%, Direct Relief 95%, Americares 95%, United Mission for Relief and Development 94%, Anera 72%, Baitulmaal 70%, Muslim Aid America 70%, ICNA Relief USA 49%, Mercy-USA 47%, SAMS Foundation 43%, Helping Hand 36%, MedGlobal 35%, Mercy Without Limits 33%. Donated goods are real aid, so my suggestion is to keep them and show the non-cash share on the charity's page, without changing the grade.
 
 ## Muslim-led and Muslim-community focused (25)
 
@@ -42,7 +42,7 @@
 
 | Charity | EIN | Causes | Fiscal year end | Programs share | Total spending | Notes |
 |---|---|---|---|---|---|---|
-| Direct Relief | 95-1831116 | medical, emergency relief | 2025-06 | 99% | $2,307.0M | Mostly donated medicines valued at market price, which pushes the programs share near 100%. |
+| Direct Relief | 95-1831116 | medical, emergency relief | 2025-06 | 99% | $2,307.0M |  |
 | UNRWA USA | 20-2714426 | gaza, refugees, education, medical | 2024-12 | 95% | $48.9M |  |
 | Doctors Without Borders USA | 13-3433452 | medical, emergency relief | 2024-12 | 84% | $774.3M |  |
 | Anera | 52-0882226 | gaza, refugees, food, medical, education | 2025-05 | 95% | $170.0M |  |
@@ -57,16 +57,16 @@
 | International Medical Corps | 95-3949646 | medical, emergency relief | 2025-06 | 87% | $224.9M |  |
 | GiveDirectly | 27-1661997 | poverty, emergency relief | 2024-12 | 87% | $130.4M |  |
 | Partners In Health | 04-3567502 | medical | 2025-06 | 87% | $240.3M |  |
-| Americares | 06-1008595 | medical, emergency relief | 2025-06 | 98% | $1,898.8M | Mostly donated medicines valued at market price, which pushes the programs share near 100%. |
+| Americares | 06-1008595 | medical, emergency relief | 2025-06 | 98% | $1,898.8M |  |
 | Helen Keller Intl | 13-5562162 | medical, food, children | 2025-06 | 82% | $115.3M |  |
 | Against Malaria Foundation | 20-3069841 | medical, children | 2025-06 | 100% | $119.2M |  |
 | American Red Cross | 53-0196605 | emergency relief, local us need | 2025-06 | 91% | $3,285.9M |  |
-| MAP International | 36-2586390 | medical | 2025-09 | 100% | $1,344.5M | Mostly donated medicines valued at market price, which pushes the programs share near 100%. |
+| MAP International | 36-2586390 | medical | 2025-09 | 100% | $1,344.5M |  |
 | Doctors of the World USA | 35-2426718 | medical, refugees | 2024-12 | 97% | $17.6M |  |
 
 ## Considered and left out
 
-- Life for Relief and Development: past federal investigation; left out to be safe.
+- Life for Relief and Development: left out for now; add it back if you want it.
 - Humanity First USA: Ahmadiyya-affiliated; many donors would not expect it in a Muslim giving app. Add back if you want it.
 - World Vision: Christian ministry with faith-based hiring; add back if you want it.
 - Feeding America, World Food Program USA, Muslim food banks, UMMA Clinic, Nisa Homes: could not confirm a full e-filed 990 under that name in the IRS indexes yet.
