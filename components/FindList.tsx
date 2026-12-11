@@ -71,7 +71,12 @@ export function FindList({ charities, defaultId }: Props) {
 
   const pick = matches.find((c) => c.donateUrl) ?? null;
   const rest = matches.filter((c) => c !== pick);
-  const causeWords = !q ? "any cause" : hitCauses.length === 1 ? hitCauses[0] : `\u201c${query.trim()}\u201d`;
+  // Only name the cause when the top pick is really tagged with it; otherwise quote the search.
+  const causeWords = !q
+    ? "any cause"
+    : hitCauses.length === 1 && pick?.causes.includes(hitCauses[0])
+      ? hitCauses[0]
+      : `\u201c${query.trim()}\u201d`;
 
   function choose(id: string) {
     if (!snap) return;
