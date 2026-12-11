@@ -8,7 +8,33 @@ import { DAILY_AMOUNT, getServerSnapshot, getSnapshot, subscribe, update } from 
 
 type Props = { charities: CharitySummary[]; defaultId: string };
 
-const ANY = "";
+// Everyday words people type, mapped to the causes in the charity table.
+const WORDS: Record<string, string[]> = {
+  gaza: ["gaza", "palestine", "palestinian", "palestinians"],
+  food: ["food", "hunger", "hungry", "meals", "feed", "feeding"],
+  water: ["water", "wells", "well", "clean water", "thirst"],
+  orphans: ["orphans", "orphan", "sponsor"],
+  children: ["children", "child", "kids", "kid", "babies"],
+  medical: ["medical", "health", "doctors", "doctor", "medicine", "hospital", "hospitals"],
+  "emergency relief": ["emergency", "relief", "disaster", "earthquake", "flood", "floods", "war", "crisis"],
+  refugees: ["refugees", "refugee", "displaced"],
+  education: ["education", "school", "schools", "learning", "literacy", "students"],
+  "local us need": ["usa", "us", "america", "american", "local"],
+  housing: ["housing", "homeless", "shelter", "homes"],
+  poverty: ["poverty", "poor", "cash"],
+  women: ["women", "woman", "mothers", "girls"],
+  syria: ["syria", "syrian"],
+};
+
+const norm = (t: string) => t.toLowerCase().trim().replace(/\s+/g, " ");
+
+function causeMatches(raw: string, q: string): boolean {
+  const cause = norm(raw);
+  if (cause.startsWith(q) || q.includes(cause)) return true;
+  const words = WORDS[cause] ?? [];
+  return q.length >= 2 && words.some((w) => w.startsWith(q) || q.split(" ").includes(w));
+}
+
 const takesZakat = (s: string) => s === "policy" || s === "accepts";
 
 // Best grade first; among equal grades, the bigger share spent on programs.
@@ -19,9 +45,10 @@ export function FindList({ charities, defaultId }: Props) {
   const router = useRouter();
   const snap = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const currentId = snap?.charityId ?? defaultId;
-  const [cause, setCause] = useState(ANY);
+  const [query, setQuery] = useState("");
   const [zakat, setZakat] = useState(false);
-  const selectId = useId();
+  const inputId = useId();
+  const q = norm(query);
 
   // Causes, most common first, from the charity table.
   const causes = useMemo(() => {
@@ -30,18 +57,21 @@ export function FindList({ charities, defaultId }: Props) {
     return [...n.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([x]) => x);
   }, [charities]);
 
+  // Causes the search words point to, and charities whose name matches.
+  const hitCauses = useMemo(() => (q ? causes.filter((x) => causeMatches(x, q)) : []), [causes, q]);
+
   const matches = useMemo(
     () =>
       charities
-        .filter((c) => cause === ANY || c.causes.includes(cause))
+        .filter((c) => !q || c.causes.some((x) => hitCauses.includes(x)) || norm(c.name).includes(q))
         .filter((c) => !zakat || takesZakat(c.zakatStatus))
         .sort(rank),
-    [charities, cause, zakat],
+    [charities, q, hitCauses, zakat],
   );
 
   const pick = matches.find((c) => c.donateUrl) ?? null;
   const rest = matches.filter((c) => c !== pick);
-  const causeWords = cause === ANY ? "any cause" : cause;
+  const causeWords = !q ? "any cause" : hitCauses.length === 1 ? hitCauses[0] : `\u201c${query.trim()}\u201d`;
 
   function choose(id: string) {
     if (!snap) return;
@@ -51,28 +81,41 @@ export function FindList({ charities, defaultId }: Props) {
 
   return (
     <>
-      <h1 className="sr-only">Find a charity</h1>
-      <div className="text-[32px] leading-[1.15] font-extrabold">
-        <label htmlFor={selectId}>I want to help with </label>
-        <span className="relative inline-flex items-center border-b-[3px] border-flame-deep text-flame-deep">
-          <select
-            id={selectId}
-            value={cause}
-            onChange={(e) => setCause(e.target.value)}
-            className="cursor-pointer appearance-none bg-transparent pr-7 font-extrabold first-letter:uppercase"
-          >
-            <option value={ANY}>any cause</option>
-            {causes.map((x) => (
-              <option key={x} value={x}>
-                {x}
-              </option>
-            ))}
-          </select>
-          <svg className="pointer-events-none absolute right-0" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="m6 9 6 6 6-6" />
-          </svg>
-        </span>
+      <h1 className="text-[28px] leading-tight font-extrabold">Find a charity</h1>
+      <label htmlFor={inputId} className="mt-4 block text-[17px] font-bold">
+        What do you want to give to?
+      </label>
+      <div className="relative mt-2">
+        <svg className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-muted" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input
+          id={inputId}
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Try Gaza, water or orphans"
+          autoComplete="off"
+          enterKeyHint="search"
+          className="h-13 w-full rounded-xl border-2 border-locked-edge bg-page pr-3 pl-11 text-[17px] placeholder:text-muted focus:border-flame-deep"
+        />
       </div>
+      {!q && (
+        <p className="mt-2 flex flex-wrap items-center gap-x-4 text-[15px]">
+          <span className="text-muted">Popular</span>
+          {causes.slice(0, 4).map((x) => (
+            <button
+              key={x}
+              type="button"
+              onClick={() => setQuery(x)}
+              className="min-h-11 font-semibold text-give-edge underline underline-offset-2 first-letter:uppercase"
+            >
+              {x}
+            </button>
+          ))}
+        </p>
+      )}
       <label className="mt-3 flex min-h-11 w-fit cursor-pointer items-center gap-3 text-[15px]">
         <input type="checkbox" checked={zakat} onChange={(e) => setZakat(e.target.checked)} className="size-5 accent-[var(--give)]" />
         This is my zakat
@@ -124,13 +167,13 @@ export function FindList({ charities, defaultId }: Props) {
           </p>
         </section>
       ) : (
-        <p className="mt-8 text-[15px]">No charity in our list matches that yet. Try another cause.</p>
+        <p className="mt-8 text-[15px]">Nothing in our list matches that yet. Try a cause like water, food or orphans.</p>
       )}
 
       {rest.length > 0 && (
         <section className="mt-6">
           <div className="flex items-end justify-between gap-4 border-b-2 border-hairline pb-1 text-sm font-bold text-muted">
-            <h2>{cause === ANY ? "All other charities" : `Also for ${cause}`}, best grade first</h2>
+            <h2>{!q ? "All other charities" : "Other matches"}, best grade first</h2>
             <p className="shrink-0 text-[12px]" aria-hidden="true">Programs<span className="ml-4 inline-block w-9 text-right">Grade</span></p>
           </div>
           <ul>
