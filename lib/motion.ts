@@ -22,3 +22,12 @@ export const staggered = (gap: number, delay = 0): Variants => ({
   hidden: {},
   show: { transition: { delayChildren: stagger(gap, { startDelay: delay }) } },
 });
+
+// True once the app has hydrated. Anything rendered in the first server HTML
+// shows its real value; only things that mount later (in-app navigation)
+// animate in from zero, so a slow script never leaves a wrong number on screen.
+let hydrated = false;
+export const markHydrated = () => {
+  hydrated = true;
+};
+export const isHydrated = () => hydrated;
