@@ -3,7 +3,7 @@
 import * as m from "motion/react-m";
 import { AnimatePresence, useReducedMotion } from "motion/react";
 import { useRouter } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useId, useRef, useState } from "react";
 import { lastAmount, recordGift } from "@/lib/give";
 import { EASE } from "@/lib/motion";
 import { money, parseAmount } from "@/lib/money";
@@ -30,12 +30,9 @@ export function GiveButton({ charity, label, onGave }: Props) {
   const [text, setText] = useState("");
   const done = useRef(false);
   const amountId = useId();
-  const question = useRef<HTMLParagraphElement>(null);
-
-  // The give button is gone once the question shows, so keep focus with the question.
-  useEffect(() => {
-    if (asking) question.current?.focus();
-  }, [asking]);
+  // The give button is gone once the question shows, so move focus to the
+  // question when it mounts (after the button's exit animation).
+  const question = useCallback((el: HTMLParagraphElement | null) => el?.focus(), []);
   const amount = parseAmount(text);
 
   if (!charity.donateUrl) {
