@@ -1,4 +1,5 @@
 import { stagger, useReducedMotion, type Variants } from "motion/react";
+import { useState, useSyncExternalStore } from "react";
 
 export const EASE = [0.2, 0.8, 0.2, 1] as const;
 
@@ -23,11 +24,14 @@ export const staggered = (gap: number, delay = 0): Variants => ({
   show: { transition: { delayChildren: stagger(gap, { startDelay: delay }) } },
 });
 
-// True once the app has hydrated. Anything rendered in the first server HTML
-// shows its real value; only things that mount later (in-app navigation)
-// animate in from zero, so a slow script never leaves a wrong number on screen.
-let hydrated = false;
-export const markHydrated = () => {
-  hydrated = true;
-};
-export const isHydrated = () => hydrated;
+const noSubscribe = () => () => {};
+
+// False for anything in the server HTML (it shows real values at once), true
+// for things mounted later by an in-app tap, which may animate in from zero.
+// useSyncExternalStore reads the server snapshot while hydrating, including
+// Suspense content that hydrates late; useState keeps the first answer.
+export function useAnimateIn(): boolean {
+  const hydrating = useSyncExternalStore(noSubscribe, () => false, () => true);
+  const [animateIn] = useState(!hydrating);
+  return animateIn;
+}

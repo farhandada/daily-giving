@@ -2,8 +2,8 @@
 
 import * as m from "motion/react-m";
 import { animate, useMotionValue, useReducedMotion, useTransform } from "motion/react";
-import { useLayoutEffect, useState } from "react";
-import { EASE, isHydrated } from "@/lib/motion";
+import { useLayoutEffect } from "react";
+import { EASE, useAnimateIn } from "@/lib/motion";
 import { money } from "@/lib/money";
 
 // Reveals a bar from left to right, so the eye reads it as an amount filling up.
@@ -11,7 +11,7 @@ type BarProps = { className?: string; style?: React.CSSProperties; delay?: numbe
 
 export function RevealBar({ className, style, delay = 0.15, children }: BarProps) {
   const reduce = useReducedMotion();
-  const [animateIn] = useState(isHydrated);
+  const animateIn = useAnimateIn();
   return (
     <m.div
       className={className}
@@ -33,7 +33,7 @@ const show = (n: number, f: Format) => (f === "money" ? money(n) : f === "percen
 export function CountUp({ value, format = "int", delay = 0.1 }: { value: number; format?: Format; delay?: number }) {
   const reduce = useReducedMotion();
   // Starts at the real value. Counts up only when mounted after the first paint.
-  const [countUp] = useState(isHydrated);
+  const countUp = useAnimateIn();
   const n = useMotionValue(value);
   const text = useTransform(() => show(format === "money" ? Math.round(n.get() * 100) / 100 : n.get(), format));
 
