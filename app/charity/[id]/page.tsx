@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { GiveButton } from "@/components/GiveButton";
+import { CountUp, RevealBar } from "@/components/MotionBits";
 import { charities, charityDetail } from "@/lib/charities";
 
 export function generateStaticParams() {
@@ -80,7 +81,9 @@ async function CharityDetails({ params }: { params: Promise<{ id: string }> }) {
           {c.letter}
         </p>
         <p className="pb-1 text-[15px]">
-          <span className="block font-bold">{c.score} out of 100</span>
+          <span className="block font-bold">
+            <CountUp value={c.score} /> out of 100
+          </span>
           <span className="block text-muted">Tax return for the {c.fiscalYear}</span>
         </p>
       </div>
@@ -89,11 +92,11 @@ async function CharityDetails({ params }: { params: Promise<{ id: string }> }) {
         <h2 className="text-lg font-extrabold">Where the money went</h2>
         {parts ? (
           <>
-            <div className="mt-3 flex h-4 gap-0.5 overflow-hidden rounded-full" aria-hidden="true">
+            <RevealBar className="mt-3 flex h-4 gap-0.5 overflow-hidden rounded-full">
               {parts.map((p) => (
                 <div key={p.key} className={p.color} style={{ width: `${p.value}%` }} />
               ))}
-            </div>
+            </RevealBar>
             <dl className="mt-3 grid grid-cols-3 gap-2">
               {parts.map((p) => (
                 <div key={p.key}>
@@ -101,7 +104,9 @@ async function CharityDetails({ params }: { params: Promise<{ id: string }> }) {
                     <span className={`size-2.5 shrink-0 rounded-full ${p.color}`} aria-hidden="true" />
                     {p.label}
                   </dt>
-                  <dd className="mt-0.5 text-[26px] leading-none font-extrabold [font-stretch:75%]">{p.value}%</dd>
+                  <dd className="mt-0.5 text-[26px] leading-none font-extrabold [font-stretch:75%]">
+                    <CountUp value={p.value} format="percent" delay={0.2} />
+                  </dd>
                 </div>
               ))}
             </dl>

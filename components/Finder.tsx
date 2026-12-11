@@ -8,6 +8,7 @@ import type { CharitySummary } from "@/lib/charities";
 import { EASE } from "@/lib/motion";
 import { REGIONS, regionLabel } from "@/lib/regions";
 import { GiveButton } from "./GiveButton";
+import { CountUp } from "./MotionBits";
 
 // Everyday words people type, mapped to the causes in the charity table.
 const WORDS: Record<string, string[]> = {
@@ -109,7 +110,7 @@ export function Finder({ charities, intro, onGave }: FinderProps) {
   const slide = reduce ? 0 : 24;
   const titleCls = "text-[28px] leading-tight font-extrabold outline-none";
   const row =
-    "flex min-h-14 w-full items-center justify-between gap-3 border-b-2 border-hairline py-3 text-left text-[17px] font-bold active:bg-desk";
+    "flex min-h-14 w-full items-center justify-between gap-3 border-b-2 border-hairline py-3 text-left text-[17px] font-bold transition-colors hover:bg-desk active:bg-desk sm:-mx-3 sm:px-3";
 
   return (
     <div className="flex flex-1 flex-col">
@@ -294,12 +295,19 @@ export function Finder({ charities, intro, onGave }: FinderProps) {
                   </h1>
                   <div className="mt-3 flex gap-8">
                     <div>
-                      <p className="text-[56px] leading-[0.9] font-extrabold text-flame-deep [font-stretch:75%]">{pick.letter}</p>
+                      <m.p
+                        className="origin-bottom-left text-[56px] leading-[0.9] font-extrabold text-flame-deep [font-stretch:75%]"
+                        initial={reduce ? false : { scale: 0.7, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        transition={{ type: "spring", visualDuration: 0.35, bounce: 0.3, delay: 0.1 }}
+                      >
+                        {pick.letter}
+                      </m.p>
                       <p className="mt-1 text-[13px] text-muted">grade</p>
                     </div>
                     <div>
                       <p className="text-[56px] leading-[0.9] font-extrabold [font-stretch:75%]">
-                        {pick.programsPer100 === null ? "Not available" : `${pick.programsPer100}%`}
+                        {pick.programsPer100 === null ? "Not available" : <CountUp value={pick.programsPer100} format="percent" delay={0.15} />}
                       </p>
                       <p className="mt-1 text-[13px] text-muted">spent on programs</p>
                     </div>
@@ -347,7 +355,7 @@ export function Finder({ charities, intro, onGave }: FinderProps) {
                         variants={{ hidden: { opacity: 0, y: reduce ? 0 : 6 }, show: { opacity: 1, y: 0 } }}
                         className="border-b-2 border-hairline"
                       >
-                        <Link href={`/charity/${c.id}`} className="flex min-h-14 items-center gap-4 py-2.5">
+                        <Link href={`/charity/${c.id}`} className="flex min-h-14 items-center gap-4 py-2.5 transition-colors hover:bg-desk sm:-mx-3 sm:px-3">
                           <span className="min-w-0 flex-1 text-base font-bold">{c.name}</span>
                           <span className="shrink-0 text-[15px] text-muted">
                             {c.programsPer100 === null ? "Not available" : <><span className="sr-only">Programs </span>{c.programsPer100}%</>}

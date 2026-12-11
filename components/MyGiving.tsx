@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { money } from "@/lib/money";
+import { CountUp, RevealBar } from "./MotionBits";
 import { useSyncExternalStore } from "react";
 import { getServerSnapshot, getSnapshot, milestoneViews, streak, subscribe } from "@/lib/streak";
 
@@ -51,7 +52,7 @@ export function MyGiving({ names }: Props) {
     <>
       <p className="mt-6 text-[15px] text-muted">Given since {longDate(first)}</p>
       <p className="text-[88px] leading-[0.9] font-extrabold tracking-[-0.03em] text-flame-deep [font-stretch:75%]">
-        {money(total)}
+        <CountUp value={total} format="money" />
       </p>
       <p className="mt-1 text-[15px] font-bold">
         {gifts.length} {gifts.length === 1 ? "gift" : "gifts"}
@@ -94,7 +95,7 @@ export function MyGiving({ names }: Props) {
                 <span className="shrink-0 text-[22px] leading-none font-extrabold [font-stretch:75%]">{money(r.amount)}</span>
               </div>
               <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-hairline" aria-hidden="true">
-                <div className="h-2.5 rounded-full bg-give" style={{ width: `${(r.amount / top) * 100}%` }} />
+                <RevealBar className="h-2.5 rounded-full bg-give" style={{ width: `${(r.amount / top) * 100}%` }} delay={0.25} />
               </div>
               <p className="mt-1 text-[13px] text-muted">
                 {r.count} {r.count === 1 ? "gift" : "gifts"}
