@@ -45,6 +45,10 @@ const rank = (a: CharitySummary, b: CharitySummary) =>
 
 type Step = "what" | "where" | "zakat" | "results";
 const ORDER: Step[] = ["what", "where", "zakat", "results"];
+const SHORT: Step[] = ["what", "zakat", "results"];
+
+// Causes that already name a place, so asking "where" again adds nothing.
+const PLACES = new Set(["gaza", "syria"]);
 
 function filterBy(list: CharitySummary[], q: string, region: string | null, zakat: boolean | null) {
   const causes = new Set(list.flatMap((c) => c.causes));
@@ -57,6 +61,16 @@ function filterBy(list: CharitySummary[], q: string, region: string | null, zaka
       .filter((c) => !zakat || takesZakat(c.zakatStatus))
       .sort(rank),
   };
+}
+
+// Skip "where" when the cause is a place, or when no region would narrow the list.
+function skipsWhere(list: CharitySummary[], q: string): boolean {
+  const { hit, list: byCause } = filterBy(list, q, null, null);
+  if (hit.length > 0 && hit.every((x) => PLACES.has(norm(x)))) return true;
+  return !REGIONS.some((r) => {
+    const n = byCause.filter((c) => c.regions.includes(r.key)).length;
+    return n > 0 && n < byCause.length;
+  });
 }
 
 type Answers = { step: Step; query: string; region: string | null; zakat: boolean | null };
@@ -135,18 +149,30 @@ export function Finder({ charities, intro, onGave }: FinderProps) {
   const byCause = useMemo(() => filterBy(charities, q, null, null).list, [charities, q]);
   const { hit, list: matches } = useMemo(() => filterBy(charities, q, region, zakat), [charities, q, region, zakat]);
 
-  function go(next: Step) {
+  const skipWhere = useMemo(() => skipsWhere(charities, q), [charities, q]);
+  const flow = skipWhere ? SHORT : ORDER;
+  const questions = flow.length - 1;
+  const at = Math.max(0, flow.indexOf(step));
+
+  function go(next: Step, forQuery = q) {
+    if (next === "where" && skipsWhere(charities, forQuery)) {
+      setRegion(null);
+      next = "zakat";
+    }
     setDir(ORDER.indexOf(next) >= ORDER.indexOf(step) ? 1 : -1);
     setStep(next);
   }
-  const back = () => go(ORDER[Math.max(0, ORDER.indexOf(step) - 1)]);
+  const back = () => {
+    const prev = flow[Math.max(0, at - 1)];
+    setDir(-1);
+    setStep(prev);
+  };
 
   const pick = matches.find((c) => c.donateUrl) ?? null;
   const rest = matches.filter((c) => c !== pick);
   const causeWords = !q ? "any cause" : hit.length === 1 && pick?.causes.includes(hit[0]) ? hit[0] : `“${query.trim()}”`;
-  const summary = [q ? causeWords : "Any cause", region ? `in ${regionLabel(region)}` : "anywhere", zakat ? "for zakat" : ""]
-    .filter(Boolean)
-    .join(" ");
+  const summary =
+    [q ? causeWords : "Every cause", region ? `in ${regionLabel(region)}` : ""].filter(Boolean).join(" ") + (zakat ? ", for zakat" : "");
 
   const slide = reduce ? 0 : 24;
   const titleCls = "text-[28px] leading-tight font-extrabold outline-none";
@@ -167,12 +193,12 @@ export function Finder({ charities, intro, onGave }: FinderProps) {
           <span />
         )}
         {step !== "results" && (
-          <span className="flex gap-1.5" aria-label={`Question ${ORDER.indexOf(step) + 1} of 3`} role="img">
-            {[0, 1, 2].map((i) => (
+          <span className="flex gap-1.5" aria-label={`Question ${at + 1} of ${questions}`} role="img">
+            {Array.from({ length: questions }, (_, i) => (
               <m.span
                 key={i}
                 className="h-1.5 rounded-full"
-                animate={{ width: i === ORDER.indexOf(step) ? 22 : 8, backgroundColor: i <= ORDER.indexOf(step) ? "#c2410c" : "#e6e8eb" }}
+                animate={{ width: i === at ? 22 : 8, backgroundColor: i <= at ? "#c2410c" : "#e6e8eb" }}
                 transition={{ duration: 0.25, ease: EASE }}
               />
             ))}
@@ -231,7 +257,7 @@ export function Finder({ charities, intro, onGave }: FinderProps) {
                         type="button"
                         onClick={() => {
                           setQuery(x);
-                          go("where");
+                          go("where", norm(x));
                         }}
                         className={`${row} first-letter:uppercase`}
                       >
@@ -366,7 +392,7 @@ export function Finder({ charities, intro, onGave }: FinderProps) {
                     </p>
                   )}
                   <div className="mt-5">
-                    <GiveButton charity={pick} label="Give on their site" onGave={onGave} />
+                    <GiveButton charity={pick} label={`Give to ${pick.name}`} onGave={onGave} />
                   </div>
                 </>
               ) : (

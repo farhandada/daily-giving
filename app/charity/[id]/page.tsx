@@ -188,7 +188,7 @@ async function CharityDetails({ params }: { params: Promise<{ id: string }> }) {
 
       <div className="h-9 shrink-0" aria-hidden="true" />
       <div className="sticky bottom-0 -mx-6 mt-auto border-t-2 border-hairline bg-page px-6 pt-4 pb-5">
-        <GiveButton charity={{ id: c.id, name: c.name, donateUrl: c.donateUrl }} label="Give on their site" />
+        <GiveButton charity={{ id: c.id, name: c.name, donateUrl: c.donateUrl }} label={`Give to ${c.name}`} />
       </div>
     </>
   );
