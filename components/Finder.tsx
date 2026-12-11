@@ -112,12 +112,14 @@ function saveAnswers(a: Answers | null) {
 
 type FinderProps = {
   charities: CharitySummary[];
+  // Whether the server can match free text with AI. Without it, Find uses keywords only.
+  ai?: boolean;
   intro?: boolean;
   // Passed to the give button. Without it, a confirmed gift goes to Today.
   onGave?: (firstToday: boolean) => void;
 };
 
-export function Finder({ charities, intro, onGave }: FinderProps) {
+export function Finder({ charities, ai: aiOn = false, intro, onGave }: FinderProps) {
   const reduce = useReducedMotion();
   const [step, setStep] = useState<Step>("what");
   const [dir, setDir] = useState(1);
@@ -200,6 +202,10 @@ export function Finder({ charities, intro, onGave }: FinderProps) {
 
   async function submitWhat() {
     if (!q) return go("where");
+    if (!aiOn) {
+      if (byCause.length > 0) go("where");
+      return;
+    }
     setSearching(true);
     const found = await aiMatch(query.trim());
     setSearching(false);
@@ -298,6 +304,8 @@ export function Finder({ charities, intro, onGave }: FinderProps) {
                 <p className="mt-2 text-sm text-muted" aria-live="polite">
                   {missed
                     ? "Nothing in our list matches that yet. Try a cause like water or orphans."
+                    : byCause.length === 0 && !aiOn
+                    ? "Nothing in our list matches that yet. Try a cause like water or orphans."
                     : byCause.length === 0
                     ? "Describe it in your own words and we\u2019ll look for a fit."
                     : `${byCause.length} ${byCause.length === 1 ? "charity matches" : "charities match"}`}
@@ -329,11 +337,11 @@ export function Finder({ charities, intro, onGave }: FinderProps) {
                 <div className="mt-6">
                   <button
                     type="submit"
-                    disabled={searching}
+                    disabled={searching || (!aiOn && byCause.length === 0)}
                     aria-busy={searching}
                     className="flex h-14 w-full items-center justify-center rounded-2xl bg-give text-xl font-extrabold text-white shadow-[0_4px_0_var(--give-edge)] active:translate-y-1 active:shadow-none disabled:bg-locked-edge disabled:shadow-none"
                   >
-                    {searching ? "Finding matches" : "Find matches"}
+                    {searching ? "Finding matches" : aiOn ? "Find matches" : "Next"}
                   </button>
                 </div>
               ) : (

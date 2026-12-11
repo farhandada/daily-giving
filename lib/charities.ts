@@ -53,6 +53,10 @@ function summarize(c: Raw): CharitySummary {
 
 export const charities: CharitySummary[] = data.charities.map(summarize);
 
+// AI matching only runs when the server has a Claude key. Read at build time;
+// adding the key on Vercel needs a redeploy anyway.
+export const aiEnabled = Boolean(process.env.ANTHROPIC_API_KEY);
+
 // ---------- full detail for one charity's page ----------
 
 export type FactorView = { key: string; label: string; weight: number; points: number | null };

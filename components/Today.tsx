@@ -23,7 +23,7 @@ import { GiveButton } from "./GiveButton";
 import { ReminderLink } from "./ReminderLink";
 import { TabBar } from "./TabBar";
 
-type Props = { charities: CharitySummary[] };
+type Props = { charities: CharitySummary[]; ai?: boolean };
 
 // Zigzag offsets for the milestone path, from the picked design.
 const OFFSETS = [0, 72, 116, 72, 0, 52];
@@ -43,7 +43,7 @@ function pathThrough(n: number) {
     .join(" ");
 }
 
-export function Today({ charities }: Props) {
+export function Today({ charities, ai }: Props) {
   const snap = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   // A first gift of the day confirmed on another screen opens the finale here.
   const [celebrateId, setCelebrateId] = useState<string | null>(() => takeCelebrate());
@@ -78,7 +78,7 @@ export function Today({ charities }: Props) {
   if (gifts.length === 0) {
     return (
       <main className="flex flex-1 flex-col px-6 pt-4">
-        <Finder charities={charities} intro onGave={() => setCelebrateId(takeCelebrate())} />
+        <Finder charities={charities} ai={ai} intro onGave={() => setCelebrateId(takeCelebrate())} />
         <div className="sticky bottom-0 mt-auto bg-page pt-2">
           <TabBar current="/" />
         </div>
