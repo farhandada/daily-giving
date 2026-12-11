@@ -20,6 +20,7 @@ import { takeCelebrate } from "@/lib/give";
 import { money } from "@/lib/money";
 import { Finder } from "./Finder";
 import { GiveButton } from "./GiveButton";
+import { ReminderLink } from "./ReminderLink";
 import { TabBar } from "./TabBar";
 
 type Props = { charities: CharitySummary[] };
@@ -162,7 +163,8 @@ export function Today({ charities }: Props) {
           <section>
             <p className="text-[17px] font-bold">You gave today.</p>
             <p className="mt-1 text-sm text-muted">To {listNames(todayNames)}. Come back tomorrow to keep your streak going.</p>
-            <p className="mt-1">
+            <p className="mt-1 flex flex-wrap gap-x-6">
+              <ReminderLink now={now} className="inline-flex h-11 items-center text-[15px] font-semibold text-give-edge" />
               <Link href="/find" className="inline-flex h-11 items-center text-[15px] font-semibold text-give-edge">
                 Give to another charity
               </Link>
@@ -247,7 +249,9 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
         <span className="sr-only">{info.count}</span>
       </p>
       <m.p variants={rise} className="mt-2 text-[26px] font-bold">{info.count === 1 ? "day" : "days"} in a row</m.p>
-      <m.p variants={rise} className="mt-5 text-lg">Your {money(amount)} went to {charityName}.</m.p>
+      <m.p variants={rise} className="mt-5 text-lg">
+        Your {money(amount)} went to {charityName}. At {money(amount)} a day, that&rsquo;s {money(amount * 365)} a year.
+      </m.p>
 
       {next && (
         <m.div variants={rise} className="mt-7">
@@ -280,6 +284,9 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
       </m.div>
 
       <m.div variants={rise} className="mt-auto pt-8">
+        <p className="mb-2 text-center">
+          <ReminderLink now={now} className="inline-flex min-h-11 items-center text-[17px] font-bold underline underline-offset-4" />
+        </p>
         <p className="mb-3.5 text-center text-sm">Only you can see your streak.</p>
         <button
           type="button"
