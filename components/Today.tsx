@@ -28,6 +28,7 @@ type Props = { charities: CharitySummary[]; ai?: boolean };
 // Zigzag offsets for the milestone path, from the picked design.
 const OFFSETS = [0, 72, 116, 72, 0, 52];
 const NODE = 52;
+const DAILY_PACE_MAX = 100;
 const ROW = 64;
 
 // A smooth line through the node centers, drawn behind the nodes.
@@ -250,7 +251,9 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
       </p>
       <m.p variants={rise} className="mt-2 text-[26px] font-bold">{info.count === 1 ? "day" : "days"} in a row</m.p>
       <m.p variants={rise} className="mt-5 text-lg">
-        Your {money(amount)} went to {charityName}. At {money(amount)} a day, that&rsquo;s {money(amount * 365)} a year.
+        Your {money(amount)} went to {charityName}.
+        {/* A yearly pace only makes sense for an everyday amount, not a one-off zakat payment. */}
+        {amount <= DAILY_PACE_MAX && <> At {money(amount)} a day, that&rsquo;s {money(amount * 365)} a year.</>}
       </m.p>
 
       {next && (
