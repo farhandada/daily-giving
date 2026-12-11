@@ -3,7 +3,7 @@
 import * as m from "motion/react-m";
 import { AnimatePresence, useReducedMotion } from "motion/react";
 import { useRouter } from "next/navigation";
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { lastAmount, recordGift } from "@/lib/give";
 import { EASE } from "@/lib/motion";
 import { money, parseAmount } from "@/lib/money";
@@ -14,6 +14,9 @@ type Props = {
   // Called after the gift is recorded. Without it, the person is taken to Today.
   onGave?: (firstToday: boolean) => void;
 };
+
+// One tap for the usual amounts; the field still takes any other.
+const QUICK = [1, 3, 5, 10];
 
 const primary =
   "flex min-h-14 w-full items-center justify-center rounded-2xl bg-give px-4 py-3 text-center text-xl leading-tight font-extrabold text-white shadow-[0_4px_0_var(--give-edge)] transition-transform active:translate-y-1 active:shadow-none";
@@ -27,6 +30,12 @@ export function GiveButton({ charity, label, onGave }: Props) {
   const [text, setText] = useState("");
   const done = useRef(false);
   const amountId = useId();
+  const question = useRef<HTMLParagraphElement>(null);
+
+  // The give button is gone once the question shows, so keep focus with the question.
+  useEffect(() => {
+    if (asking) question.current?.focus();
+  }, [asking]);
   const amount = parseAmount(text);
 
   if (!charity.donateUrl) {
@@ -69,11 +78,29 @@ export function GiveButton({ charity, label, onGave }: Props) {
               confirm();
             }}
           >
-            <p className="text-[17px] font-bold">Did you give to {charity.name}?</p>
+            <p ref={question} tabIndex={-1} className="text-[17px] font-bold outline-none">Did you give to {charity.name}?</p>
             <p className="mt-1 text-sm text-muted">We only count it when you say so. We never see your payment.</p>
             <label htmlFor={amountId} className="mt-4 block text-[15px] font-bold">
               How much did you give?
             </label>
+            <div className="mt-2 grid grid-cols-4 gap-2" role="group" aria-label="Common amounts">
+              {QUICK.map((n) => {
+                const on = amount === n;
+                return (
+                  <button
+                    key={n}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => setText(String(n))}
+                    className={`h-12 rounded-xl border-2 text-lg font-extrabold tabular-nums transition-colors ${
+                      on ? "border-flame-deep bg-flame-deep text-white" : "border-locked-edge bg-page text-ink hover:border-muted"
+                    }`}
+                  >
+                    {money(n)}
+                  </button>
+                );
+              })}
+            </div>
             <div className="relative mt-2">
               <span className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-xl font-extrabold text-muted" aria-hidden="true">
                 $
@@ -84,8 +111,7 @@ export function GiveButton({ charity, label, onGave }: Props) {
                 onChange={(e) => setText(e.target.value)}
                 inputMode="decimal"
                 autoComplete="off"
-                autoFocus
-                placeholder="0"
+                placeholder="Other"
                 aria-invalid={text !== "" && amount === null}
                 aria-describedby={`${amountId}-hint`}
                 className="h-14 w-full rounded-xl border-2 border-locked-edge bg-page pr-4 pl-9 text-xl font-extrabold tabular-nums focus:border-flame-deep"
