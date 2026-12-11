@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ChooseCharity } from "@/components/ChooseCharity";
-import { charities, charityDetail, defaultCharity } from "@/lib/charities";
+import { GiveButton } from "@/components/GiveButton";
+import { charities, charityDetail } from "@/lib/charities";
 
 export function generateStaticParams() {
   return charities.map((c) => ({ id: c.id }));
@@ -148,6 +148,28 @@ async function CharityDetails({ params }: { params: Promise<{ id: string }> }) {
         )}
       </section>
 
+      <section className="mt-9">
+        <h2 className="text-lg font-extrabold">Where it works</h2>
+        {c.where.asFiled.length > 0 ? (
+          <>
+            <p className="mt-2 text-[15px]">Reports spending outside the US in:</p>
+            <ul className="mt-1 list-disc pl-5 text-[15px]">
+              {c.where.asFiled.map((r) => (
+                <li key={r}>{r}</li>
+              ))}
+            </ul>
+            <p className="mt-1 text-[12px] text-muted">Form 990, Schedule F</p>
+          </>
+        ) : c.where.outsideUS === false ? (
+          <>
+            <p className="mt-2 text-[15px]">Its tax return reports no activity outside the US over $10,000.</p>
+            <p className="mt-1 text-[12px] text-muted">Form 990, Part IV, line 14b</p>
+          </>
+        ) : (
+          <p className="mt-2 text-[15px]">Not available.</p>
+        )}
+      </section>
+
       {c.insights.length > 0 && (
         <section className="mt-9">
           <h2 className="text-lg font-extrabold">Good to know</h2>
@@ -165,7 +187,7 @@ async function CharityDetails({ params }: { params: Promise<{ id: string }> }) {
 
       <div className="h-9 shrink-0" aria-hidden="true" />
       <div className="sticky bottom-0 -mx-6 mt-auto border-t-2 border-hairline bg-page px-6 pt-4 pb-5">
-        <ChooseCharity id={c.id} name={c.name} canGive={Boolean(c.donateUrl)} defaultId={defaultCharity().id} />
+        <GiveButton charity={{ id: c.id, name: c.name, donateUrl: c.donateUrl }} label="Give on their site" />
       </div>
     </>
   );

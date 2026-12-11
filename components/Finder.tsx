@@ -1,0 +1,377 @@
+"use client";
+
+import Link from "next/link";
+import * as m from "motion/react-m";
+import { AnimatePresence, useReducedMotion } from "motion/react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import type { CharitySummary } from "@/lib/charities";
+import { EASE } from "@/lib/motion";
+import { REGIONS, regionLabel } from "@/lib/regions";
+import { GiveButton } from "./GiveButton";
+
+// Everyday words people type, mapped to the causes in the charity table.
+const WORDS: Record<string, string[]> = {
+  gaza: ["gaza", "palestine", "palestinian", "palestinians"],
+  food: ["food", "hunger", "hungry", "meals", "feed", "feeding"],
+  water: ["water", "wells", "well", "clean water", "thirst"],
+  orphans: ["orphans", "orphan", "sponsor"],
+  children: ["children", "child", "kids", "kid", "babies"],
+  medical: ["medical", "medicine", "health", "doctors", "doctor", "hospital", "hospitals"],
+  "emergency relief": ["emergency", "relief", "disaster", "earthquake", "flood", "floods", "war", "crisis"],
+  refugees: ["refugees", "refugee", "displaced"],
+  education: ["education", "school", "schools", "learning", "literacy", "students"],
+  "local us need": ["usa", "us", "america", "american", "local"],
+  housing: ["housing", "homeless", "shelter", "homes"],
+  poverty: ["poverty", "poor", "cash"],
+  women: ["women", "woman", "mothers", "girls"],
+  syria: ["syria", "syrian"],
+};
+
+const norm = (t: string) => t.toLowerCase().trim().replace(/\s+/g, " ");
+
+function causeMatches(raw: string, q: string): boolean {
+  const cause = norm(raw);
+  if (cause.startsWith(q) || q.includes(cause)) return true;
+  const words = WORDS[cause] ?? [];
+  return q.length >= 2 && words.some((w) => w.startsWith(q) || q.split(" ").includes(w));
+}
+
+const takesZakat = (s: string) => s === "policy" || s === "accepts";
+
+// Best grade first; among equal grades, the bigger share spent on programs.
+const rank = (a: CharitySummary, b: CharitySummary) =>
+  b.score - a.score || (b.programsPer100 ?? 0) - (a.programsPer100 ?? 0) || a.name.localeCompare(b.name);
+
+type Step = "what" | "where" | "zakat" | "results";
+const ORDER: Step[] = ["what", "where", "zakat", "results"];
+
+function filterBy(list: CharitySummary[], q: string, region: string | null, zakat: boolean | null) {
+  const causes = new Set(list.flatMap((c) => c.causes));
+  const hit = q ? [...causes].filter((x) => causeMatches(x, q)) : [];
+  return {
+    hit,
+    list: list
+      .filter((c) => !q || c.causes.some((x) => hit.includes(x)) || norm(c.name).includes(q))
+      .filter((c) => !region || c.regions.includes(region))
+      .filter((c) => !zakat || takesZakat(c.zakatStatus))
+      .sort(rank),
+  };
+}
+
+type FinderProps = {
+  charities: CharitySummary[];
+  intro?: boolean;
+  // Passed to the give button. Without it, a confirmed gift goes to Today.
+  onGave?: (firstToday: boolean) => void;
+};
+
+export function Finder({ charities, intro, onGave }: FinderProps) {
+  const reduce = useReducedMotion();
+  const [step, setStep] = useState<Step>("what");
+  const [dir, setDir] = useState(1);
+  const [query, setQuery] = useState("");
+  const [region, setRegion] = useState<string | null>(null);
+  const [zakat, setZakat] = useState<boolean | null>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const shown = useRef<Step>("what");
+  const inputId = useId();
+  const q = norm(query);
+
+  // Move focus to each new question so keyboard and screen reader users follow along.
+  useEffect(() => {
+    if (shown.current === step) return;
+    shown.current = step;
+    heading.current?.focus();
+  }, [step]);
+
+  const causes = useMemo(() => {
+    const n = new Map<string, number>();
+    for (const c of charities) for (const x of c.causes) n.set(x, (n.get(x) ?? 0) + 1);
+    return [...n.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([x]) => x);
+  }, [charities]);
+
+  const byCause = useMemo(() => filterBy(charities, q, null, null).list, [charities, q]);
+  const { hit, list: matches } = useMemo(() => filterBy(charities, q, region, zakat), [charities, q, region, zakat]);
+
+  function go(next: Step) {
+    setDir(ORDER.indexOf(next) >= ORDER.indexOf(step) ? 1 : -1);
+    setStep(next);
+  }
+  const back = () => go(ORDER[Math.max(0, ORDER.indexOf(step) - 1)]);
+
+  const pick = matches.find((c) => c.donateUrl) ?? null;
+  const rest = matches.filter((c) => c !== pick);
+  const causeWords = !q ? "any cause" : hit.length === 1 && pick?.causes.includes(hit[0]) ? hit[0] : `“${query.trim()}”`;
+  const summary = [q ? causeWords : "Any cause", region ? `in ${regionLabel(region)}` : "anywhere", zakat ? "for zakat" : ""]
+    .filter(Boolean)
+    .join(" ");
+
+  const slide = reduce ? 0 : 24;
+  const titleCls = "text-[28px] leading-tight font-extrabold outline-none";
+  const row =
+    "flex min-h-14 w-full items-center justify-between gap-3 border-b-2 border-hairline py-3 text-left text-[17px] font-bold active:bg-desk";
+
+  return (
+    <div className="flex flex-1 flex-col">
+      <div className="flex h-11 items-center justify-between">
+        {step !== "what" ? (
+          <button type="button" onClick={back} className="-ml-1 inline-flex h-11 items-center gap-1 px-1 text-[15px] font-semibold text-give-edge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+            Back
+          </button>
+        ) : (
+          <span />
+        )}
+        {step !== "results" && (
+          <span className="flex gap-1.5" aria-label={`Question ${ORDER.indexOf(step) + 1} of 3`} role="img">
+            {[0, 1, 2].map((i) => (
+              <m.span
+                key={i}
+                className="h-1.5 rounded-full"
+                animate={{ width: i === ORDER.indexOf(step) ? 22 : 8, backgroundColor: i <= ORDER.indexOf(step) ? "#c2410c" : "#e6e8eb" }}
+                transition={{ duration: 0.25, ease: EASE }}
+              />
+            ))}
+          </span>
+        )}
+      </div>
+
+      <AnimatePresence mode="wait" initial={false} custom={dir}>
+        <m.section
+          key={step}
+          custom={dir}
+          initial={{ opacity: 0, x: dir * slide }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: -dir * slide }}
+          transition={{ duration: 0.22, ease: EASE }}
+          className="mt-3 flex flex-1 flex-col"
+        >
+          {step === "what" && (
+            <form
+              className="flex flex-1 flex-col"
+              onSubmit={(e) => {
+                e.preventDefault();
+                go("where");
+              }}
+            >
+              {intro && <p className="text-[15px] text-muted">Every charity here is graded from its own public tax return.</p>}
+              <h1 ref={heading} tabIndex={-1} className={`${intro ? "mt-2" : ""} ${titleCls}`}>
+                <label htmlFor={inputId}>What do you want to give to?</label>
+              </h1>
+              <div className="relative mt-4">
+                <svg className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-muted" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-3.5-3.5" />
+                </svg>
+                <input
+                  id={inputId}
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Medicine, water, orphans"
+                  autoComplete="off"
+                  enterKeyHint="next"
+                  className="h-13 w-full rounded-xl border-2 border-locked-edge bg-page pr-3 pl-11 text-[17px] placeholder:text-muted focus:border-flame-deep"
+                />
+              </div>
+              {q && (
+                <p className="mt-2 text-sm text-muted" aria-live="polite">
+                  {byCause.length === 0 ? "Nothing in our list matches that yet." : `${byCause.length} ${byCause.length === 1 ? "charity matches" : "charities match"}`}
+                </p>
+              )}
+              {!q && (
+                <ul className="mt-5" aria-label="Popular causes">
+                  {causes.slice(0, 6).map((x) => (
+                    <li key={x}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setQuery(x);
+                          go("where");
+                        }}
+                        className={`${row} first-letter:uppercase`}
+                      >
+                        <span className="first-letter:uppercase">{x}</span>
+                        <svg className="text-muted" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="m9 18 6-6-6-6" />
+                        </svg>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {q ? (
+                <div className="mt-6">
+                  <button
+                    type="submit"
+                    disabled={byCause.length === 0}
+                    className="flex h-14 w-full items-center justify-center rounded-2xl bg-give text-xl font-extrabold text-white shadow-[0_4px_0_var(--give-edge)] active:translate-y-1 active:shadow-none disabled:bg-locked-edge disabled:shadow-none"
+                  >
+                    Next
+                  </button>
+                </div>
+              ) : (
+                <button type="submit" className="mt-3 mb-2 inline-flex h-11 w-fit items-center text-[15px] font-semibold text-give-edge">
+                  Skip, show every charity
+                </button>
+              )}
+            </form>
+          )}
+
+          {step === "where" && (
+            <>
+              <h1 ref={heading} tabIndex={-1} className={titleCls}>
+                Where should it help?
+              </h1>
+              <p className="mt-2 text-[15px] text-muted">From where each charity reports spending in its tax return.</p>
+              <ul className="mt-4">
+                {[{ key: null, label: "Anywhere", hint: "Show every match" }, ...REGIONS].map((r) => {
+                  const n = r.key ? byCause.filter((c) => c.regions.includes(r.key!)).length : byCause.length;
+                  if (n === 0) return null;
+                  return (
+                    <li key={r.key ?? "any"}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setRegion(r.key);
+                          go("zakat");
+                        }}
+                        className={row}
+                      >
+                        <span>
+                          <span className="block">{r.label}</span>
+                          <span className="block text-[13px] font-normal text-muted">{r.hint}</span>
+                        </span>
+                        <span className="shrink-0 text-[15px] font-semibold text-muted">{n}</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </>
+          )}
+
+          {step === "zakat" && (
+            <>
+              <h1 ref={heading} tabIndex={-1} className={titleCls}>
+                Is this your zakat?
+              </h1>
+              <ul className="mt-4">
+                {[
+                  { v: true, label: "Yes, it's zakat", hint: "Only charities that say they accept zakat" },
+                  { v: false, label: "No", hint: "Show every match" },
+                ].map((o) => (
+                  <li key={String(o.v)}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setZakat(o.v);
+                        go("results");
+                      }}
+                      className={row}
+                    >
+                      <span>
+                        <span className="block">{o.label}</span>
+                        <span className="block text-[13px] font-normal text-muted">{o.hint}</span>
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+
+          {step === "results" && (
+            <>
+              <p className="text-sm font-bold text-muted first-letter:uppercase">{summary}</p>
+              {pick ? (
+                <>
+                  <p className="mt-3 text-sm font-bold text-flame-deep">Best grade</p>
+                  <h1 ref={heading} tabIndex={-1} className={`mt-1 ${titleCls}`}>
+                    {pick.name}
+                  </h1>
+                  <div className="mt-3 flex gap-8">
+                    <div>
+                      <p className="text-[56px] leading-[0.9] font-extrabold text-flame-deep [font-stretch:75%]">{pick.letter}</p>
+                      <p className="mt-1 text-[13px] text-muted">grade</p>
+                    </div>
+                    <div>
+                      <p className="text-[56px] leading-[0.9] font-extrabold [font-stretch:75%]">
+                        {pick.programsPer100 === null ? "Not available" : `${pick.programsPer100}%`}
+                      </p>
+                      <p className="mt-1 text-[13px] text-muted">spent on programs</p>
+                    </div>
+                  </div>
+                  <p className="mt-3 text-[13px] text-muted">
+                    From its tax return for the {pick.fiscalYear}.{" "}
+                    <Link href={`/charity/${pick.id}`} className="font-semibold text-give-edge underline underline-offset-2">
+                      Full breakdown
+                    </Link>
+                  </p>
+                  {zakat && (
+                    <p className="mt-2 text-[15px]">
+                      {pick.zakatStatus === "policy" ? "Publishes a zakat policy." : "Says on its website that it accepts zakat."}
+                      {pick.zakatLimit && <span className="font-bold"> {pick.zakatLimit}</span>}
+                    </p>
+                  )}
+                  <div className="mt-5">
+                    <GiveButton charity={pick} label="Give on their site" onGave={onGave} />
+                  </div>
+                </>
+              ) : (
+                <>
+                  <h1 ref={heading} tabIndex={-1} className={`mt-2 ${titleCls}`}>
+                    No match yet
+                  </h1>
+                  <p className="mt-2 text-[15px]">None of our graded charities fit all three answers.</p>
+                  <button type="button" onClick={() => go("what")} className="mt-4 inline-flex h-11 w-fit items-center text-[15px] font-semibold text-give-edge underline underline-offset-2">
+                    Change my answers
+                  </button>
+                </>
+              )}
+
+              {rest.length > 0 && (
+                <section className="mt-8">
+                  <div className="flex items-end justify-between gap-4 border-b-2 border-hairline pb-1 text-sm font-bold text-muted">
+                    <h2>Other matches, best grade first</h2>
+                    <p className="shrink-0 text-[12px]" aria-hidden="true">
+                      Programs<span className="ml-4 inline-block w-9 text-right">Grade</span>
+                    </p>
+                  </div>
+                  <m.ul initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.03 } } }}>
+                    {rest.map((c) => (
+                      <m.li
+                        key={c.id}
+                        variants={{ hidden: { opacity: 0, y: reduce ? 0 : 6 }, show: { opacity: 1, y: 0 } }}
+                        className="border-b-2 border-hairline"
+                      >
+                        <Link href={`/charity/${c.id}`} className="flex min-h-14 items-center gap-4 py-2.5">
+                          <span className="min-w-0 flex-1 text-base font-bold">{c.name}</span>
+                          <span className="shrink-0 text-[15px] text-muted">
+                            {c.programsPer100 === null ? "Not available" : <><span className="sr-only">Programs </span>{c.programsPer100}%</>}
+                          </span>
+                          <span className="w-9 shrink-0 text-right text-[22px] leading-none font-extrabold [font-stretch:75%]">
+                            <span className="sr-only">Grade </span>
+                            {c.letter}
+                          </span>
+                        </Link>
+                      </m.li>
+                    ))}
+                  </m.ul>
+                </section>
+              )}
+
+              <p className="mt-4 mb-2 text-center">
+                <button type="button" onClick={() => go("what")} className="inline-flex h-11 items-center text-[15px] font-semibold text-give-edge">
+                  Start over
+                </button>
+              </p>
+            </>
+          )}
+        </m.section>
+      </AnimatePresence>
+    </div>
+  );
+}

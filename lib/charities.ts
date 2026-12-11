@@ -53,20 +53,6 @@ function summarize(c: Raw): CharitySummary {
 
 export const charities: CharitySummary[] = data.charities.map(summarize);
 
-// Default charity for a new visitor: highest grade, then a published zakat
-// policy, then the most recent return. Only charities with a donation page.
-export function defaultCharity(): CharitySummary {
-  const raw = new Map(data.charities.map((c) => [c.id, c]));
-  return [...charities]
-    .filter((c) => c.donateUrl)
-    .sort(
-      (a, b) =>
-        b.score - a.score ||
-        Number(b.zakatStatus === "policy") - Number(a.zakatStatus === "policy") ||
-        (raw.get(b.id)!.filing.fiscalYearEnd ?? "").localeCompare(raw.get(a.id)!.filing.fiscalYearEnd ?? ""),
-    )[0];
-}
-
 // ---------- full detail for one charity's page ----------
 
 export type FactorView = { key: string; label: string; weight: number; points: number | null };
@@ -78,7 +64,20 @@ export type CharityDetail = CharitySummary & {
   insights: Insight[];
   zakat: { status: string; url: string | null; limit: string | null };
   linksNeedCheck: string | null;
+  // Schedule F regions as the charity filed them, tidied for reading.
+  where: { asFiled: string[]; outsideUS: boolean | null };
 };
+
+const SMALL = new Set(["and", "the", "of", "including"]);
+
+// "MIDDLE EAST AND NORTH AFRICA - ALGERIA, BAHRAIN," becomes "Middle East and North Africa".
+function tidyRegion(raw: string): string {
+  const head = raw.replace(/&amp;/gi, "and").replace(/&/g, "and").split(" - ")[0].trim().toLowerCase();
+  return head
+    .split(/\s+/)
+    .map((w, i) => (i > 0 && SMALL.has(w.replace(/[()]/g, "")) ? w : w.replace(/(^|[(-])([a-z])/g, (_, p, ch) => p + ch.toUpperCase())))
+    .join(" ");
+}
 
 const FACTOR_LABELS: Record<string, string> = {
   programs: "Share spent on programs",
@@ -115,5 +114,9 @@ export function charityDetail(id: string): CharityDetail | null {
     insights: insightsFor(f),
     zakat: { status: z.status, url: z.url ?? null, limit: z.limit ?? null },
     linksNeedCheck: (c as { linksNeedCheck?: string | null }).linksNeedCheck ?? null,
+    where: {
+      asFiled: [...new Set(c.filing.where.regionsAsFiled.map(tidyRegion))],
+      outsideUS: c.filing.where.activityOutsideUS,
+    },
   };
 }

@@ -14,15 +14,15 @@ import {
   nextMark,
   streak,
   subscribe,
-  update,
   type Gift,
 } from "@/lib/streak";
 import { EASE, staggered, useRise } from "@/lib/motion";
-import { getServerWelcomed, getWelcomed, markWelcomed, subscribeWelcome } from "@/lib/welcome";
+import { takeCelebrate } from "@/lib/give";
+import { Finder } from "./Finder";
+import { GiveButton } from "./GiveButton";
 import { TabBar } from "./TabBar";
-import { Welcome } from "./Welcome";
 
-type Props = { charities: CharitySummary[]; defaultId: string };
+type Props = { charities: CharitySummary[] };
 
 // Zigzag offsets for the milestone path, from the picked design.
 const OFFSETS = [0, 72, 116, 72, 0, 52];
@@ -42,9 +42,11 @@ function pathThrough(n: number) {
     .join(" ");
 }
 
-export function Today({ charities, defaultId }: Props) {
+export function Today({ charities }: Props) {
   const snap = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-  const [step, setStep] = useState<"idle" | "confirm" | "finale">("idle");
+  // A first gift of the day confirmed on another screen opens the finale here.
+  const [celebrateId, setCelebrateId] = useState<string | null>(() => takeCelebrate());
+  const step = celebrateId ? "finale" : "idle";
   const heading = useRef<HTMLHeadingElement>(null);
   const backFromFinale = useRef(false);
 
@@ -57,7 +59,6 @@ export function Today({ charities, defaultId }: Props) {
   }, [step]);
   const reduce = useReducedMotion();
   const rise = useRise();
-  const welcomed = useSyncExternalStore(subscribeWelcome, getWelcomed, getServerWelcomed);
 
   // Server render and first paint: an empty shell, filled once the device state loads.
   if (!snap) {
@@ -72,38 +73,34 @@ export function Today({ charities, defaultId }: Props) {
 
   const { gifts, now } = snap;
 
-  if (!welcomed && gifts.length === 0) {
-    return <Welcome onStart={markWelcomed} />;
+  // First visit: start by asking what they want to give to.
+  if (gifts.length === 0) {
+    return (
+      <main className="flex flex-1 flex-col px-6 pt-4">
+        <Finder charities={charities} intro onGave={() => setCelebrateId(takeCelebrate())} />
+        <div className="sticky bottom-0 mt-auto bg-page pt-2">
+          <TabBar current="/" />
+        </div>
+      </main>
+    );
   }
-  const saved = snap.charityId ? charities.find((c) => c.id === snap.charityId && c.donateUrl) : undefined;
-  const charity = saved ?? charities.find((c) => c.id === defaultId)!;
+
+  const byId = (id: string | null) => (id ? charities.find((c) => c.id === id) : undefined);
+  const last = byId(snap.charityId);
   const info = streak(gifts, now);
   const marks = milestoneViews(info, gifts, now);
-
-  function give() {
-    if (!charity.donateUrl) return;
-    window.open(charity.donateUrl, "_blank", "noopener,noreferrer");
-    setStep("confirm");
-  }
-
-  function confirmGave() {
-    const today = dayKey(now);
-    const next = gifts.some((g) => g.date === today)
-      ? gifts
-      : [...gifts, { date: today, charityId: charity.id, amount: DAILY_AMOUNT }];
-    update({ gifts: next, charityId: charity.id });
-    setStep("finale");
-  }
+  const todayKey = dayKey(now);
+  const todayNames = [...new Set(gifts.filter((g) => g.date === todayKey).map((g) => byId(g.charityId)?.name ?? ""))].filter(Boolean);
 
   if (step === "finale") {
     return (
       <Finale
         gifts={gifts}
         now={now}
-        charityName={charity.name}
+        charityName={byId(celebrateId)?.name ?? "your charity"}
         onDone={() => {
           backFromFinale.current = true;
-          setStep("idle");
+          setCelebrateId(null);
         }}
       />
     );
@@ -162,59 +159,49 @@ export function Today({ charities, defaultId }: Props) {
       </div>
 
       <div className="mt-auto pt-6">
-        {step === "confirm" ? (
-          <m.section
-            aria-live="polite"
-            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.32, ease: EASE }}
-          >
-            <p className="text-[17px] font-bold">Did you give ${DAILY_AMOUNT} to {charity.name}?</p>
-            <p className="mt-1 text-sm text-muted">We only count it when you say so. Only you can see your streak.</p>
-            <button
-              type="button"
-              onClick={confirmGave}
-              autoFocus
-              className="mt-4 flex h-14 w-full items-center justify-center rounded-2xl bg-give text-xl font-extrabold text-white shadow-[0_4px_0_var(--give-edge)] active:translate-y-1 active:shadow-none"
-            >
-              Yes, I gave ${DAILY_AMOUNT}
-            </button>
-            <button
-              type="button"
-              onClick={() => setStep("idle")}
-              className="mt-2 h-12 w-full text-[15px] font-semibold text-give-edge"
-            >
-              Not yet
-            </button>
-          </m.section>
-        ) : info.givenToday ? (
+        {info.givenToday ? (
           <section>
             <p className="text-[17px] font-bold">You gave today.</p>
-            <p className="mt-1 text-sm text-muted">Come back tomorrow to keep your streak going.</p>
+            <p className="mt-1 text-sm text-muted">To {listNames(todayNames)}. Come back tomorrow to keep your streak going.</p>
+            <p className="mt-1">
+              <Link href="/find" className="inline-flex h-11 items-center text-[15px] font-semibold text-give-edge">
+                Give to another charity
+              </Link>
+            </p>
           </section>
         ) : (
           <section>
-            <p className="text-[15px] text-muted">
-              Today goes to <span className="font-bold text-ink">{charity.name}</span>, grade {charity.letter}
-            </p>
-            <button
-              type="button"
-              onClick={give}
-              className="mt-3 flex h-14 w-full items-center justify-center rounded-2xl bg-give text-xl font-extrabold text-white shadow-[0_4px_0_var(--give-edge)] active:translate-y-1 active:shadow-none"
-            >
-              Give ${DAILY_AMOUNT} now
-            </button>
-            <p className="mt-1 text-center">
-              <Link href="/find" className="inline-flex h-11 items-center text-[15px] font-semibold text-give-edge">
-                Change charity
+            <p className="text-[15px] text-muted">Give today to keep your streak going.</p>
+            {last?.donateUrl ? (
+              <>
+                <div className="mt-3">
+                  <GiveButton charity={last} label={`Give to ${last.name} again`} onGave={(firstToday) => firstToday && setCelebrateId(last.id)} />
+                </div>
+                <p className="mt-1 text-center">
+                  <Link href="/find" className="inline-flex h-11 items-center text-[15px] font-semibold text-give-edge">
+                    Pick a different charity
+                  </Link>
+                </p>
+              </>
+            ) : (
+              <Link
+                href="/find"
+                className="mt-3 flex h-14 w-full items-center justify-center rounded-2xl bg-give text-xl font-extrabold text-white shadow-[0_4px_0_var(--give-edge)] active:translate-y-1 active:shadow-none"
+              >
+                Find a charity
               </Link>
-            </p>
+            )}
           </section>
         )}
         <TabBar current="/" />
       </div>
     </main>
   );
+}
+
+function listNames(names: string[]): string {
+  if (names.length <= 1) return names[0] ?? "a charity";
+  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 }
 
 function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date; charityName: string; onDone: () => void }) {
