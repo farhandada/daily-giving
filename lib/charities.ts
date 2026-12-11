@@ -18,6 +18,7 @@ export type CharitySummary = {
   sourceUrl: string;
   zakatStatus: string;
   zakatLimit: string | null; // the charity's own stated limit, if any
+  regions: string[]; // keys from lib/regions.ts
 };
 
 // Cause tags are stored lowercase; proper nouns get their capitals back here.
@@ -46,6 +47,7 @@ function summarize(c: Raw): CharitySummary {
     sourceUrl: f.sourceUrl,
     zakatStatus: (c.zakat as { status: string }).status,
     zakatLimit: (c.zakat as { limit?: string | null }).limit ?? null,
+    regions: [...c.filing.where.regions, ...(c.causes.includes("local us need") ? ["us"] : [])],
   };
 }
 

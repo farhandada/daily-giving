@@ -78,7 +78,29 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 198,
-        "volunteers": 7430
+        "volunteers": 7430,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "EAST ASIA AND THE PACIFIC",
+            "EUROPE (INCLUDING ICELAND & GREENLAND)",
+            "MIDDLE EAST AND NORTH AFRICA",
+            "SOUTH AMERICA",
+            "SOUTH ASIA",
+            "SUB-SAHARAN AFRICA",
+            "NORTH AMERICA"
+          ],
+          "regions": [
+            "asia",
+            "europe",
+            "middle-east",
+            "latin-america",
+            "africa",
+            "canada-mexico"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -151,7 +173,36 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 164,
-        "volunteers": 344
+        "volunteers": 344,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "NORTH AMERICA (CANADA AND MEXICO)",
+            "SUB-SAHARAN AFRICA",
+            "SOUTH AMERICA",
+            "SOUTH ASIA",
+            "EUROPE",
+            "EAST ASIA & THE PACIFIC",
+            "RUSSIA AND THE NEWLY INDEPENDENT STATES",
+            "CENTRAL AMERICA AND THE CARIBBEAN",
+            "EAST ASIA AND THE PACIFIC",
+            "EUROPE (INCLUDING ICELAND AND GREENLAND)",
+            "MIDDLE EAST AND NORTH AFRICA",
+            "NORTH AMERICA",
+            "RUSSIA AND NEIGHBORING STATES",
+            "AFRICA"
+          ],
+          "regions": [
+            "canada-mexico",
+            "africa",
+            "latin-america",
+            "asia",
+            "europe",
+            "middle-east"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -226,7 +277,35 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 67,
-        "volunteers": 4940
+        "volunteers": 4940,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "CENTRAL AMERICA",
+            "EAST ASIA AND THE PACIFIC",
+            "EUROPE",
+            "MIDDLE EAST & NORTH AFRICA",
+            "SOUTH AMERICA",
+            "SOUTH ASIA",
+            "SUB-SAHARAN AFRICA",
+            "EAST ASIA AND PACIFIC",
+            "MIDDLE EAST AND NORTH AFRICA",
+            "EAST ASIA AND THE PACIFIC - AUSTRALIA, BRUNEI, BURMA, CAMBODIA,",
+            "EUROPE (INCLUDING ICELAND & GREENLAND) - ALBANIA, ANDORRA, AUSTRIA, BELGIU",
+            "MIDDLE EAST AND NORTH AFRICA - ALGERIA, BAHRAIN, DJIBOUTI, EGYPT,",
+            "SOUTH ASIA - AFGHANISTAN, BANGLADESH, BHUTAN, INDIA, MALDIVES, NEPAL,",
+            "SUB-SAHARAN AFRICA - ANGOLA, BENIN, BOTSWANA, BURKINA FASO,"
+          ],
+          "regions": [
+            "latin-america",
+            "asia",
+            "europe",
+            "middle-east",
+            "africa"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -300,7 +379,14 @@
           "posts990OnOwnWebsite": null
         },
         "employees": 404,
-        "volunteers": 1941
+        "volunteers": 1941,
+        "where": {
+          "scheduleF": false,
+          "regionsAsFiled": [],
+          "regions": [],
+          "unmatched": [],
+          "activityOutsideUS": false
+        }
       }
     },
     {
@@ -375,7 +461,27 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 171,
-        "volunteers": 1500
+        "volunteers": 1500,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "SOUTH ASIA",
+            "MIDDLE EAST AND NORTH AFRICA",
+            "SUB-SAHARAN AFRICA",
+            "CENTRAL AMERICA AND THE CARIBBEAN",
+            "EUROPE (INCLUDING ICELAND AND GREENLAND)",
+            "EAST ASIA AND THE PACIFIC"
+          ],
+          "regions": [
+            "asia",
+            "middle-east",
+            "africa",
+            "latin-america",
+            "europe"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -450,7 +556,25 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 16,
-        "volunteers": 30
+        "volunteers": 30,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "MIDDLE EAST AND NORTH AFRICA",
+            "SUB-SAHARAN AFRICA",
+            "SOUTH ASIA",
+            "RUSSIA AND NEIGHBORING STATES",
+            "EUROPE"
+          ],
+          "regions": [
+            "middle-east",
+            "africa",
+            "asia",
+            "europe"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -525,7 +649,18 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 12,
-        "volunteers": 18
+        "volunteers": 18,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "Middle East"
+          ],
+          "regions": [
+            "middle-east"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -599,7 +734,25 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 10,
-        "volunteers": 455
+        "volunteers": 455,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "Asia",
+            "Middle East",
+            "South America",
+            "Haiti",
+            "Africa"
+          ],
+          "regions": [
+            "asia",
+            "middle-east",
+            "latin-america",
+            "africa"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -672,7 +825,31 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 513,
-        "volunteers": 37
+        "volunteers": 37,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "CENTRAL AMERICA AND THE CARIBBEAN - ANTIGUA & BARBUDA, ARUBA, BAHAMAS,",
+            "EAST ASIA AND THE PACIFIC - AUSTRALIA, BRUNEI, BURMA, CAMBODIA,",
+            "EUROPE (INCLUDING ICELAND & GREENLAND) - ALBANIA, ANDORRA, AUSTRIA, BELGIUM",
+            "MIDDLE EAST AND NORTH AFRICA - ALGERIA, BAHRAIN, DJIBOUTI, EGYPT,",
+            "NORTH AMERICA - CANADA AND MEXICO, BUT NOT THE UNITED STATES",
+            "RUSSIA AND NEIGHBORING STATES - ARMENIA, AZERBIJAN, BELARUS,",
+            "SOUTH AMERICA - ARGENTINA, BOLIVIA, BRAZIL, CHILE, COLUMBIA, ECUADOR,",
+            "SOUTH ASIA - AFGHANISTAN, BANGLADESH, BHUTAN, INDIA, MALDIVES, NEPAL,",
+            "SUB-SAHARAN AFRICA - ANGOLA, BENIN, BOTSWANA, BURKINA FASO,"
+          ],
+          "regions": [
+            "latin-america",
+            "asia",
+            "europe",
+            "middle-east",
+            "canada-mexico",
+            "africa"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -746,7 +923,20 @@
           "posts990OnOwnWebsite": null
         },
         "employees": 16,
-        "volunteers": 740
+        "volunteers": 740,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "MIDDLE EAST AND NORTH AFRICA - ALGERIA, BAHRAIN, DJIBOUTI, EGYPT,",
+            "EUROPE INCLUDING ICELAND AND GREENLAND"
+          ],
+          "regions": [
+            "middle-east",
+            "europe"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -822,7 +1012,26 @@
           "posts990OnOwnWebsite": null
         },
         "employees": 46,
-        "volunteers": 588
+        "volunteers": 588,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "EUROPE (INCLUDING ICELAND AND GREENLAND)",
+            "MIDDLE EAST AND NORTH AFRICA",
+            "SOUTH ASIA",
+            "SUB-SAHARAN AFRICA",
+            "EUROPE",
+            "SUB-SAHARA AFRICA"
+          ],
+          "regions": [
+            "europe",
+            "middle-east",
+            "asia",
+            "africa"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -897,7 +1106,27 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 40,
-        "volunteers": 5
+        "volunteers": 5,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "SUB-SAHARAN AFRICA",
+            "SOUTH ASIA",
+            "MIDDLE EAST AND NORTH AFRICA",
+            "EUROPE (INCLUDING ICELAND & GREENLAND)",
+            "NORTH AMERICA",
+            "MIDDLE EAST"
+          ],
+          "regions": [
+            "africa",
+            "asia",
+            "middle-east",
+            "europe",
+            "canada-mexico"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -972,7 +1201,22 @@
           "posts990OnOwnWebsite": null
         },
         "employees": 20,
-        "volunteers": 4
+        "volunteers": 4,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "Middle East",
+            "Sub-Saharan Africa",
+            "South Asia"
+          ],
+          "regions": [
+            "middle-east",
+            "africa",
+            "asia"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -1048,7 +1292,30 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 13,
-        "volunteers": 100
+        "volunteers": 100,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "SOMALIA & KENYA",
+            "ALBANIA",
+            "BOSNIA",
+            "LEBANON",
+            "INDONESIA",
+            "SYRIA & TURKEY",
+            "GAZA",
+            "PAKISTAN",
+            "BANGLADESH & ROHINGYA REFUGEES",
+            "YEMEN"
+          ],
+          "regions": [
+            "africa",
+            "europe",
+            "middle-east",
+            "asia"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -1122,7 +1389,14 @@
           "posts990OnOwnWebsite": null
         },
         "employees": 216,
-        "volunteers": 0
+        "volunteers": 0,
+        "where": {
+          "scheduleF": false,
+          "regionsAsFiled": [],
+          "regions": [],
+          "unmatched": [],
+          "activityOutsideUS": false
+        }
       }
     },
     {
@@ -1195,7 +1469,28 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 6,
-        "volunteers": 106
+        "volunteers": 106,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "EUROPE",
+            "SOUTH ASIA",
+            "SUB-SAHARAN AFRICA",
+            "MIDDLE EAST & NORTH AFRICA",
+            "SOUTH AMERICA",
+            "SUB - SAHARAN AFRICA",
+            "MIDDLE EAST"
+          ],
+          "regions": [
+            "europe",
+            "asia",
+            "africa",
+            "middle-east",
+            "latin-america"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -1269,7 +1564,20 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 30,
-        "volunteers": 481
+        "volunteers": 481,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "EUROPE (INCLUDING ICELAND & GREENLAND) - ALBANIA, ANDORRA, AUSTRIA, BELGIUM",
+            "MIDDLE EAST AND NORTH AFRICA - ALGERIA, BAHRAIN, DJIBOUTI, EGYPT,"
+          ],
+          "regions": [
+            "europe",
+            "middle-east"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -1343,7 +1651,18 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 22,
-        "volunteers": 25
+        "volunteers": 25,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "Middle East"
+          ],
+          "regions": [
+            "middle-east"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -1417,7 +1736,25 @@
           "posts990OnOwnWebsite": null
         },
         "employees": 22,
-        "volunteers": null
+        "volunteers": null,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "Europe",
+            "Middle East",
+            "E. Asia/Pacific",
+            "South Asia",
+            "Sub-Saharan Africa"
+          ],
+          "regions": [
+            "europe",
+            "middle-east",
+            "asia",
+            "africa"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -1492,7 +1829,20 @@
           "posts990OnOwnWebsite": null
         },
         "employees": 14,
-        "volunteers": 40
+        "volunteers": 40,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "ASIA",
+            "AFRICA"
+          ],
+          "regions": [
+            "asia",
+            "africa"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -1566,7 +1916,14 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 14,
-        "volunteers": 50
+        "volunteers": 50,
+        "where": {
+          "scheduleF": false,
+          "regionsAsFiled": [],
+          "regions": [],
+          "unmatched": [],
+          "activityOutsideUS": false
+        }
       }
     },
     {
@@ -1641,7 +1998,19 @@
           "posts990OnOwnWebsite": null
         },
         "employees": 5,
-        "volunteers": 20
+        "volunteers": 20,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "MIDDLE EAST AND NORTH AFRICA - ALGERIA, BAHRAIN, DJIBOUTI, EGYPT,",
+            "MIDDLE EAST AND NORTH AFRICA"
+          ],
+          "regions": [
+            "middle-east"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -1715,7 +2084,24 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 22,
-        "volunteers": null
+        "volunteers": null,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "EUROPE",
+            "MIDDLE EAST AND NORTH AFRICA",
+            "SOUTH ASIA",
+            "SUB-SAHARAN AFRICA"
+          ],
+          "regions": [
+            "europe",
+            "middle-east",
+            "asia",
+            "africa"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -1788,7 +2174,14 @@
           "posts990OnOwnWebsite": null
         },
         "employees": 6,
-        "volunteers": null
+        "volunteers": null,
+        "where": {
+          "scheduleF": false,
+          "regionsAsFiled": [],
+          "regions": [],
+          "unmatched": [],
+          "activityOutsideUS": false
+        }
       }
     },
     {
@@ -1861,7 +2254,14 @@
           "posts990OnOwnWebsite": null
         },
         "employees": 6,
-        "volunteers": 100
+        "volunteers": 100,
+        "where": {
+          "scheduleF": false,
+          "regionsAsFiled": [],
+          "regions": [],
+          "unmatched": [],
+          "activityOutsideUS": false
+        }
       }
     },
     {
@@ -1934,7 +2334,18 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 4,
-        "volunteers": 150
+        "volunteers": 150,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "South Asia"
+          ],
+          "regions": [
+            "asia"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -2007,7 +2418,20 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 13,
-        "volunteers": 378
+        "volunteers": 378,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "SOUTH ASIA - AFGHANISTAN, BANGLADESH, BHUTAN, INDIA, MALDIVES, NEPAL,",
+            "NORTH AMERICA - CANADA AND MEXICO, BUT NOT THE UNITED STATES"
+          ],
+          "regions": [
+            "asia",
+            "canada-mexico"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -2083,7 +2507,18 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 45,
-        "volunteers": 50
+        "volunteers": 50,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "MIDDLE EAST AND NORTH AFRICA"
+          ],
+          "regions": [
+            "middle-east"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -2157,7 +2592,18 @@
           "posts990OnOwnWebsite": null
         },
         "employees": 11,
-        "volunteers": 540
+        "volunteers": 540,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "MIDDLE EAST"
+          ],
+          "regions": [
+            "middle-east"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -2232,7 +2678,31 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 379,
-        "volunteers": 24268
+        "volunteers": 24268,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "Central America and the Caribbean",
+            "East Asia and the Pacific",
+            "Europe (Including Iceland and Greenland)",
+            "Middle East and North Africa",
+            "North America (Canada & Mexico only)",
+            "Russia and Neighboring States",
+            "South America",
+            "South Asia",
+            "Sub-Saharan Africa"
+          ],
+          "regions": [
+            "latin-america",
+            "asia",
+            "europe",
+            "middle-east",
+            "canada-mexico",
+            "africa"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -2305,7 +2775,31 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 4548,
-        "volunteers": 2798
+        "volunteers": 2798,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "Central America and the Caribbean",
+            "North America (Canada & Mexico only)",
+            "South America",
+            "East Asia and the Pacific",
+            "Europe (Including Iceland and Greenland)",
+            "Middle East and North Africa",
+            "South Asia",
+            "Sub-Saharan Africa",
+            "Russia and Neighboring States"
+          ],
+          "regions": [
+            "latin-america",
+            "canada-mexico",
+            "asia",
+            "europe",
+            "middle-east",
+            "africa"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -2379,7 +2873,29 @@
           "posts990OnOwnWebsite": null
         },
         "employees": 568,
-        "volunteers": 25
+        "volunteers": 25,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "Central America and the Caribbean",
+            "East Asia and the Pacific",
+            "Europe (Including Iceland and Greenland)",
+            "Middle East and North Africa",
+            "Russia and Neighboring States",
+            "South America",
+            "South Asia",
+            "Sub-Saharan Africa"
+          ],
+          "regions": [
+            "latin-america",
+            "asia",
+            "europe",
+            "middle-east",
+            "africa"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -2454,7 +2970,31 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 606,
-        "volunteers": 35
+        "volunteers": 35,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "SUB-SAHARAN AFRICA",
+            "MIDDLE EAST AND NORTH AFRICA",
+            "EUROPE (INCLUDING ICELAND AND GREENLAND)",
+            "EAST ASIA AND THE PACIFIC",
+            "SOUTH AMERICA",
+            "SOUTH ASIA",
+            "CENTRAL AMERICA AND THE CARIBBEAN",
+            "RUSSIA AND NEIGHBORING STATES",
+            "NORTH AMERICA (CANADA & MEXICO ONLY)"
+          ],
+          "regions": [
+            "africa",
+            "middle-east",
+            "europe",
+            "asia",
+            "latin-america",
+            "canada-mexico"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -2526,7 +3066,23 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 126,
-        "volunteers": 20
+        "volunteers": 20,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "SUB-SAHARAN AFRICA",
+            "SOUTH ASIA",
+            "EAST ASIA AND THE PACIFIC",
+            "EUROPE (INCLUDING ICELAND AND GREENLAND)"
+          ],
+          "regions": [
+            "africa",
+            "asia",
+            "europe"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -2598,7 +3154,27 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 83,
-        "volunteers": 0
+        "volunteers": 0,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "EAST ASIA AND THE PACIFIC",
+            "SOUTH AMERICA",
+            "SOUTH ASIA",
+            "SUB-SAHARAN AFRICA",
+            "EAST ASIA AND THE PACIFIC - AUSTRALIA, BRUNEI, BURMA, CAMBODIA,",
+            "SOUTH ASIA - AFGHANISTAN, BANGLADESH, BHUTAN, INDIA, MALDIVES, NEPAL,",
+            "SOUTH AMERICA - ARGENTINA, BOLIVIA, BRAZIL, CHILE, COLOMBIA, ECUADOR,",
+            "SUB-SAHARAN AFRICA - ANGOLA, BENIN, BOTSWANA, BURKINA FASO,"
+          ],
+          "regions": [
+            "asia",
+            "latin-america",
+            "africa"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -2672,7 +3248,31 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 200,
-        "volunteers": 4883
+        "volunteers": 4883,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "MIDDLE EAST AND NORTH AFRICA",
+            "CENTRAL AMERICA AND THE CARIBBEAN",
+            "EUROPE (INCLUDING ICELAND & GREENLAND)",
+            "RUSSIA AND NEIGHBORING STATES",
+            "EAST ASIA AND THE PACIFIC",
+            "NORTH AMERICA",
+            "SOUTH AMERICA",
+            "SOUTH ASIA",
+            "SUB-SAHARAN AFRICA"
+          ],
+          "regions": [
+            "middle-east",
+            "latin-america",
+            "europe",
+            "asia",
+            "canada-mexico",
+            "africa"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -2746,7 +3346,33 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 518,
-        "volunteers": 26
+        "volunteers": 26,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "CENTRAL AMERICA AND THE CARIBBEAN",
+            "EAST ASIA AND THE PACIFIC",
+            "EUROPE (INCLUDING ICELAND AND GREENLAND)",
+            "MIDDLE EAST AND NORTH AFRICA",
+            "NORTH AMERICA",
+            "RUSSIA AND NEIGHBORING STATES",
+            "SOUTH AMERICA",
+            "SOUTH ASIA",
+            "SUB-SAHARAN AFRICA",
+            "EUROPE",
+            "CENTRAL AMERICA AND CARIBBEAN"
+          ],
+          "regions": [
+            "latin-america",
+            "asia",
+            "europe",
+            "middle-east",
+            "canada-mexico",
+            "africa"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -2819,7 +3445,29 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 219,
-        "volunteers": 139
+        "volunteers": 139,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "Central America and the Caribbean",
+            "East Asia and the Pacific",
+            "Europe (Including Iceland and Greenland)",
+            "Middle East and North Africa",
+            "Russia and the Newly Independent States",
+            "South America",
+            "South Asia",
+            "Sub-Saharan Africa"
+          ],
+          "regions": [
+            "latin-america",
+            "asia",
+            "europe",
+            "middle-east",
+            "africa"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -2892,7 +3540,29 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 110,
-        "volunteers": 5
+        "volunteers": 5,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "SUB-SAHARAN AFRICA - ANGOLA, BENIN, BOTSWANA, BURKINA FASO,",
+            "SOUTH ASIA - AFGHANISTAN, BANGLADESH, BHUTAN, INDIA, MALDIVES, NEPAL,",
+            "MIDDLE EAST AND NORTH AFRICA - ALGERIA, BAHRAIN, DJIBOUTI, EGYPT,",
+            "EUROPE (INCLUDING ICELAND & GREENLAND) - ALBANIA, ANDORRA, AUSTRIA, BELGIUM",
+            "NORTH AMERICA - CANADA AND MEXICO, BUT NOT THE UNITED STATES",
+            "SOUTH AMERICA - ARGENTINA, BOLIVIA, BRAZIL, CHILE, COLUMBIA, ECUADOR,",
+            "SOUTH ASIA"
+          ],
+          "regions": [
+            "africa",
+            "asia",
+            "middle-east",
+            "europe",
+            "canada-mexico",
+            "latin-america"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -2964,7 +3634,28 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 427,
-        "volunteers": 40
+        "volunteers": 40,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "Central America and the Caribbean",
+            "Sub-Saharan Africa",
+            "North America (including Canada and Mexico, but not the United States)",
+            "Middle East and North Africa",
+            "Russia and Neighboring States",
+            "Europe (including Iceland and Greenland)",
+            "South America"
+          ],
+          "regions": [
+            "latin-america",
+            "africa",
+            "canada-mexico",
+            "middle-east",
+            "europe"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -3037,7 +3728,34 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 283,
-        "volunteers": 0
+        "volunteers": 0,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "CENTRAL AMERICA / CARIBBEAN",
+            "EAST ASIA AND THE PACIFIC",
+            "EUROPE",
+            "MIDDLE EAST AND NORTH AFRICA",
+            "NORTH AMERICA",
+            "RUSSIA AND NEIGHBORING STATES",
+            "SOUTH AMERICA",
+            "SOUTH ASIA",
+            "SUB-SAHARAN AFRICA",
+            "CENTRAL AMERICA AND THE CARIBBEAN",
+            "RUSSIA AND THE NEWLY INDEPENDENT STATES",
+            "CENTRAL AMERICA & THE CARIBBEAN"
+          ],
+          "regions": [
+            "latin-america",
+            "asia",
+            "europe",
+            "middle-east",
+            "canada-mexico",
+            "africa"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -3111,7 +3829,22 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 159,
-        "volunteers": 32
+        "volunteers": 32,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "EAST ASIA AND THE PACIFIC",
+            "SOUTH ASIA",
+            "SUB-SAHARAN AFRICA",
+            "SUBSAHARAN AFRICA"
+          ],
+          "regions": [
+            "asia",
+            "africa"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -3184,7 +3917,14 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 0,
-        "volunteers": 6
+        "volunteers": 6,
+        "where": {
+          "scheduleF": false,
+          "regionsAsFiled": [],
+          "regions": [],
+          "unmatched": [],
+          "activityOutsideUS": false
+        }
       }
     },
     {
@@ -3257,7 +3997,29 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 17907,
-        "volunteers": 325000
+        "volunteers": 325000,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "Central America and the Caribbean",
+            "East Asia and the Pacific",
+            "Europe (Including Iceland and Greenland)",
+            "Middle East and North Africa",
+            "Russia and Neighboring States",
+            "South America",
+            "South Asia",
+            "Sub-Saharan Africa"
+          ],
+          "regions": [
+            "latin-america",
+            "asia",
+            "europe",
+            "middle-east",
+            "africa"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -3329,7 +4091,31 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 74,
-        "volunteers": 1200
+        "volunteers": 1200,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "Central America and the Caribbean",
+            "East Asia and the Pacific",
+            "Europe (Including Iceland & Greenland)",
+            "Middle East and North Africa",
+            "North America",
+            "Russia and Neighboring States",
+            "South Asia",
+            "Sub-Saharan Africa",
+            "South America"
+          ],
+          "regions": [
+            "latin-america",
+            "asia",
+            "europe",
+            "middle-east",
+            "canada-mexico",
+            "africa"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     },
     {
@@ -3402,7 +4188,22 @@
           "posts990OnOwnWebsite": true
         },
         "employees": 10,
-        "volunteers": 130
+        "volunteers": 130,
+        "where": {
+          "scheduleF": true,
+          "regionsAsFiled": [
+            "EUROPE (INCLUDING ICELAND & GREENLAND) - ALBANIA, ANDORRA, AUSTRIA, BELGIUM",
+            "NORTH AMERICA - CANADA AND MEXICO, BUT NOT THE UNITED STATES",
+            "EUROPE",
+            "NORTH AMERICA"
+          ],
+          "regions": [
+            "europe",
+            "canada-mexico"
+          ],
+          "unmatched": [],
+          "activityOutsideUS": true
+        }
       }
     }
   ]

@@ -249,6 +249,55 @@ def read_return(xml_path: Path) -> dict:
         },
         "employees": amount(root, f + "TotalEmployeeCnt"),
         "volunteers": amount(root, f + "TotalVolunteersCnt"),
+        "where": read_regions(root),
+    }
+
+
+# Schedule F region names vary by filer ("SOUTH ASIA - AFGHANISTAN, ...",
+# "MIDDLE EAST & NORTH AFRICA"). Map each to one of the app's regions.
+# Order matters: "MIDDLE EAST AND NORTH AFRICA" is the Middle East, not Africa.
+# Some filers list countries instead of regions, so common ones are here too.
+REGION_RULES = [
+    ("middle-east", ("MIDDLE EAST", "GAZA", "PALESTIN", "WEST BANK", "SYRIA", "LEBANON", "YEMEN",
+                     "JORDAN", "IRAQ", "TURKEY")),
+    ("africa", ("SUB-SAHARA", "AFRICA", "SOMALIA", "KENYA", "SUDAN", "ETHIOPIA", "NIGER", "MALI", "CHAD")),
+    ("asia", ("SOUTH ASIA", "EAST ASIA", "ASIA", "PAKISTAN", "BANGLADESH", "ROHINGYA", "INDIA",
+              "AFGHANISTAN", "INDONESIA", "MYANMAR", "BURMA", "PHILIPPINES")),
+    ("latin-america", ("SOUTH AMERICA", "CENTRAL AMERICA", "CARIBBEAN", "HAITI")),
+    ("europe", ("EUROPE", "RUSSIA", "BOSNIA", "ALBANIA", "KOSOVO", "UKRAINE")),
+    ("canada-mexico", ("NORTH AMERICA",)),
+]
+
+
+def region_key(raw: str):
+    t = raw.upper().replace("&AMP;", "&")
+    for key, needles in REGION_RULES:
+        if any(n in t for n in needles):
+            return key
+    return None
+
+
+def read_regions(root) -> dict:
+    """Where the charity says it works, from Schedule F and Part IV line 14b."""
+    sched = root.find(f"{NS}ReturnData/{NS}IRS990ScheduleF")
+    raw = []
+    if sched is not None:
+        for el in sched.iter(NS + "RegionTxt"):
+            if el.text and el.text.strip() and el.text.strip() not in raw:
+                raw.append(el.text.strip())
+    keys = []
+    for r in raw:
+        k = region_key(r)
+        if k and k not in keys:
+            keys.append(k)
+    foreign = flag(root, "ReturnData/IRS990/ForeignActivitiesInd")
+    return {
+        "scheduleF": sched is not None,
+        "regionsAsFiled": raw,
+        "regions": keys,
+        "unmatched": [r for r in raw if region_key(r) is None],
+        # Part IV line 14b: over $10,000 of activity outside the US
+        "activityOutsideUS": True if sched is not None else foreign,
     }
 
 
