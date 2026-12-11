@@ -241,6 +241,8 @@ export function Finder({ charities, ai: aiOn = false, intro, onGave }: FinderPro
             </svg>
             Back
           </button>
+        ) : intro ? (
+          <span className="text-[17px] font-extrabold text-flame-deep">Daily giving</span>
         ) : (
           <span />
         )}
@@ -276,7 +278,11 @@ export function Finder({ charities, ai: aiOn = false, intro, onGave }: FinderPro
                 if (!searching) submitWhat();
               }}
             >
-              {intro && <p className="text-[15px] text-muted">Every charity here is graded from its own public tax return.</p>}
+              {intro && (
+                <p className="text-[15px] leading-snug text-muted">
+                  Give a few dollars a day and build the habit. All {charities.length} charities here are graded from their own tax returns.
+                </p>
+              )}
               <h1 ref={heading} tabIndex={-1} className={`${intro ? "mt-2" : ""} ${titleCls}`}>
                 <label htmlFor={inputId}>What do you want to give to?</label>
               </h1>
