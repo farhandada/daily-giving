@@ -1,3 +1,4 @@
+import { BackLink } from "@/components/BackLink";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -33,12 +34,7 @@ function zakatText(status: string): string {
 export default function CharityPage({ params }: { params: Promise<{ id: string }> }) {
   return (
     <main className="flex flex-1 flex-col px-6 pt-3">
-      <Link href="/find" className="-ml-1 inline-flex h-11 w-fit items-center gap-1 px-1 text-[15px] font-semibold text-give-edge">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="m15 18-6-6 6-6" />
-        </svg>
-        Find
-      </Link>
+      <BackLink fallback="/find" />
       <Suspense fallback={<DetailsFallback />}>
         <CharityDetails params={params} />
       </Suspense>

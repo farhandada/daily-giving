@@ -3,7 +3,7 @@
 import Link from "next/link";
 import * as m from "motion/react-m";
 import { AnimatePresence, useReducedMotion } from "motion/react";
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { CharitySummary } from "@/lib/charities";
 import { EASE } from "@/lib/motion";
 import { REGIONS, regionLabel } from "@/lib/regions";
@@ -59,6 +59,25 @@ function filterBy(list: CharitySummary[], q: string, region: string | null, zaka
   };
 }
 
+type Answers = { step: Step; query: string; region: string | null; zakat: boolean | null };
+const ANSWERS_KEY = "daily-giving:answers";
+
+function readAnswers(): Answers | null {
+  try {
+    const a = JSON.parse(sessionStorage.getItem(ANSWERS_KEY) ?? "null");
+    return a && ORDER.includes(a.step) && typeof a.query === "string" ? a : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveAnswers(a: Answers | null) {
+  try {
+    if (a) sessionStorage.setItem(ANSWERS_KEY, JSON.stringify(a));
+    else sessionStorage.removeItem(ANSWERS_KEY);
+  } catch {}
+}
+
 type FinderProps = {
   charities: CharitySummary[];
   intro?: boolean;
@@ -77,6 +96,28 @@ export function Finder({ charities, intro, onGave }: FinderProps) {
   const shown = useRef<Step>("what");
   const inputId = useId();
   const q = norm(query);
+  const [epoch, setEpoch] = useState(0);
+  const restored = useRef(false);
+
+  // Bring back the answers after a trip to a charity page, without replaying the slide.
+  useLayoutEffect(() => {
+    const saved = readAnswers();
+    restored.current = true;
+    if (!saved) return;
+    // Session storage only exists in the browser, so this has to wait until after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setQuery(saved.query);
+    setRegion(saved.region);
+    setZakat(saved.zakat);
+    setStep(saved.step);
+    shown.current = saved.step;
+    setEpoch((n) => n + 1);
+  }, []);
+
+  useEffect(() => {
+    if (!restored.current) return;
+    saveAnswers(step === "what" && !query ? null : { step, query, region, zakat });
+  }, [step, query, region, zakat]);
 
   // Move focus to each new question so keyboard and screen reader users follow along.
   useEffect(() => {
@@ -139,7 +180,7 @@ export function Finder({ charities, intro, onGave }: FinderProps) {
         )}
       </div>
 
-      <AnimatePresence mode="wait" initial={false} custom={dir}>
+      <AnimatePresence key={epoch} mode="wait" initial={false} custom={dir}>
         <m.section
           key={step}
           custom={dir}
@@ -368,11 +409,26 @@ export function Finder({ charities, intro, onGave }: FinderProps) {
                       </m.li>
                     ))}
                   </m.ul>
+                  <p className="mt-3 text-[13px] text-muted">
+                    A grade counts five things from the tax return, not only the share spent on programs.{" "}
+                    <Link href="/how-we-grade" className="font-semibold text-give-edge underline underline-offset-2">
+                      How we grade
+                    </Link>
+                  </p>
                 </section>
               )}
 
               <p className="mt-4 mb-2 text-center">
-                <button type="button" onClick={() => go("what")} className="inline-flex h-11 items-center text-[15px] font-semibold text-give-edge">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery("");
+                    setRegion(null);
+                    setZakat(null);
+                    go("what");
+                  }}
+                  className="inline-flex h-11 items-center text-[15px] font-semibold text-give-edge"
+                >
                   Start over
                 </button>
               </p>
