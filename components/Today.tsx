@@ -6,7 +6,6 @@ import * as m from "motion/react-m";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { CharitySummary } from "@/lib/charities";
 import {
-  DAILY_AMOUNT,
   dayKey,
   getServerSnapshot,
   getSnapshot,
@@ -18,6 +17,7 @@ import {
 } from "@/lib/streak";
 import { EASE, staggered, useRise } from "@/lib/motion";
 import { takeCelebrate } from "@/lib/give";
+import { money } from "@/lib/money";
 import { Finder } from "./Finder";
 import { GiveButton } from "./GiveButton";
 import { TabBar } from "./TabBar";
@@ -113,7 +113,6 @@ export function Today({ charities }: Props) {
           <span className="block text-[88px] leading-[0.85] font-extrabold tracking-[-0.03em] [font-stretch:75%]">{info.count}</span>{" "}
           <span className="mt-1 block text-[17px] font-bold text-ink">{info.count === 1 ? "day" : "days"} in a row</span>
         </h1>
-        <p className="mt-2 text-base font-bold">${DAILY_AMOUNT} a day</p>
       </header>
 
       <div className="relative mt-6" style={{ height: (marks.length - 1) * ROW + NODE }}>
@@ -208,7 +207,10 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
   const info = streak(gifts, now);
   const next = nextMark(info.count);
   const monthPrefix = dayKey(now).slice(0, 7);
-  const monthTotal = gifts.filter((g) => g.date.startsWith(monthPrefix)).reduce((s, g) => s + g.amount, 0);
+  const sum = (list: Gift[]) => Math.round(list.reduce((s, g) => s + g.amount, 0) * 100) / 100;
+  const monthTotal = sum(gifts.filter((g) => g.date.startsWith(monthPrefix)));
+  const allTotal = sum(gifts);
+  const amount = gifts[gifts.length - 1]?.amount ?? 0; // the gift just confirmed
   const monthName = now.toLocaleDateString("en-US", { month: "long" });
   const progress = next ? Math.round(((next.days - next.left) / next.days) * 100) : 100;
   const reduce = useReducedMotion();
@@ -245,7 +247,7 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
         <span className="sr-only">{info.count}</span>
       </p>
       <m.p variants={rise} className="mt-2 text-[26px] font-bold">{info.count === 1 ? "day" : "days"} in a row</m.p>
-      <m.p variants={rise} className="mt-5 text-lg">Your ${DAILY_AMOUNT} went to {charityName}.</m.p>
+      <m.p variants={rise} className="mt-5 text-lg">Your {money(amount)} went to {charityName}.</m.p>
 
       {next && (
         <m.div variants={rise} className="mt-7">
@@ -266,13 +268,15 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
 
       <m.div variants={rise} className="mt-6 flex gap-8">
         <div>
-          <p className="text-[40px] leading-none font-extrabold [font-stretch:75%]">${monthTotal}</p>
+          <p className="text-[40px] leading-none font-extrabold [font-stretch:75%]">{money(monthTotal)}</p>
           <p className="mt-1 text-sm">{monthName}</p>
         </div>
-        <div>
-          <p className="text-[40px] leading-none font-extrabold [font-stretch:75%]">${(DAILY_AMOUNT * 365).toLocaleString("en-US")}</p>
-          <p className="mt-1 text-sm">a year at this pace</p>
-        </div>
+        {allTotal !== monthTotal && (
+          <div>
+            <p className="text-[40px] leading-none font-extrabold [font-stretch:75%]">{money(allTotal)}</p>
+            <p className="mt-1 text-sm">given in total</p>
+          </div>
+        )}
       </m.div>
 
       <m.div variants={rise} className="mt-auto pt-8">

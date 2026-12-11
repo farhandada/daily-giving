@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { money } from "@/lib/money";
 import { useSyncExternalStore } from "react";
 import { getServerSnapshot, getSnapshot, milestoneViews, streak, subscribe } from "@/lib/streak";
 
@@ -26,13 +27,13 @@ export function MyGiving({ names }: Props) {
           href="/"
           className="mt-6 flex h-14 w-full items-center justify-center rounded-2xl bg-give text-xl font-extrabold text-white shadow-[0_4px_0_var(--give-edge)] active:translate-y-1 active:shadow-none"
         >
-          Give your first $3
+          Make your first gift
         </Link>
       </section>
     );
   }
 
-  const total = gifts.reduce((s, g) => s + g.amount, 0);
+  const total = Math.round(gifts.reduce((s, g) => s + g.amount, 0) * 100) / 100;
   const first = [...gifts].sort((a, b) => a.date.localeCompare(b.date))[0].date;
   const reached = milestoneViews(streak(gifts, now), gifts, now).filter((m) => m.state === "done");
 
@@ -50,7 +51,7 @@ export function MyGiving({ names }: Props) {
     <>
       <p className="mt-6 text-[15px] text-muted">Given since {longDate(first)}</p>
       <p className="text-[88px] leading-[0.9] font-extrabold tracking-[-0.03em] text-flame-deep [font-stretch:75%]">
-        ${total.toLocaleString("en-US")}
+        {money(total)}
       </p>
       <p className="mt-1 text-[15px] font-bold">
         {gifts.length} {gifts.length === 1 ? "gift" : "gifts"}
@@ -90,7 +91,7 @@ export function MyGiving({ names }: Props) {
                 ) : (
                   <span className="text-[15px] font-bold">A charity no longer in our list</span>
                 )}
-                <span className="shrink-0 text-[22px] leading-none font-extrabold [font-stretch:75%]">${r.amount}</span>
+                <span className="shrink-0 text-[22px] leading-none font-extrabold [font-stretch:75%]">{money(r.amount)}</span>
               </div>
               <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-hairline" aria-hidden="true">
                 <div className="h-2.5 rounded-full bg-give" style={{ width: `${(r.amount / top) * 100}%` }} />

@@ -1,14 +1,14 @@
 import { ImageResponse } from "next/og";
-import { DAILY_AMOUNT } from "@/lib/streak";
+import { charities } from "@/lib/charities";
 
 export const alt = "Daily giving: build a daily giving habit with charities graded from their public tax filings.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const AMOUNT = `$${DAILY_AMOUNT}`;
-const TEXT = `${AMOUNT}a day Build a daily giving habit. Charities graded from their public tax filings.`;
+const COUNT = String(charities.length); // from the verified charity table
+const TEXT = `${COUNT}charities graded Build a daily giving habit. Every grade comes from the charity’s own IRS Form 990.`;
 
-// Bricolage Grotesque as in the app: condensed for the amount, normal width for words. Only the glyphs used are fetched.
+// Bricolage Grotesque as in the app: condensed for the number, normal width for words. Only the glyphs used are fetched.
 async function font(width: number, weight: number): Promise<ArrayBuffer | null> {
   try {
     const css = await (
@@ -47,9 +47,9 @@ export default async function OpengraphImage() {
       >
         <div style={{ display: "flex", flexDirection: "column", color: "#C2410C" }}>
           <div style={{ fontSize: 340, fontWeight: 800, lineHeight: 0.82, letterSpacing: -10, fontFamily: condensed ? "Condensed" : undefined }}>
-            {AMOUNT}
+            {COUNT}
           </div>
-          <div style={{ fontSize: 48, fontWeight: 800, color: "#1B1B1F", marginTop: 16 }}>a day</div>
+          <div style={{ fontSize: 48, fontWeight: 800, color: "#1B1B1F", marginTop: 16 }}>charities graded</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
           <div style={{ display: "flex", flexDirection: "column", fontSize: 72, fontWeight: 800, lineHeight: 1.05, letterSpacing: -1 }}>
@@ -57,7 +57,7 @@ export default async function OpengraphImage() {
             <span>giving habit.</span>
           </div>
           <div style={{ fontSize: 36, color: "#5C5F66", marginTop: 28, lineHeight: 1.25 }}>
-            Charities graded from their public tax filings.
+            Every grade comes from the charity’s own IRS Form 990.
           </div>
         </div>
       </div>

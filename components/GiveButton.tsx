@@ -3,10 +3,10 @@
 import * as m from "motion/react-m";
 import { AnimatePresence, useReducedMotion } from "motion/react";
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
-import { recordGift } from "@/lib/give";
+import { useId, useRef, useState } from "react";
+import { lastAmount, recordGift } from "@/lib/give";
 import { EASE } from "@/lib/motion";
-import { DAILY_AMOUNT } from "@/lib/streak";
+import { money, parseAmount } from "@/lib/money";
 
 type Props = {
   charity: { id: string; name: string; donateUrl: string | null };
@@ -24,7 +24,10 @@ export function GiveButton({ charity, label, onGave }: Props) {
   const router = useRouter();
   const reduce = useReducedMotion();
   const [asking, setAsking] = useState(false);
+  const [text, setText] = useState("");
   const done = useRef(false);
+  const amountId = useId();
+  const amount = parseAmount(text);
 
   if (!charity.donateUrl) {
     return (
@@ -36,13 +39,15 @@ export function GiveButton({ charity, label, onGave }: Props) {
 
   function open() {
     window.open(charity.donateUrl!, "_blank", "noopener,noreferrer");
+    const prev = lastAmount();
+    setText(prev ? String(prev) : "");
     setAsking(true);
   }
 
   function confirm() {
-    if (done.current) return; // a double tap records one gift
+    if (done.current || amount === null) return; // a double tap records one gift
     done.current = true;
-    const { firstToday } = recordGift(charity.id);
+    const { firstToday } = recordGift(charity.id, amount);
     if (onGave) onGave(firstToday);
     else router.push("/");
   }
@@ -58,11 +63,41 @@ export function GiveButton({ charity, label, onGave }: Props) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25, ease: EASE }}
         >
-          <p className="text-[17px] font-bold">Did you give to {charity.name}?</p>
-          <p className="mt-1 text-sm text-muted">We only count it when you say so. We never see your payment.</p>
-          <button type="button" onClick={confirm} autoFocus className={`mt-4 ${primary}`}>
-            Yes, I gave ${DAILY_AMOUNT}
-          </button>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              confirm();
+            }}
+          >
+            <p className="text-[17px] font-bold">Did you give to {charity.name}?</p>
+            <p className="mt-1 text-sm text-muted">We only count it when you say so. We never see your payment.</p>
+            <label htmlFor={amountId} className="mt-4 block text-[15px] font-bold">
+              How much did you give?
+            </label>
+            <div className="relative mt-2">
+              <span className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-xl font-extrabold text-muted" aria-hidden="true">
+                $
+              </span>
+              <input
+                id={amountId}
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+                inputMode="decimal"
+                autoComplete="off"
+                autoFocus
+                placeholder="0"
+                aria-invalid={text !== "" && amount === null}
+                aria-describedby={`${amountId}-hint`}
+                className="h-14 w-full rounded-xl border-2 border-locked-edge bg-page pr-4 pl-9 text-xl font-extrabold tabular-nums focus:border-flame-deep"
+              />
+            </div>
+            <p id={`${amountId}-hint`} className="mt-1 min-h-5 text-[13px] text-muted">
+              {text !== "" && amount === null ? "Type an amount, like 5 or 12.50." : "Only you can see this."}
+            </p>
+            <button type="submit" disabled={amount === null} className={`mt-3 ${primary} disabled:bg-locked-edge disabled:shadow-none`}>
+              {amount === null ? "Yes, I gave" : `Yes, I gave ${money(amount)}`}
+            </button>
+          </form>
           <button
             type="button"
             onClick={() => setAsking(false)}

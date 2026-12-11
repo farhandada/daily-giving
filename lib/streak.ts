@@ -4,7 +4,6 @@
 // Two misses in a row, or two misses within 7 days, do. Research behind it:
 // docs/PLAN.md ("Forgiving streak").
 
-export const DAILY_AMOUNT = 3;
 
 export type Gift = { date: string; charityId: string; amount: number };
 
