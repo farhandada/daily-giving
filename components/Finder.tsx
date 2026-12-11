@@ -73,7 +73,25 @@ function skipsWhere(list: CharitySummary[], q: string): boolean {
   });
 }
 
-type Answers = { step: Step; query: string; region: string | null; zakat: boolean | null };
+type AiPick = { id: string; why: string | null };
+type Answers = { step: Step; query: string; region: string | null; zakat: boolean | null; ai?: AiPick[] | null };
+
+// Asks the server to match what the person typed. Null means "use keyword search".
+async function aiMatch(query: string): Promise<{ picks: AiPick[]; zakat: boolean } | null> {
+  try {
+    const res = await fetch("/api/match", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query }),
+      signal: AbortSignal.timeout(12_000),
+    });
+    if (!res.ok) return null;
+    const out = await res.json();
+    return Array.isArray(out?.picks) && out.picks.length > 0 ? out : null;
+  } catch {
+    return null;
+  }
+}
 const ANSWERS_KEY = "daily-giving:answers";
 
 function readAnswers(): Answers | null {
@@ -111,6 +129,9 @@ export function Finder({ charities, intro, onGave }: FinderProps) {
   const inputId = useId();
   const q = norm(query);
   const [epoch, setEpoch] = useState(0);
+  const [ai, setAi] = useState<AiPick[] | null>(null);
+  const [searching, setSearching] = useState(false);
+  const [missed, setMissed] = useState(false);
   const restored = useRef(false);
 
   // Bring back the answers after a trip to a charity page, without replaying the slide.
@@ -123,6 +144,7 @@ export function Finder({ charities, intro, onGave }: FinderProps) {
     setQuery(saved.query);
     setRegion(saved.region);
     setZakat(saved.zakat);
+    setAi(saved.ai ?? null);
     setStep(saved.step);
     shown.current = saved.step;
     setEpoch((n) => n + 1);
@@ -130,8 +152,8 @@ export function Finder({ charities, intro, onGave }: FinderProps) {
 
   useEffect(() => {
     if (!restored.current) return;
-    saveAnswers(step === "what" && !query ? null : { step, query, region, zakat });
-  }, [step, query, region, zakat]);
+    saveAnswers(step === "what" && !query ? null : { step, query, region, zakat, ai });
+  }, [step, query, region, zakat, ai]);
 
   // Move focus to each new question so keyboard and screen reader users follow along.
   useEffect(() => {
@@ -163,16 +185,40 @@ export function Finder({ charities, intro, onGave }: FinderProps) {
     setStep(next);
   }
   const back = () => {
-    const prev = flow[Math.max(0, at - 1)];
+    const prev = ai && step === "results" ? "what" : flow[Math.max(0, at - 1)];
     setDir(-1);
     setStep(prev);
   };
 
-  const pick = matches.find((c) => c.donateUrl) ?? null;
-  const rest = matches.filter((c) => c !== pick);
+  // AI picks keep the model's order (best fit first); keyword results are best grade first.
+  const shownList = ai
+    ? ai.map((p) => charities.find((c) => c.id === p.id)).filter((c): c is CharitySummary => !!c)
+    : matches;
+  const why = (id: string) => ai?.find((p) => p.id === id)?.why ?? null;
+  const pick = shownList.find((c) => c.donateUrl) ?? null;
+  const rest = shownList.filter((c) => c !== pick);
+
+  async function submitWhat() {
+    if (!q) return go("where");
+    setSearching(true);
+    const found = await aiMatch(query.trim());
+    setSearching(false);
+    if (found) {
+      setAi(found.picks);
+      setRegion(null);
+      setZakat(found.zakat ? true : null);
+      go("results");
+    } else if (byCause.length > 0) {
+      setAi(null);
+      go("where");
+    } else {
+      setMissed(true);
+    }
+  }
   const causeWords = !q ? "any cause" : hit.length === 1 && pick?.causes.includes(hit[0]) ? hit[0] : `“${query.trim()}”`;
-  const summary =
-    [q ? causeWords : "Every cause", region ? `in ${regionLabel(region)}` : ""].filter(Boolean).join(" ") + (zakat ? ", for zakat" : "");
+  const summary = ai
+    ? `“${query.trim()}”`
+    : [q ? causeWords : "Every cause", region ? `in ${regionLabel(region)}` : ""].filter(Boolean).join(" ") + (zakat ? ", for zakat" : "");
 
   const slide = reduce ? 0 : 24;
   const titleCls = "text-[28px] leading-tight font-extrabold outline-none";
@@ -221,7 +267,7 @@ export function Finder({ charities, intro, onGave }: FinderProps) {
               className="flex flex-1 flex-col"
               onSubmit={(e) => {
                 e.preventDefault();
-                go("where");
+                if (!searching) submitWhat();
               }}
             >
               {intro && <p className="text-[15px] text-muted">Every charity here is graded from its own public tax return.</p>}
@@ -237,7 +283,11 @@ export function Finder({ charities, intro, onGave }: FinderProps) {
                   id={inputId}
                   type="search"
                   value={query}
-                  onChange={(e) => setQuery(e.target.value)}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setAi(null);
+                    setMissed(false);
+                  }}
                   placeholder="Medicine, water, orphans"
                   autoComplete="off"
                   enterKeyHint="next"
@@ -246,7 +296,11 @@ export function Finder({ charities, intro, onGave }: FinderProps) {
               </div>
               {q && (
                 <p className="mt-2 text-sm text-muted" aria-live="polite">
-                  {byCause.length === 0 ? "Nothing in our list matches that yet." : `${byCause.length} ${byCause.length === 1 ? "charity matches" : "charities match"}`}
+                  {missed
+                    ? "Nothing in our list matches that yet. Try a cause like water or orphans."
+                    : byCause.length === 0
+                    ? "Describe it in your own words and we\u2019ll look for a fit."
+                    : `${byCause.length} ${byCause.length === 1 ? "charity matches" : "charities match"}`}
                 </p>
               )}
               {!q && (
@@ -257,6 +311,7 @@ export function Finder({ charities, intro, onGave }: FinderProps) {
                         type="button"
                         onClick={() => {
                           setQuery(x);
+                          setAi(null);
                           go("where", norm(x));
                         }}
                         className={`${row} first-letter:uppercase`}
@@ -274,10 +329,11 @@ export function Finder({ charities, intro, onGave }: FinderProps) {
                 <div className="mt-6">
                   <button
                     type="submit"
-                    disabled={byCause.length === 0}
+                    disabled={searching}
+                    aria-busy={searching}
                     className="flex h-14 w-full items-center justify-center rounded-2xl bg-give text-xl font-extrabold text-white shadow-[0_4px_0_var(--give-edge)] active:translate-y-1 active:shadow-none disabled:bg-locked-edge disabled:shadow-none"
                   >
-                    Next
+                    {searching ? "Finding matches" : "Find matches"}
                   </button>
                 </div>
               ) : (
@@ -356,10 +412,11 @@ export function Finder({ charities, intro, onGave }: FinderProps) {
               <p className="text-sm font-bold text-muted first-letter:uppercase">{summary}</p>
               {pick ? (
                 <>
-                  <p className="mt-3 text-sm font-bold text-flame-deep">Best grade</p>
+                  <p className="mt-3 text-sm font-bold text-flame-deep">{ai ? "Best fit" : "Best grade"}</p>
                   <h1 ref={heading} tabIndex={-1} className={`mt-1 ${titleCls}`}>
                     {pick.name}
                   </h1>
+                  {why(pick.id) && <p className="mt-2 text-[17px] leading-snug">{why(pick.id)}</p>}
                   <div className="mt-3 flex gap-8">
                     <div>
                       <m.p
@@ -410,7 +467,7 @@ export function Finder({ charities, intro, onGave }: FinderProps) {
               {rest.length > 0 && (
                 <section className="mt-8">
                   <div className="flex items-end justify-between gap-4 border-b-2 border-hairline pb-1 text-sm font-bold text-muted">
-                    <h2>Other matches, best grade first</h2>
+                    <h2>{ai ? "Also a good fit" : "Other matches, best grade first"}</h2>
                     <p className="shrink-0 text-[12px]" aria-hidden="true">
                       Programs<span className="ml-4 inline-block w-9 text-right">Grade</span>
                     </p>
@@ -423,7 +480,10 @@ export function Finder({ charities, intro, onGave }: FinderProps) {
                         className="border-b-2 border-hairline"
                       >
                         <Link href={`/charity/${c.id}`} className="flex min-h-14 items-center gap-4 py-2.5 transition-colors hover:bg-desk sm:-mx-3 sm:px-3">
-                          <span className="min-w-0 flex-1 text-base font-bold">{c.name}</span>
+                          <span className="min-w-0 flex-1">
+                            <span className="block text-base font-bold">{c.name}</span>
+                            {why(c.id) && <span className="block text-[13px] text-muted">{why(c.id)}</span>}
+                          </span>
                           <span className="shrink-0 text-[15px] text-muted">
                             {c.programsPer100 === null ? "Not available" : <><span className="sr-only">Programs </span>{c.programsPer100}%</>}
                           </span>
@@ -451,6 +511,7 @@ export function Finder({ charities, intro, onGave }: FinderProps) {
                     setQuery("");
                     setRegion(null);
                     setZakat(null);
+                    setAi(null);
                     go("what");
                   }}
                   className="inline-flex h-11 items-center text-[15px] font-semibold text-give-edge"
