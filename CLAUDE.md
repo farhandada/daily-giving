@@ -40,4 +40,6 @@ Full context lives in `docs/BUILD_HANDOFF.md`. Read it before any build work. Th
 - Plan with research findings: `docs/PLAN.md` (wins over the handoff where they differ).
 - Data: `python3 scripts/build_data.py` builds `data/charities.json` from IRS 990 e-file XML. 46 charities pass. Draft for Farhan: `docs/charity-list-draft.md`.
 - Decided Dec 13: the app is named **Five a Day**, and it suggests **$5** a day. The link stays daily-giving.vercel.app.
-- Still open: Claude API key.
+- Added Dec 13, late afternoon: Back from the cause step to the front page, "Five a Day" on Today opens the front page, time left today plus a pulsing slot on Today, view transitions between screens (`app/template.tsx`, slide classes in `globals.css`), "Share my streak" picture drawn on the device (`components/ShareStreak.tsx`), green status bar on the green screens (`lib/chrome.ts`).
+- Routes are kept alive when you move between tabs, so a component can already be mounted when something happens on another screen. Pass such signals through a store (see the finale signal in `lib/give.ts`), not a value read once on mount.
+- Still open: Claude API key (Farhan has to add `ANTHROPIC_API_KEY` in Vercel; until then Find uses keyword matching).
