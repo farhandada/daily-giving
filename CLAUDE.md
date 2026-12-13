@@ -18,10 +18,13 @@ Full context lives in `docs/BUILD_HANDOFF.md`. Read it before any build work. Th
 - Zakat eligibility only from the charity's own published statement.
 
 ## Design
-- Picked direction (Dec 10): **C "Milestone path" with D's full-screen finale**, recolored to C's orange. Canvas: https://claude.ai/artifact/RwsUq5dJT4xQkjvNLo52k4#artboard-Combined
-  - Today: milestone path (3, 7, 14, 30 days, a Ramadan goal, 100), green "Give $3 now" button.
-  - Finale: huge day number, progress bar to the next milestone ("1 to go").
-  - My giving: milestones reached and money per charity.
+- Picked direction (Dec 13, replaces the Dec 10 milestone path): **"Coin jar" in forest green and gold.** Canvas: https://claude.ai/artifact/8pEeVX6y4J2A1BTq6txnED (Round 2, palette 2).
+  - First open: a $5 coin over a jar on green. The button drops the coin in, then the cause question.
+  - Find: one tap on a cause goes to results. Zakat and place are filters there. The grade sits on a gold coin.
+  - Today: streak number, the week as coin slots, the month's jar. Finale: green, coin drops in with a clink, count ticks up.
+  - My giving: jar, total, six milestone coins, money per charity.
+  - Farhan rejected: yellow screens, thick black outlines, hard button shadows, chunky condensed headlines (big numbers stay condensed).
+  - Demo video only: `/?demo=N` seeds N sample days, `/?demo=reset` clears. Nothing links to them.
 - Run the `de-slop-design` skill (in `.claude/skills/`) before designing any screen and again before showing work.
 - One focal point and one primary action per screen. Buttons say the outcome ("Give $3 now"). No card stacks, pill tags, gradients, purple, beige, emoji icons, fake status bars. Tap targets 44px+.
 - Render and look at every screen before showing Farhan.
