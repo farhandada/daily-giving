@@ -17,6 +17,8 @@ type Props = {
   onGave?: (firstToday: boolean) => void;
   // A second, smaller way to give that sits under the main button.
   quiet?: boolean;
+  // Leaves out the step bar before the tap, where another give button above already shows it.
+  bare?: boolean;
   // Told when the "did you give?" step opens or closes.
   onAsking?: (asking: boolean) => void;
 };
@@ -29,10 +31,29 @@ const primary =
 
 // Opens the charity's own donation page in a new tab, then asks whether the
 // person gave. Nothing is counted until they say yes.
+// Giving is three steps, and none of them moves money in this app: pick a
+// charity, give on the charity's own site, then add the gift to the jar here.
+const STEPS = ["Pick a charity", "You pay on their site, not here", "Add it to your jar"];
+
+function Steps({ at }: { at: 2 | 3 }) {
+  return (
+    <div className="mb-3">
+      <div className="flex gap-1.5" aria-hidden="true">
+        {STEPS.map((s, i) => (
+          <span key={s} className={`h-1.5 flex-1 rounded-full ${i < at ? "bg-give" : "bg-hairline"}`} />
+        ))}
+      </div>
+      <p className="mt-1.5 text-[13px] font-bold text-muted">
+        Step {at} of 3: <span className="text-ink">{STEPS[at - 1].toLowerCase()}</span>
+      </p>
+    </div>
+  );
+}
+
 const secondary =
   "flex min-h-12 w-full items-center justify-center rounded-2xl border-[1.5px] border-give-edge bg-page px-4 py-2.5 text-center text-[16px] leading-tight font-bold text-give-edge transition-[transform,background-color] active:scale-[0.98] active:bg-mist";
 
-export function GiveButton({ charity, label, onGave, quiet, onAsking }: Props) {
+export function GiveButton({ charity, label, onGave, quiet, bare, onAsking }: Props) {
   const router = useRouter();
   const reduce = useReducedMotion();
   const [asking, setAskingState] = useState(false);
@@ -98,10 +119,10 @@ export function GiveButton({ charity, label, onGave, quiet, onAsking }: Props) {
               confirm();
             }}
           >
+            <Steps at={3} />
             <p ref={question} tabIndex={-1} className="text-[17px] font-bold outline-none">Did you give to {charity.name}?</p>
-            <p className="mt-1 text-sm text-muted">We only count it when you say so. We never see your payment.</p>
-            <label htmlFor={amountId} className="mt-4 block text-[15px] font-bold">
-              How much did you give?
+            <label htmlFor={amountId} className="mt-1 block text-sm text-muted">
+              Tap the amount you gave. This only records it here. No money moves.
             </label>
             <div className="mt-3 grid grid-cols-4 gap-2" role="group" aria-label="Common amounts">
               {QUICK.map((n) => {
@@ -143,7 +164,7 @@ export function GiveButton({ charity, label, onGave, quiet, onAsking }: Props) {
               {text !== "" && amount === null ? "Type an amount, like 5 or 12.50." : "Only you can see this."}
             </p>
             <button type="submit" disabled={amount === null} className={`mt-3 ${primary} disabled:bg-locked-edge`}>
-              {amount === null ? "Yes, I gave" : `Yes, I gave ${money(amount)}`}
+              {amount === null ? "Add it to my jar" : `Yes, add ${money(amount)} to my jar`}
             </button>
           </form>
           <button
@@ -151,13 +172,17 @@ export function GiveButton({ charity, label, onGave, quiet, onAsking }: Props) {
             onClick={() => setAsking(false)}
             className="mt-2 h-12 w-full text-[15px] font-semibold text-give-edge"
           >
-            Not yet
+            I haven&rsquo;t given yet
           </button>
         </m.div>
       ) : (
         <m.div key="give" exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
+          {!quiet && !bare && <Steps at={2} />}
           <button type="button" onClick={open} className={quiet ? secondary : primary}>
-            {label ?? `Give to ${charity.name}`}
+            <span>{label ?? `Give to ${charity.name}`}</span>
+            <svg className="ml-2 shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M9 7h8v8" />
+            </svg>
           </button>
         </m.div>
       )}

@@ -484,7 +484,7 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
                       Programs<span className="mr-6 ml-3 inline-block w-10 text-center">Grade</span>
                     </p>
                   </div>
-                  <p className="mt-2 text-[13px] text-muted">Tap a charity to see its breakdown and give to it.</p>
+                  <p className="mt-2 text-[13px] text-muted">Tap one to see it and give.</p>
                   <m.ul initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.03 } } }}>
                     {rest.map((c) => (
                       <m.li
@@ -515,12 +515,9 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
                       </m.li>
                     ))}
                   </m.ul>
-                  <p className="mt-3 text-[13px] text-muted">
-                    A grade counts five things from the tax return, not only the share spent on programs.{" "}
-                    <Link href="/how-we-grade" transitionTypes={["nav-forward"]} className="font-semibold text-give-edge underline underline-offset-2">
-                      How we grade
-                    </Link>
-                  </p>
+                  <Link href="/how-we-grade" transitionTypes={["nav-forward"]} className="mt-1 inline-flex min-h-11 items-center text-[15px] font-semibold text-give-edge underline underline-offset-2">
+                    How we grade
+                  </Link>
                 </section>
               )}
 

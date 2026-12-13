@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, ViewTransition } from "react";
 import { GradeCoin } from "@/components/Coin";
+import { Fold } from "@/components/Fold";
 import { GiveButton } from "@/components/GiveButton";
 import { CountUp, RevealBar } from "@/components/MotionBits";
 import { charities, charityDetail } from "@/lib/charities";
@@ -83,10 +84,13 @@ async function CharityDetails({ params }: { params: Promise<{ id: string }> }) {
             <CountUp value={c.score} /> out of 100
           </span>
           <span className="block text-muted">Tax return for the {c.fiscalYear}</span>
+          <a href={c.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-give-edge underline underline-offset-2">
+            See the filing
+          </a>
         </p>
       </div>
 
-      <section className="mt-9">
+      <section className="mt-7">
         <h2 className="text-lg font-extrabold">Where the money went</h2>
         {parts ? (
           <>
@@ -112,17 +116,23 @@ async function CharityDetails({ params }: { params: Promise<{ id: string }> }) {
         ) : (
           <p className="mt-2 text-[15px]">Not available.</p>
         )}
-        <p className="mt-3 text-[13px] text-muted">
-          From Part IX of its IRS return for the {c.fiscalYear}.{" "}
-          <a href={c.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-give-edge underline underline-offset-2">
-            See the filing
-          </a>
-        </p>
+        <p className="mt-3 text-[13px] text-muted">From Part IX of that tax return.</p>
       </section>
 
-      <section className="mt-9">
-        <h2 className="text-lg font-extrabold">How the grade adds up</h2>
-        <ul className="mt-2">
+      <p className="mt-6 text-[15px]">
+        <span className="font-bold">Zakat: </span>
+        {zakatText(c.zakat.status)}
+        {c.zakat.limit && <span className="font-bold"> {c.zakat.limit}</span>}{" "}
+        {c.zakat.url && (c.zakat.status === "policy" || c.zakat.status === "accepts") && (
+          <a href={c.zakat.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-give-edge underline underline-offset-2">
+            Read it on their site
+          </a>
+        )}
+      </p>
+
+      <div className="mt-6 border-t-2 border-hairline">
+      <Fold title="How the grade adds up" hint="Five parts, from the tax return">
+        <ul>
           {c.factors.map((f) => (
             <li key={f.key} className="flex items-baseline justify-between gap-4 border-b-2 border-hairline py-2.5 text-[15px]">
               <span>{f.label}</span>
@@ -138,24 +148,13 @@ async function CharityDetails({ params }: { params: Promise<{ id: string }> }) {
         <Link href="/how-we-grade" transitionTypes={["nav-forward"]} className="mt-1 inline-flex min-h-11 items-center text-[15px] font-semibold text-give-edge underline underline-offset-2">
           How we grade
         </Link>
-      </section>
+      </Fold>
 
-      <section className="mt-9">
-        <h2 className="text-lg font-extrabold">Zakat</h2>
-        <p className="mt-2 text-[15px]">{zakatText(c.zakat.status)}</p>
-        {c.zakat.limit && <p className="mt-1 text-[15px] font-bold">{c.zakat.limit}</p>}
-        {c.zakat.url && (c.zakat.status === "policy" || c.zakat.status === "accepts") && (
-          <a href={c.zakat.url} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-11 items-center text-[15px] font-semibold text-give-edge underline underline-offset-2">
-            Read it on their site
-          </a>
-        )}
-      </section>
 
-      <section className="mt-9">
-        <h2 className="text-lg font-extrabold">Where it works</h2>
+      <Fold title="Where it works">
         {c.where.asFiled.length > 0 ? (
           <>
-            <p className="mt-2 text-[15px]">Reports spending outside the US in:</p>
+            <p className="text-[15px]">Reports spending outside the US in:</p>
             <ul className="mt-1 list-disc pl-5 text-[15px]">
               {c.where.asFiled.map((r) => (
                 <li key={r}>{r}</li>
@@ -165,19 +164,17 @@ async function CharityDetails({ params }: { params: Promise<{ id: string }> }) {
           </>
         ) : c.where.outsideUS === false ? (
           <>
-            <p className="mt-2 text-[15px]">Its tax return reports no activity outside the US over $10,000.</p>
+            <p className="text-[15px]">Its tax return reports no activity outside the US over $10,000.</p>
             <p className="mt-1 text-[12px] text-muted">Form 990, Part IV, line 14b</p>
           </>
         ) : (
-          <p className="mt-2 text-[15px]">Not available.</p>
+          <p className="text-[15px]">Not available.</p>
         )}
-      </section>
+      </Fold>
 
       {c.insights.length > 0 && (
-        <section className="mt-9">
-          <h2 className="text-lg font-extrabold">Good to know</h2>
-          <p className="mt-1 text-[13px] text-muted">Not part of the grade.</p>
-          <ul className="mt-2">
+        <Fold title="Good to know" hint="Not part of the grade">
+          <ul>
             {c.insights.map((i) => (
               <li key={i.key} className="border-b-2 border-hairline py-2.5">
                 <span className="block text-[15px]">{i.text}</span>
@@ -185,8 +182,10 @@ async function CharityDetails({ params }: { params: Promise<{ id: string }> }) {
               </li>
             ))}
           </ul>
-        </section>
+        </Fold>
       )}
+
+      </div>
 
       <div className="h-9 shrink-0" aria-hidden="true" />
       <div className="sticky bottom-0 -mx-6 mt-auto border-t-2 border-hairline bg-page px-6 pt-4 pb-5">
