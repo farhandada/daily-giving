@@ -35,8 +35,9 @@ Full context lives in `docs/BUILD_HANDOFF.md`. Read it before any build work. Th
 - Verify facts before stating them. Never guess a number.
 - When he says something "looks AI", ask what specifically is off.
 
-## Status (Dec 10, afternoon)
+## Status (Dec 13, afternoon)
 - Stack approved and live: https://daily-giving.vercel.app (Vercel, auto-deploys from `main`).
 - Plan with research findings: `docs/PLAN.md` (wins over the handoff where they differ).
 - Data: `python3 scripts/build_data.py` builds `data/charities.json` from IRS 990 e-file XML. 46 charities pass. Draft for Farhan: `docs/charity-list-draft.md`.
-- Still open: app name, grade weights, daily amount ($3 proposed), Claude API key, donation and zakat policy URLs per charity, how to treat donated goods in the grade.
+- Decided Dec 13: the app is named **Five a Day**, and it suggests **$5** a day. The link stays daily-giving.vercel.app.
+- Still open: Claude API key.

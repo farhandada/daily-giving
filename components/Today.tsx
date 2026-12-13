@@ -163,7 +163,7 @@ export function Today({ charities, ai }: Props) {
         <span className="mb-1.5 text-lg font-extrabold">{plural(info.count, "day", "days")} in a row</span>
       </h1>
 
-      <m.ol aria-label="This week" className="mt-7 flex justify-between" variants={staggered(0.05, 0.1)} initial="hidden" animate="show">
+      <m.ol aria-label="This week" className="mt-[clamp(14px,3dvh,28px)] flex justify-between" variants={staggered(0.05, 0.1)} initial="hidden" animate="show">
         {week.map((d) => (
           <li key={d.key} className="flex flex-col items-center gap-1.5">
             {d.filled ? (
@@ -186,8 +186,8 @@ export function Today({ charities, ai }: Props) {
         {next ? `${next.left} more ${plural(next.left, "coin", "coins")} to your ${next.days} day mark` : "You are past the 100 day mark."}
       </p>
 
-      <div className="flex flex-1 items-center justify-center gap-5 py-6">
-        <Jar width={160} coins={monthGifts.length} />
+      <div className="flex flex-1 items-center justify-center gap-5 py-3">
+        <Jar width={160} coins={monthGifts.length} className="h-[clamp(104px,22dvh,184px)] w-auto" />
         <p>
           <span className="block text-[68px] leading-[0.85] font-extrabold tracking-[-0.03em] [font-stretch:75%]">{money(sum(monthGifts))}</span>
           <span className="mt-2 block text-[15px] leading-snug text-muted">
@@ -289,7 +289,7 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
 
   const shown = still ? info.count : info.count - 1;
   // The number shares its row with the jar, so longer counts are set smaller.
-  const numberSize = info.count < 10 ? "text-[min(250px,58vw)]" : info.count < 100 ? "text-[min(180px,42vw)]" : "text-[min(128px,30vw)]";
+  const numberSize = info.count < 10 ? "text-[min(250px,58vw,30dvh)]" : info.count < 100 ? "text-[min(180px,42vw,26dvh)]" : "text-[min(128px,30vw,20dvh)]";
   const hitMark = MILESTONES.some((x) => x.kind === "days" && x.days === info.count);
   // The jar shows this month's coins; once it is full, the newest still drops in on top.
   const jarCoins = Math.min(monthGifts.length, JAR_HOLDS);
@@ -299,7 +299,7 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
       variants={staggered(0.09, 0.75)}
       initial="hidden"
       animate="show"
-      className="relative flex flex-1 flex-col overflow-hidden bg-flame-deep px-6 pt-12 pb-7 text-white sm:rounded-[32px]"
+      className="relative flex flex-1 flex-col overflow-hidden bg-flame-deep px-6 pt-[clamp(20px,5dvh,48px)] pb-[clamp(12px,3dvh,28px)] text-white sm:rounded-[32px]"
     >
       {landed && !reduce && (
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -319,7 +319,7 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
         {info.count === 1 ? "Your streak has started" : hitMark ? `${info.count} day mark reached` : "You kept it going"}
       </h1>
 
-      <div className="mt-5 flex items-end justify-between gap-2">
+      <div className="mt-[clamp(8px,2dvh,20px)] flex items-end justify-between gap-2">
         <p className={`relative overflow-hidden leading-[0.82] font-extrabold tracking-[-0.04em] tabular-nums [font-stretch:75%] ${numberSize}`}>
           <AnimatePresence mode="popLayout" initial={false}>
             <m.span
@@ -338,7 +338,7 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
         </p>
         <div className="relative mb-1" aria-hidden="true">
           <m.div style={{ originY: 1 }} animate={landed && !reduce ? { scaleY: [1, 0.84, 1.05, 1], scaleX: [1, 1.1, 0.97, 1], rotate: [0, -3, 2, 0] } : undefined} transition={{ duration: 0.5 }}>
-            <Jar width={138} coins={jarCoins} tone="dark" drop dropDelay={0.3} />
+            <Jar width={138} coins={jarCoins} tone="dark" drop dropDelay={0.3} className="h-[clamp(96px,20dvh,159px)] w-auto" />
           </m.div>
           {landed && !reduce &&
             BURST.map(([x, y, turn, size], i) => (
@@ -360,7 +360,7 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
         {amount <= DAILY_PACE_MAX && <> At {money(amount)} a day, that&rsquo;s {money(amount * 365)} a year.</>}
       </m.p>
 
-      <m.div variants={rise} className="mt-7 flex gap-9">
+      <m.div variants={rise} className="mt-[clamp(14px,3dvh,28px)] flex gap-9 [@media(max-height:600px)]:hidden">
         <div>
           <p className="text-[52px] leading-[0.85] font-extrabold [font-stretch:75%]">{money(monthTotal)}</p>
           <p className="mt-1.5 text-sm">in your jar for {monthName}</p>
@@ -375,11 +375,11 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
         )}
       </m.div>
 
-      <m.div variants={rise} className="mt-auto pt-8">
+      <m.div variants={rise} className="mt-auto pt-[clamp(10px,3dvh,32px)]">
         <p className="mb-2 text-center">
           <ReminderLink now={now} className="inline-flex min-h-11 items-center text-[17px] font-bold underline underline-offset-4" />
         </p>
-        <p className="mb-3.5 text-center text-sm">Only you can see your streak.</p>
+        <p className="mb-3.5 text-center text-sm [@media(max-height:600px)]:hidden">Only you can see your streak.</p>
         <button
           type="button"
           onClick={onDone}

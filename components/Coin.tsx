@@ -58,15 +58,17 @@ type JarProps = {
   // Drops the newest coin in from above instead of showing it at rest.
   drop?: boolean;
   dropDelay?: number;
+  // Sizes the jar from CSS instead of `width`, for screens that scale it to the window.
+  className?: string;
 };
 
-export function Jar({ width, coins, tone = "light", drop = false, dropDelay = 0.25 }: JarProps) {
+export function Jar({ width, coins, tone = "light", drop = false, dropDelay = 0.25, className }: JarProps) {
   const reduce = useReducedMotion();
   const n = Math.max(0, Math.min(coins, SPOTS.length));
   const glass = tone === "dark" ? "var(--glass-dark)" : "var(--glass)";
   const line = tone === "dark" ? "#fff" : "var(--flame-deep)";
   return (
-    <svg width={width} height={width * 1.15} viewBox="0 0 200 230" aria-hidden="true" className="shrink-0 overflow-visible">
+    <svg width={width} height={width * 1.15} viewBox="0 0 200 230" aria-hidden="true" className={`shrink-0 overflow-visible ${className ?? ""}`}>
       <path
         d="M50 16h100v24c22 8 34 26 34 50v100c0 16-12 28-28 28H44c-16 0-28-12-28-28V90c0-24 12-42 34-50Z"
         fill={glass} stroke={line} strokeWidth="3" strokeLinejoin="round"

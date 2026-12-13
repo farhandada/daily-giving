@@ -28,7 +28,7 @@ export function Intro({ count, onStart }: { count: number; onStart: () => void }
       variants={staggered(0.08, 0.1)}
       initial="hidden"
       animate="show"
-      className="flex flex-1 flex-col bg-flame-deep px-6 pt-7 pb-3 text-white sm:rounded-[32px]"
+      className="flex flex-1 flex-col bg-flame-deep px-6 pt-[clamp(16px,3.5dvh,28px)] pb-2 text-white sm:rounded-[32px]"
     >
       <p className="text-[17px] font-extrabold">Five a Day</p>
 
@@ -36,7 +36,7 @@ export function Intro({ count, onStart }: { count: number; onStart: () => void }
         <div className="flex flex-col items-center gap-3" aria-hidden="true">
           <m.div
             initial={reduce ? false : { y: -220, rotate: -40 }}
-            animate={dropping ? { y: 150, rotate: 20, scale: 0.55, opacity: [1, 1, 0] } : { y: 0, rotate: -12 }}
+            animate={dropping ? { y: "150%", rotate: 20, scale: 0.55, opacity: [1, 1, 0] } : { y: 0, rotate: -12 }}
             transition={dropping ? { duration: 0.42, ease: [0.5, 0, 0.9, 0.6] } : { type: "spring", visualDuration: 0.6, bounce: 0.45, delay: 0.15 }}
             className="relative z-10"
           >
@@ -44,7 +44,7 @@ export function Intro({ count, onStart }: { count: number; onStart: () => void }
               animate={reduce || dropping ? undefined : { y: [0, -8, 0] }}
               transition={{ duration: 2.4, ease: "easeInOut", repeat: Infinity, delay: 1 }}
             >
-              <Coin size={96} label="$5" />
+              <Coin size={96} label="$5" className="h-[clamp(52px,11dvh,100px)] w-auto" />
             </m.div>
           </m.div>
           <m.div
@@ -52,14 +52,14 @@ export function Intro({ count, onStart }: { count: number; onStart: () => void }
             animate={dropping ? { scaleY: [1, 1, 0.93, 1], scaleX: [1, 1, 1.04, 1] } : undefined}
             transition={{ duration: 0.62, times: [0, 0.6, 0.78, 1] }}
           >
-            <Jar width={184} coins={5} tone="dark" />
+            <Jar width={184} coins={5} tone="dark" className="h-[clamp(112px,25dvh,212px)] w-auto" />
           </m.div>
         </div>
 
-        <m.h1 variants={rise} className="mt-7 text-[44px] leading-none font-bold tracking-[-0.025em]">
+        <m.h1 variants={rise} className="mt-[clamp(14px,3.5dvh,28px)] text-[clamp(32px,6dvh,44px)] leading-none font-bold tracking-[-0.025em]">
           Drop in a few dollars. Every day.
         </m.h1>
-        <m.p variants={rise} className="mt-4 text-lg leading-snug text-mist">
+        <m.p variants={rise} className="mt-[clamp(10px,2dvh,16px)] text-[17px] leading-snug text-mist">
           Small gifts add up. All {count} charities here are graded from their own tax returns.
         </m.p>
       </div>

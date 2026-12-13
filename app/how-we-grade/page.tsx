@@ -1,6 +1,6 @@
 import { BackLink } from "@/components/BackLink";
 import { charities } from "@/lib/charities";
-import { Coin, GradeCoin } from "@/components/Coin";
+import { Coin } from "@/components/Coin";
 
 export const metadata = { title: "How we grade | Five a Day" };
 
@@ -72,7 +72,7 @@ export default function HowWeGrade() {
       <BackLink fallback="/find" />
 
       <div className="mt-3 flex items-center gap-4">
-        <GradeCoin letter="A+" size={76} />
+        <Coin size={64} />
         <h1 className="text-[34px] leading-none font-bold tracking-[-0.02em]">How we grade</h1>
       </div>
       <p className="mt-3 text-lg leading-snug">

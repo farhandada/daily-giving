@@ -14,6 +14,13 @@ Video: 4 minutes or less. Show the app working, not slides or code.
 - [ ] Record the whole walk-through twice, so there's a backup if anything glitches.
 - [ ] If the Claude key is in by then, decide whether to show the free-text search (see the optional beat below). Test it on the live site first.
 
+## Two clips, one cut
+
+The first screen only shows on an empty device, and the "7 day mark" finale needs the sample streak, so record two clips and join them.
+
+- **Clip 1 (0:00 to 0:35):** open `/?demo=reset`. First screen, tap "Pick a cause to start", the coin drops, the cause buttons appear. Stop.
+- **Clip 2 (0:35 to the end):** open `/?demo=6`. It lands on Today. Tap the Find tab, tap Gaza, and carry on with the script from there.
+
 ## Script (about 4:00)
 
 | Time | What's on screen | What to say | Scores |
