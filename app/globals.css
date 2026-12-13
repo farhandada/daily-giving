@@ -44,6 +44,13 @@ html {
   background: var(--page);
 }
 
+/* Set by lib/chrome.ts while a green screen is up on a phone. */
+@media (max-width: 639px) {
+  html.green-screen {
+    background: var(--flame-deep);
+  }
+}
+
 /* On a laptop the phone-width app sits on a dark green desk. */
 @media (min-width: 640px) {
   html {

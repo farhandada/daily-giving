@@ -1,5 +1,6 @@
 "use client";
 
+import { useGreenChrome } from "@/lib/chrome";
 import Link from "next/link";
 import { AnimatePresence, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
@@ -317,6 +318,7 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
   const reduce = useReducedMotion();
   const rise = useRise();
   const title = useRef<HTMLHeadingElement>(null);
+  useGreenChrome();
   // The count ticks up at the moment the coin lands in the jar.
   const [landed, setLanded] = useState(false);
   const still = reduce || landed;

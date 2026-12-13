@@ -1,5 +1,6 @@
 "use client";
 
+import { useGreenChrome } from "@/lib/chrome";
 import Link from "next/link";
 import * as m from "motion/react-m";
 import { useReducedMotion } from "motion/react";
@@ -11,6 +12,7 @@ import { Coin, Jar } from "./Coin";
 // Tapping the button drops the coin in, then the cause question takes over.
 export function Intro({ count, onStart, cta = "Pick a cause to start" }: { count: number; onStart: () => void; cta?: string }) {
   const reduce = useReducedMotion();
+  useGreenChrome();
   const rise = useRise();
   const [dropping, setDropping] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
