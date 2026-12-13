@@ -8,7 +8,7 @@ Built during the BuildGood Ramadan Global Buildathon, Dec 7 to 13, 2026, for the
 
 ## What it does
 
-1. **Find a charity.** Pick a cause (Gaza, water, orphans, medical and more) and you get the best-graded match first, then the rest. Filter by where it helps, or to charities that say they accept zakat.
+1. **Find a charity.** Pick a cause (food, clean water, medical care, shelter, orphans, children, education or refugees) and you get the best-graded match first, then the rest. Filter by where it helps (Gaza is one of the places), or to charities that say they accept zakat.
 2. **Check it.** Every charity has a page with its grade out of 100, where its money went (programs, admin, fundraising), how the grade adds up, what it says about zakat, where it works, and a link to the tax filing behind every number.
 3. **Give on the charity's own site.** The app never touches money. You come back, say how much you gave, and it counts.
 4. **Keep the habit.** Every gift drops a coin in your jar. A private streak with milestones at 3, 7, 14 and 30 days, Ramadan and 100 days. One missed day a week does not break it. A calendar reminder brings you back the next day, and Today shows how long is left to drop in the day's coin. You can share your streak as a picture; it is drawn on your device and goes nowhere unless you share it.

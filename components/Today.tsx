@@ -2,17 +2,18 @@
 
 import { useGreenChrome } from "@/lib/chrome";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { addTransitionType, startTransition, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { CharitySummary } from "@/lib/charities";
 import { dayKey, getServerSnapshot, getSnapshot, MILESTONES, nextMark, streak, subscribe, update, type Gift } from "@/lib/streak";
 import { staggered, useRise } from "@/lib/motion";
+import { closeFront, getFront, noFront, openFront, subscribeFront } from "@/lib/front";
 import { clearCelebrate, getCelebrate, noCelebrate, subscribeCelebrate } from "@/lib/give";
 import { money } from "@/lib/money";
 import { playClink, primeSound } from "@/lib/sound";
 import { Coin, Jar, JAR_HOLDS } from "./Coin";
-import { Finder } from "./Finder";
 import { GiveButton } from "./GiveButton";
 import { Intro } from "./Intro";
 import { ShareStreak } from "./ShareStreak";
@@ -75,7 +76,7 @@ function timeLeft(now: Date): string {
   return `${hours} ${hours === 1 ? "hour" : "hours"} left`;
 }
 
-export function Today({ charities, ai }: Props) {
+export function Today({ charities }: Props) {
   const snap = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   // A first gift of the day confirmed on another screen opens the finale here.
   const celebrateId = useSyncExternalStore(subscribeCelebrate, getCelebrate, noCelebrate);
@@ -83,7 +84,8 @@ export function Today({ charities, ai }: Props) {
   // The finale can be opened again from Today, without recording anything.
   const [replayId, setReplayId] = useState<string | null>(null);
   // The front page can be opened again from the name at the top of Today.
-  const [front, setFront] = useState(false);
+  const front = useSyncExternalStore(subscribeFront, getFront, noFront);
+  const router = useRouter();
   const step = celebrateId || replayId ? "finale" : "idle";
   const heading = useRef<HTMLHeadingElement>(null);
   const backFromFinale = useRef(false);
@@ -112,39 +114,29 @@ export function Today({ charities, ai }: Props) {
 
   const { gifts, now } = snap;
 
-  // First visit: one picture of the idea, then ask what they want to give to.
-  if (gifts.length === 0) {
-    if (!started) {
-      return (
-        <Intro
-          count={charities.length}
-          onStart={() => {
-            try {
-              sessionStorage.setItem(STARTED_KEY, "1");
-            } catch {}
-            setStarted(true);
-          }}
-        />
-      );
-    }
+  // The front page: one picture of the idea. It shows on a first visit, and
+  // again whenever it is opened from the name on Today or from Back on the
+  // first cause question. Before the first gift its button goes to the cause
+  // question on Find; after that it just returns to Today.
+  if (front || (gifts.length === 0 && !started)) {
     return (
-      <m.main initial={{ opacity: 0, y: reduce ? 0 : 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28 }} className="flex flex-1 flex-col px-6 pt-4">
-        <Finder
-          charities={charities}
-          ai={ai}
-          intro
-          onHome={() => {
-            try {
-              sessionStorage.removeItem(STARTED_KEY);
-              sessionStorage.removeItem(ANSWERS_KEY);
-            } catch {}
-            setStarted(false);
-          }}
-          onGave={() => {}} />
-        <div className="sticky bottom-0 mt-auto bg-page pt-2">
-          <TabBar current="/" />
-        </div>
-      </m.main>
+      <Intro
+        count={charities.length}
+        cta={gifts.length === 0 ? "Pick a cause to start" : "Back to today"}
+        onStart={() => {
+          if (gifts.length > 0) return closeFront();
+          try {
+            sessionStorage.setItem(STARTED_KEY, "1");
+          } catch {}
+          // The front page stays up until Find has taken over (Find closes it),
+          // so Today does not flash in between.
+          startTransition(() => {
+            addTransitionType("nav-forward");
+            setStarted(true);
+            router.push("/find");
+          });
+        }}
+      />
     );
   }
 
@@ -154,8 +146,6 @@ export function Today({ charities, ai }: Props) {
   const next = nextMark(info.count);
   const todayKey = dayKey(now);
   const todayNames = [...new Set(gifts.filter((g) => g.date === todayKey).map((g) => byId(g.charityId)?.name ?? ""))].filter(Boolean);
-
-  if (front) return <Intro count={charities.length} cta="Back to today" onStart={() => setFront(false)} />;
 
   if (step === "finale") {
     return (
@@ -189,7 +179,7 @@ export function Today({ charities, ai }: Props) {
           <span className="text-[96px] leading-[0.82] font-extrabold tracking-[-0.04em] text-flame-deep [font-stretch:75%]">{info.count}</span>
           <span className="mb-1.5 text-lg font-extrabold">{plural(info.count, "day", "days")} in a row</span>
         </h1>
-        <button type="button" onClick={() => setFront(true)} aria-label="Five a Day, open the front page" className="-mt-3 -mr-1 h-11 shrink-0 px-1 text-[15px] font-extrabold text-flame-deep">
+        <button type="button" onClick={openFront} aria-label="Five a Day, open the front page" className="-mt-3 -mr-1 h-11 shrink-0 px-1 text-[15px] font-extrabold text-flame-deep">
           Five a Day
         </button>
       </div>
@@ -264,7 +254,7 @@ export function Today({ charities, ai }: Props) {
                   <strong className="font-extrabold text-ink">{timeLeft(now)}</strong> to drop in today&rsquo;s coin.
                 </>
               ) : (
-                <>Drop in today&rsquo;s coin to start a new streak.</>
+                <>{gifts.length === 0 ? "Drop in your first coin to start your streak." : "Drop in today\u2019s coin to start a new streak."}</>
               )}
             </p>
             {last?.donateUrl ? (
@@ -283,7 +273,7 @@ export function Today({ charities, ai }: Props) {
                 href="/find"
                 className="mt-3 flex h-[60px] w-full items-center justify-center rounded-2xl bg-give text-xl font-extrabold text-white active:scale-[0.98]"
               >
-                Find a charity
+                Pick a cause
               </Link>
             )}
           </section>

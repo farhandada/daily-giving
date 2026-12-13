@@ -19,7 +19,7 @@ Video: 4 minutes or less. Show the app working, not slides or code.
 The first screen only shows on an empty device, and the "7 day mark" finale needs the sample streak, so record two clips and join them.
 
 - **Clip 1 (0:00 to 0:35):** open `/?demo=reset`. First screen, tap "Pick a cause to start", the coin drops, the cause buttons appear. Stop.
-- **Clip 2 (0:35 to the end):** open `/?demo=6`. It lands on Today. Tap the Find tab, tap Gaza, and carry on with the script from there.
+- **Clip 2 (0:35 to the end):** open `/?demo=6`. It lands on Today. Tap the Find tab, tap Food, and carry on with the script from there.
 
 ## Script (about 4:00)
 
@@ -27,7 +27,7 @@ The first screen only shows on an empty device, and the "7 day mark" finale need
 |---|---|---|---|
 | 0:00 to 0:20 | A face, or the phone on the first screen | One real person's problem in their words: they want to give, especially in Ramadan, but don't know which charities to trust, and a big once-a-year gift is easy to skip. | Useful |
 | 0:20 to 0:35 | First screen: the coin over the jar, "Drop in a few dollars. Every day." Tap "Pick a cause to start" and the coin drops in | "Five a Day helps you give a few dollars a day to a charity you can check. Every charity is graded from its own tax return." | Clear |
-| 0:35 to 1:05 | Tap Gaza. Results appear. Tick "Zakat only" | "I pick a cause and get an answer in one tap. With Zakat only on, it shows just the charities that say they accept zakat." | Works, Creative |
+| 0:35 to 1:05 | Tap Food. Results appear. Pick Gaza in the place menu, then tick "Zakat only" | "I pick a cause and get an answer in one tap. I can narrow it to a place, like Gaza. With Zakat only on, it shows just the charities that say they accept zakat." | Works, Creative |
 | 1:05 to 1:35 | Results: the grade on a gold coin, % spent on programs, fiscal year. Scroll the other matches | "Best grade first. This share is from its latest IRS return, and it says which year." | Works |
 | 1:35 to 2:10 | Tap "Full breakdown": grade, where the money went, how the grade adds up, zakat, where it works. Tap "See the filing" for a second | "Here's how the grade adds up, line by line, and the filing it comes from. Nothing is estimated. If a box is blank, it says Not available." | Works, Clear |
 | 2:10 to 2:45 | Tap "Give to ...", the charity's own page opens. Come back: the $5 coin is already picked, tap "Yes, I gave $5" | "The app never touches money. I give on the charity's own site, come back, and say how much." | Works |
@@ -36,7 +36,7 @@ The first screen only shows on an empty device, and the "7 day mark" finale need
 | 3:25 to 3:45 | How we grade page | "Where the numbers come from: the IRS's own e-file data, checked against its list of tax-exempt charities. The AI never writes a number." | Clear |
 | 3:45 to 4:00 | Back to the first screen | Reach and what's next (below). | Track |
 
-**Optional beat (only if the Claude key is live and tested):** at 0:35, instead of tapping Gaza, type "orphans in Gaza who need food" and tap Find matches. Say: "It understands what I mean, but it can only pick charities from our graded list."
+**Optional beat (only if the Claude key is live and tested):** at 0:35, instead of tapping Food, type "orphans in Gaza who need food" and tap Find matches. Say: "It understands what I mean, but it can only pick charities from our graded list."
 
 **Reach and impact, sourced, pick one or two:**
 - $5 a day is $1,825 a year.

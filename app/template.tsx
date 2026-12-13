@@ -6,12 +6,12 @@ import { useEffect, ViewTransition } from "react";
 import { EASE } from "@/lib/motion";
 
 // Moving between screens: the browser's view transition slides the old screen
-// out and the new one in, in the direction the link gave ("nav-forward" or
-// "nav-back"), or crossfades when the link gave none. The slide classes are in
-// globals.css. Browsers without view transitions get a short fade in instead.
+// out and the new one in for links that go deeper or back ("nav-forward" or
+// "nav-back"). Everything else, tabs included, switches at once. The classes
+// are in globals.css. Browsers without view transitions get a short fade in instead.
 // The first screen always paints at once.
 let navigated = false;
-const BY_TYPE = { "nav-forward": "nav-forward", "nav-back": "nav-back", default: "auto" };
+const BY_TYPE = { "nav-forward": "nav-forward", "nav-back": "nav-back", default: "none" };
 
 export default function Template({ children }: { children: React.ReactNode }) {
   const reduce = useReducedMotion();

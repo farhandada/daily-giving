@@ -85,6 +85,18 @@ input:focus-visible {
 ::view-transition {
   pointer-events: none;
 }
+/* Nothing outside the screen itself changes, so the page behind it holds still. */
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-old(.fade) {
+  animation: 90ms ease-out both vt-fade reverse;
+}
+::view-transition-new(.fade) {
+  animation: 150ms ease-out both vt-fade;
+}
 ::view-transition-old(.nav-forward) {
   --slide-offset: -28px;
   animation: 110ms ease-in both vt-fade reverse, 260ms ease-in-out both vt-slide reverse;

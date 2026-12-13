@@ -3,10 +3,13 @@
 import Link from "next/link";
 import * as m from "motion/react-m";
 import { AnimatePresence, useReducedMotion } from "motion/react";
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, ViewTransition } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, ViewTransition } from "react";
 import type { CharitySummary } from "@/lib/charities";
+import { closeFront, openFront } from "@/lib/front";
 import { EASE } from "@/lib/motion";
 import { REGIONS, regionLabel } from "@/lib/regions";
+import { getServerSnapshot, getSnapshot, subscribe } from "@/lib/streak";
 import { Coin, GradeCoin, Jar } from "./Coin";
 import { GiveButton } from "./GiveButton";
 import { CountUp } from "./MotionBits";
@@ -28,6 +31,22 @@ const WORDS: Record<string, string[]> = {
   women: ["women", "woman", "mothers", "girls"],
   syria: ["syria", "syrian"],
 };
+
+// The causes offered as buttons: each is a cause tag in the charity table,
+// shown under a plainer name. A tag no charity carries is left out.
+const TILES = [
+  { tag: "food", label: "Food" },
+  { tag: "water", label: "Clean water" },
+  { tag: "medical", label: "Medical care" },
+  { tag: "housing", label: "Shelter" },
+  { tag: "orphans", label: "Orphans" },
+  { tag: "children", label: "Children" },
+  { tag: "education", label: "Education" },
+  { tag: "refugees", label: "Refugees" },
+];
+// Gaza is a place, so it is offered with the places. It filters on the
+// charity table's own Gaza tag, not on a region from the tax return.
+const GAZA = "gaza";
 
 const norm = (t: string) => t.toLowerCase().trim().replace(/\s+/g, " ");
 
@@ -55,14 +74,14 @@ function filterBy(list: CharitySummary[], q: string, region: string | null, zaka
     hit,
     list: list
       .filter((c) => !q || c.causes.some((x) => hit.includes(x)) || norm(c.name).includes(q))
-      .filter((c) => !region || c.regions.includes(region))
+      .filter((c) => !region || (region === GAZA ? c.causes.includes("Gaza") : c.regions.includes(region)))
       .filter((c) => !zakat || takesZakat(c.zakatStatus))
       .sort(rank),
   };
 }
 
 type AiPick = { id: string; why: string | null };
-type Answers = { step: Step; query: string; region: string | null; zakat: boolean | null; ai?: AiPick[] | null };
+type Answers = { step: Step; query: string; tile?: string | null; region: string | null; zakat: boolean | null; ai?: AiPick[] | null };
 
 // Asks the server to match what the person typed. Null means "use keyword search".
 async function aiMatch(query: string): Promise<{ picks: AiPick[]; zakat: boolean } | null> {
@@ -102,24 +121,34 @@ type FinderProps = {
   charities: CharitySummary[];
   // Whether the server can match free text with AI. Without it, Find uses keywords only.
   ai?: boolean;
-  intro?: boolean;
-  /** Set on the first visit: Back on the cause step returns to the front page. */
-  onHome?: () => void;
   // Passed to the give button. Without it, a confirmed gift goes to Today.
   onGave?: (firstToday: boolean) => void;
 };
 
-export function Finder({ charities, ai: aiOn = false, intro, onHome, onGave }: FinderProps) {
+export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
+  const router = useRouter();
+  const snap = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  // Before the first gift, Back on the cause question returns to the front page.
+  const onHome =
+    snap && snap.gifts.length === 0
+      ? () => {
+          openFront();
+          router.push("/");
+        }
+      : undefined;
   const reduce = useReducedMotion();
   const [step, setStep] = useState<Step>("what");
   const [dir, setDir] = useState(1);
   const [query, setQuery] = useState("");
+  // A cause picked by tapping a button. Kept apart from what was typed, so
+  // going back shows the buttons again with an empty search box.
+  const [tile, setTile] = useState<string | null>(null);
   const [region, setRegion] = useState<string | null>(null);
   const [zakat, setZakat] = useState<boolean | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const shown = useRef<Step>("what");
   const inputId = useId();
-  const q = norm(query);
+  const q = norm(tile ?? query);
   const [epoch, setEpoch] = useState(0);
   const [ai, setAi] = useState<AiPick[] | null>(null);
   const [searching, setSearching] = useState(false);
@@ -134,6 +163,7 @@ export function Finder({ charities, ai: aiOn = false, intro, onHome, onGave }: F
     // Session storage only exists in the browser, so this has to wait until after hydration.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setQuery(saved.query);
+    setTile(saved.tile ?? null);
     setRegion(saved.region);
     setZakat(saved.zakat);
     setAi(saved.ai ?? null);
@@ -144,8 +174,11 @@ export function Finder({ charities, ai: aiOn = false, intro, onHome, onGave }: F
 
   useEffect(() => {
     if (!restored.current) return;
-    saveAnswers(step === "what" && !query ? null : { step, query, region, zakat, ai });
-  }, [step, query, region, zakat, ai]);
+    saveAnswers(step === "what" && !query ? null : { step, query, tile, region, zakat, ai });
+  }, [step, query, tile, region, zakat, ai]);
+
+  // Arriving here from the front page: Find has taken over, so close it.
+  useEffect(() => closeFront(), []);
 
   // Move focus to each new question so keyboard and screen reader users follow along.
   useEffect(() => {
@@ -154,11 +187,7 @@ export function Finder({ charities, ai: aiOn = false, intro, onHome, onGave }: F
     heading.current?.focus();
   }, [step]);
 
-  const causes = useMemo(() => {
-    const n = new Map<string, number>();
-    for (const c of charities) for (const x of c.causes) n.set(x, (n.get(x) ?? 0) + 1);
-    return [...n.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([x]) => x);
-  }, [charities]);
+  const tiles = useMemo(() => TILES.filter((t) => charities.some((c) => c.causes.some((x) => norm(x) === t.tag))), [charities]);
 
   const byCause = useMemo(() => filterBy(charities, q, null, null).list, [charities, q]);
   const { hit, list: matches } = useMemo(() => filterBy(charities, q, region, zakat), [charities, q, region, zakat]);
@@ -167,7 +196,10 @@ export function Finder({ charities, ai: aiOn = false, intro, onHome, onGave }: F
     setDir(next === "results" ? 1 : -1);
     setStep(next);
   }
-  const back = () => go("what");
+  const back = () => {
+    setTile(null);
+    go("what");
+  };
   const clearFilters = () => {
     setRegion(null);
     setZakat(null);
@@ -202,17 +234,22 @@ export function Finder({ charities, ai: aiOn = false, intro, onHome, onGave }: F
       setMissed(true);
     }
   }
-  const causeWords = !q ? "any cause" : hit.length === 1 && pick?.causes.includes(hit[0]) ? hit[0] : `“${query.trim()}”`;
+  const tileLabel = TILES.find((t) => t.tag === tile)?.label ?? null;
+  const placeName = (r: string) => (r === GAZA ? "Gaza" : `${["us", "middle-east"].includes(r) ? "the " : ""}${regionLabel(r)}`);
+  const causeWords = tileLabel ? tileLabel : !q ? "any cause" : hit.length === 1 && pick?.causes.includes(hit[0]) ? hit[0] : `“${query.trim()}”`;
   const summary = ai
     ? `“${query.trim()}”`
-    : [q ? causeWords : "Every cause", region ? `in ${["us", "middle-east"].includes(region) ? "the " : ""}${regionLabel(region)}` : ""].filter(Boolean).join(" ") + (zakat ? ", for zakat" : "");
+    : [q ? causeWords : "Every cause", region ? `in ${placeName(region)}` : ""].filter(Boolean).join(" ") + (zakat ? ", for zakat" : "");
 
   const slide = reduce ? 0 : 24;
   const titleCls = "text-[28px] leading-tight font-bold tracking-[-0.02em] outline-none";
-  const tile =
-    "flex min-h-16 w-full items-center rounded-2xl border-[1.5px] border-ink bg-page px-4 text-left text-[17px] leading-tight font-bold transition-[transform,background-color] hover:bg-desk active:scale-[0.97] active:bg-desk";
+  const tileCls =
+    "flex min-h-[60px] w-full items-center rounded-2xl border-[1.5px] border-ink bg-page px-4 text-left text-[17px] leading-tight font-bold transition-colors hover:bg-desk active:bg-mist";
   // Only offer places that some charity for this cause reports working in.
-  const places = REGIONS.filter((r) => byCause.some((c) => c.regions.includes(r.key)));
+  const places: { key: string; label: string }[] = [
+    ...(byCause.some((c) => c.causes.includes("Gaza")) ? [{ key: GAZA, label: "Gaza" }] : []),
+    ...REGIONS.filter((r) => byCause.some((c) => c.regions.includes(r.key))),
+  ];
 
   return (
     <div className="flex flex-1 flex-col">
@@ -224,8 +261,6 @@ export function Finder({ charities, ai: aiOn = false, intro, onHome, onGave }: F
             </svg>
             Back
           </button>
-        ) : intro ? (
-          <span className="text-[17px] font-extrabold text-flame-deep">Five a Day</span>
         ) : (
           <span />
         )}
@@ -286,31 +321,33 @@ export function Finder({ charities, ai: aiOn = false, intro, onHome, onGave }: F
               {!q && (
                 <m.ul
                   className="mt-5 grid grid-cols-2 gap-3"
-                  aria-label="Popular causes"
+                  aria-label="Causes"
                   initial="hidden"
                   animate="show"
-                  variants={{ show: { transition: { staggerChildren: 0.04, delayChildren: 0.05 } } }}
+                  variants={{ show: { transition: { staggerChildren: 0.03, delayChildren: 0.03 } } }}
                 >
-                  {causes.slice(0, 6).map((x) => (
+                  {tiles.map((t) => (
                     <m.li
-                      key={x}
+                      key={t.tag}
                       variants={{
-                        hidden: { opacity: 0, scale: reduce ? 1 : 0.85 },
-                        show: { opacity: 1, scale: 1, transition: { type: "spring", visualDuration: 0.3, bounce: 0.35 } },
+                        hidden: { opacity: 0, y: reduce ? 0 : 10 },
+                        show: { opacity: 1, y: 0, transition: { type: "spring", visualDuration: 0.28, bounce: 0.2 } },
                       }}
                     >
-                      <button
+                      <m.button
                         type="button"
+                        whileTap={reduce ? undefined : { scale: 0.95 }}
+                        transition={{ type: "spring", visualDuration: 0.18, bounce: 0.3 }}
                         onClick={() => {
-                          setQuery(x);
+                          setTile(t.tag);
                           setAi(null);
                           clearFilters();
                           go("results");
                         }}
-                        className={tile}
+                        className={tileCls}
                       >
-                        <span className="block first-letter:uppercase">{x}</span>
-                      </button>
+                        {t.label}
+                      </m.button>
                     </m.li>
                   ))}
                 </m.ul>
@@ -469,6 +506,7 @@ export function Finder({ charities, ai: aiOn = false, intro, onHome, onGave }: F
                   type="button"
                   onClick={() => {
                     setQuery("");
+                    setTile(null);
                     setRegion(null);
                     setZakat(null);
                     setAi(null);
