@@ -73,7 +73,7 @@ export function Intro({ count, onStart, cta = "Pick a cause to start" }: { count
           {cta}
         </button>
         <p className="mt-1 text-center">
-          <Link href="/how-we-grade" className="inline-flex h-11 items-center text-[15px] font-bold underline underline-offset-2">
+          <Link href="/how-we-grade" transitionTypes={["nav-forward"]} className="inline-flex h-11 items-center text-[15px] font-bold underline underline-offset-2">
             How we grade charities
           </Link>
         </p>

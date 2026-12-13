@@ -97,7 +97,7 @@ export function MyGiving({ names }: Props) {
             <li key={id} className="border-b-2 border-hairline py-3">
               <div className="flex items-baseline justify-between gap-4">
                 {names[id] ? (
-                  <Link href={`/charity/${id}`} className="text-[15px] font-bold underline-offset-2 hover:underline">
+                  <Link href={`/charity/${id}`} transitionTypes={["nav-forward"]} className="text-[15px] font-bold underline-offset-2 hover:underline">
                     {names[id]}
                   </Link>
                 ) : (

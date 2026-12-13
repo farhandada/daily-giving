@@ -1,7 +1,7 @@
 import { BackLink } from "@/components/BackLink";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, ViewTransition } from "react";
 import { GradeCoin } from "@/components/Coin";
 import { GiveButton } from "@/components/GiveButton";
 import { CountUp, RevealBar } from "@/components/MotionBits";
@@ -73,7 +73,11 @@ async function CharityDetails({ params }: { params: Promise<{ id: string }> }) {
       <p className="mt-1 text-[15px] text-muted first-letter:uppercase">{c.causes.join(", ")}</p>
 
       <div className="mt-6 flex items-center gap-5">
-        <GradeCoin letter={c.letter} size={112} />
+        <ViewTransition name={`grade-${c.id}`} share="coin" default="none">
+          <span className="block">
+            <GradeCoin letter={c.letter} size={112} />
+          </span>
+        </ViewTransition>
         <p className="text-[15px]">
           <span className="block font-bold">
             <CountUp value={c.score} /> out of 100
@@ -131,7 +135,7 @@ async function CharityDetails({ params }: { params: Promise<{ id: string }> }) {
         {c.factors.some((f) => f.points === null) && (
           <p className="mt-2 text-[13px] text-muted">Parts marked Not available are left out, and the score is out of the rest.</p>
         )}
-        <Link href="/how-we-grade" className="mt-1 inline-flex min-h-11 items-center text-[15px] font-semibold text-give-edge underline underline-offset-2">
+        <Link href="/how-we-grade" transitionTypes={["nav-forward"]} className="mt-1 inline-flex min-h-11 items-center text-[15px] font-semibold text-give-edge underline underline-offset-2">
           How we grade
         </Link>
       </section>

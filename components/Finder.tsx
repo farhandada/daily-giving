@@ -3,7 +3,7 @@
 import Link from "next/link";
 import * as m from "motion/react-m";
 import { AnimatePresence, useReducedMotion } from "motion/react";
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, ViewTransition } from "react";
 import type { CharitySummary } from "@/lib/charities";
 import { EASE } from "@/lib/motion";
 import { REGIONS, regionLabel } from "@/lib/regions";
@@ -373,7 +373,11 @@ export function Finder({ charities, ai: aiOn = false, intro, onHome, onGave }: F
                   </h1>
                   {why(pick.id) && <p className="mt-2 text-[17px] leading-snug">{why(pick.id)}</p>}
                   <div className="mt-4 flex items-center gap-5">
-                    <GradeCoin letter={pick.letter} size={104} />
+                    <ViewTransition name={`grade-${pick.id}`} share="coin" default="none">
+                      <span className="block">
+                        <GradeCoin letter={pick.letter} size={104} />
+                      </span>
+                    </ViewTransition>
                     <div>
                       <p className="text-[64px] leading-[0.85] font-extrabold tracking-[-0.03em] [font-stretch:75%]">
                         {pick.programsPer100 === null ? <span className="text-[28px] leading-tight tracking-normal">Not available</span> : <CountUp value={pick.programsPer100} format="percent" delay={0.25} />}
@@ -383,7 +387,7 @@ export function Finder({ charities, ai: aiOn = false, intro, onHome, onGave }: F
                   </div>
                   <p className="mt-3 text-[13px] text-muted">
                     From its tax return for the {pick.fiscalYear}.{" "}
-                    <Link href={`/charity/${pick.id}`} className="font-semibold text-give-edge underline underline-offset-2">
+                    <Link href={`/charity/${pick.id}`} transitionTypes={["nav-forward"]} className="font-semibold text-give-edge underline underline-offset-2">
                       Full breakdown
                     </Link>
                   </p>
@@ -431,7 +435,7 @@ export function Finder({ charities, ai: aiOn = false, intro, onHome, onGave }: F
                         variants={{ hidden: { opacity: 0, y: reduce ? 0 : 6 }, show: { opacity: 1, y: 0 } }}
                         className="border-b-2 border-hairline"
                       >
-                        <Link href={`/charity/${c.id}`} className="flex min-h-14 items-center gap-4 py-2.5 transition-colors hover:bg-desk sm:-mx-3 sm:px-3">
+                        <Link href={`/charity/${c.id}`} transitionTypes={["nav-forward"]} className="flex min-h-14 items-center gap-4 py-2.5 transition-colors hover:bg-desk sm:-mx-3 sm:px-3">
                           <span className="min-w-0 flex-1">
                             <span className="block text-base font-bold">{c.name}</span>
                             {why(c.id) && <span className="block text-[13px] text-muted">{why(c.id)}</span>}
@@ -440,7 +444,11 @@ export function Finder({ charities, ai: aiOn = false, intro, onHome, onGave }: F
                             {c.programsPer100 === null ? "Not available" : <><span className="sr-only">Programs </span>{c.programsPer100}%</>}
                           </span>
                           <span className="flex w-10 shrink-0 justify-center">
-                            <Coin size={38} label={c.letter} labelSize={c.letter.length > 1 ? 36 : 44} />
+                            <ViewTransition name={`grade-${c.id}`} share="coin" default="none">
+                              <span className="block">
+                                <Coin size={38} label={c.letter} labelSize={c.letter.length > 1 ? 36 : 44} />
+                              </span>
+                            </ViewTransition>
                             <span className="sr-only">Grade {c.letter}</span>
                           </span>
                         </Link>
@@ -449,7 +457,7 @@ export function Finder({ charities, ai: aiOn = false, intro, onHome, onGave }: F
                   </m.ul>
                   <p className="mt-3 text-[13px] text-muted">
                     A grade counts five things from the tax return, not only the share spent on programs.{" "}
-                    <Link href="/how-we-grade" className="font-semibold text-give-edge underline underline-offset-2">
+                    <Link href="/how-we-grade" transitionTypes={["nav-forward"]} className="font-semibold text-give-edge underline underline-offset-2">
                       How we grade
                     </Link>
                   </p>

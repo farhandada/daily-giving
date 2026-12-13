@@ -13,6 +13,7 @@ export function BackLink({ fallback }: { fallback: string }) {
   return (
     <Link
       href={fallback}
+      transitionTypes={["nav-back"]}
       onClick={(e) => {
         const nav = (window as unknown as { navigation?: NavigationLike }).navigation;
         if (nav?.canGoBack) {

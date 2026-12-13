@@ -2,27 +2,33 @@
 
 import * as m from "motion/react-m";
 import { useReducedMotion } from "motion/react";
-import { useEffect } from "react";
+import { useEffect, ViewTransition } from "react";
 import { EASE } from "@/lib/motion";
 
-// The first screen paints at once; after that, each screen settles in as you
-// move between tabs and pages.
+// Moving between screens: the browser's view transition slides the old screen
+// out and the new one in, in the direction the link gave ("nav-forward" or
+// "nav-back"), or crossfades when the link gave none. The slide classes are in
+// globals.css. Browsers without view transitions get a short fade in instead.
+// The first screen always paints at once.
 let navigated = false;
+const BY_TYPE = { "nav-forward": "nav-forward", "nav-back": "nav-back", default: "auto" };
 
 export default function Template({ children }: { children: React.ReactNode }) {
   const reduce = useReducedMotion();
-  const animateIn = navigated;
+  const fadeIn = navigated && typeof document !== "undefined" && !("startViewTransition" in document);
   useEffect(() => {
     navigated = true;
   }, []);
   return (
-    <m.div
-      className="flex flex-1 flex-col"
-      initial={animateIn ? { opacity: 0, y: reduce ? 0 : 8 } : false}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.22, ease: EASE }}
-    >
-      {children}
-    </m.div>
+    <ViewTransition enter={BY_TYPE} exit={BY_TYPE} default="none">
+      <m.div
+        className="flex flex-1 flex-col"
+        initial={fadeIn ? { opacity: 0, y: reduce ? 0 : 8 } : false}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.22, ease: EASE }}
+      >
+        {children}
+      </m.div>
+    </ViewTransition>
   );
 }
