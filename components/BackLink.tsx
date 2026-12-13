@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { slideBack } from "@/lib/back";
 
 type NavigationLike = { canGoBack?: boolean };
 
@@ -18,7 +19,7 @@ export function BackLink({ fallback }: { fallback: string }) {
         const nav = (window as unknown as { navigation?: NavigationLike }).navigation;
         if (nav?.canGoBack) {
           e.preventDefault();
-          router.back();
+          slideBack(() => router.back());
         }
       }}
       className="-ml-1 inline-flex h-11 w-fit items-center gap-1 px-1 text-[15px] font-semibold text-give-edge"

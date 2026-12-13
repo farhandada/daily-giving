@@ -133,7 +133,7 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
     snap && snap.gifts.length === 0
       ? () => {
           openFront();
-          router.push("/");
+          router.push("/", { transitionTypes: ["nav-back"] });
         }
       : undefined;
   const reduce = useReducedMotion();
@@ -462,9 +462,10 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
                   <div className="flex items-end justify-between gap-4 border-b-2 border-hairline pb-1 text-sm font-bold text-muted">
                     <h2>{ai ? "Also a good fit" : `${rest.length} more, best grade first`}</h2>
                     <p className="shrink-0 text-[12px]" aria-hidden="true">
-                      Programs<span className="ml-3 inline-block w-10 text-center">Grade</span>
+                      Programs<span className="mr-6 ml-3 inline-block w-10 text-center">Grade</span>
                     </p>
                   </div>
+                  <p className="mt-2 text-[13px] text-muted">Tap a charity to see its breakdown and give to it.</p>
                   <m.ul initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.03 } } }}>
                     {rest.map((c) => (
                       <m.li
@@ -472,7 +473,7 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
                         variants={{ hidden: { opacity: 0, y: reduce ? 0 : 6 }, show: { opacity: 1, y: 0 } }}
                         className="border-b-2 border-hairline"
                       >
-                        <Link href={`/charity/${c.id}`} transitionTypes={["nav-forward"]} className="flex min-h-14 items-center gap-4 py-2.5 transition-colors hover:bg-desk sm:-mx-3 sm:px-3">
+                        <Link href={`/charity/${c.id}`} transitionTypes={["nav-forward"]} className="flex min-h-[60px] items-center gap-3 py-2.5 transition-colors hover:bg-desk active:bg-mist sm:-mx-3 sm:px-3">
                           <span className="min-w-0 flex-1">
                             <span className="block text-base font-bold">{c.name}</span>
                             {why(c.id) && <span className="block text-[13px] text-muted">{why(c.id)}</span>}
@@ -488,6 +489,9 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
                             </ViewTransition>
                             <span className="sr-only">Grade {c.letter}</span>
                           </span>
+                          <svg className="-mr-1 shrink-0 text-give-edge" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <path d="m9 18 6-6-6-6" />
+                          </svg>
                         </Link>
                       </m.li>
                     ))}

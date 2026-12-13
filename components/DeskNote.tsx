@@ -19,7 +19,7 @@ export function DeskNote() {
       <p className="mt-4 text-[15px] leading-relaxed text-mist">
         Made for phones. Try it here, or open <span className="font-semibold whitespace-nowrap text-white">daily-giving.vercel.app</span> on your phone. Your streak is saved on the device you use.
       </p>
-      <Link href="/how-we-grade" className="mt-4 inline-flex min-h-11 w-fit items-center text-[15px] font-semibold text-white underline underline-offset-2">
+      <Link href="/how-we-grade" transitionTypes={["nav-forward"]} className="mt-4 inline-flex min-h-11 w-fit items-center text-[15px] font-semibold text-white underline underline-offset-2">
         How we grade
       </Link>
     </aside>
