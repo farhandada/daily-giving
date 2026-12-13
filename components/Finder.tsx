@@ -203,7 +203,7 @@ export function Finder({ charities, ai: aiOn = false, intro, onGave }: FinderPro
   const causeWords = !q ? "any cause" : hit.length === 1 && pick?.causes.includes(hit[0]) ? hit[0] : `“${query.trim()}”`;
   const summary = ai
     ? `“${query.trim()}”`
-    : [q ? causeWords : "Every cause", region ? `in ${regionLabel(region)}` : ""].filter(Boolean).join(" ") + (zakat ? ", for zakat" : "");
+    : [q ? causeWords : "Every cause", region ? `in ${["us", "middle-east"].includes(region) ? "the " : ""}${regionLabel(region)}` : ""].filter(Boolean).join(" ") + (zakat ? ", for zakat" : "");
 
   const slide = reduce ? 0 : 24;
   const titleCls = "text-[28px] leading-tight font-bold tracking-[-0.02em] outline-none";
