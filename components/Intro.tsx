@@ -30,7 +30,7 @@ export function Intro({ count, onStart }: { count: number; onStart: () => void }
       animate="show"
       className="flex flex-1 flex-col bg-flame-deep px-6 pt-7 pb-3 text-white sm:rounded-[32px]"
     >
-      <p className="text-[17px] font-extrabold">Daily giving</p>
+      <p className="text-[17px] font-extrabold">Five a Day</p>
 
       <div className="flex flex-1 flex-col justify-center">
         <div className="flex flex-col items-center gap-3" aria-hidden="true">

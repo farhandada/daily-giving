@@ -19,7 +19,7 @@ Video: 4 minutes or less. Show the app working, not slides or code.
 | Time | What's on screen | What to say | Scores |
 |---|---|---|---|
 | 0:00 to 0:20 | A face, or the phone on the first screen | One real person's problem in their words: they want to give, especially in Ramadan, but don't know which charities to trust, and a big once-a-year gift is easy to skip. | Useful |
-| 0:20 to 0:35 | First screen: the coin over the jar, "Drop in a few dollars. Every day." Tap "Pick a cause to start" and the coin drops in | "Daily giving helps you give a few dollars a day to a charity you can check. Every charity is graded from its own tax return." | Clear |
+| 0:20 to 0:35 | First screen: the coin over the jar, "Drop in a few dollars. Every day." Tap "Pick a cause to start" and the coin drops in | "Five a Day helps you give a few dollars a day to a charity you can check. Every charity is graded from its own tax return." | Clear |
 | 0:35 to 1:05 | Tap Gaza. Results appear. Tick "Zakat only" | "I pick a cause and get an answer in one tap. With Zakat only on, it shows just the charities that say they accept zakat." | Works, Creative |
 | 1:05 to 1:35 | Results: the grade on a gold coin, % spent on programs, fiscal year. Scroll the other matches | "Best grade first. This share is from its latest IRS return, and it says which year." | Works |
 | 1:35 to 2:10 | Tap "Full breakdown": grade, where the money went, how the grade adds up, zakat, where it works. Tap "See the filing" for a second | "Here's how the grade adds up, line by line, and the filing it comes from. Nothing is estimated. If a box is blank, it says Not available." | Works, Clear |
@@ -41,7 +41,7 @@ Don't use any other numbers in the video unless they come from the app or a sour
 
 ## Short note (paste into the submission)
 
-Daily giving helps Muslims build a small daily giving habit with charities they can check. Pick a cause and get the best-graded match in one tap, with a filter for charities that accept zakat. Every grade, share and figure comes from the charity's own IRS Form 990, with the year and a link to the filing; missing data says Not available and is never estimated. You give on the charity's own site (the app never touches money), come back and confirm, and every gift drops a coin in your jar: a private streak with milestones and a daily reminder keeps the habit going. No sign-in: everything stays on your device. 46 charities, Muslim-led and mainstream, all checked against the IRS list of tax-exempt organizations.
+Five a Day helps Muslims build a small daily giving habit with charities they can check. Pick a cause and get the best-graded match in one tap, with a filter for charities that accept zakat. Every grade, share and figure comes from the charity's own IRS Form 990, with the year and a link to the filing; missing data says Not available and is never estimated. You give on the charity's own site (the app never touches money), come back and confirm, and every gift drops a coin in your jar: a private streak with milestones and a daily reminder keeps the habit going. No sign-in: everything stays on your device. 46 charities, Muslim-led and mainstream, all checked against the IRS list of tax-exempt organizations.
 
 ## Tools used
 

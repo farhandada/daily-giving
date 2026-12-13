@@ -16,7 +16,7 @@ export function GET(request: Request) {
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Daily giving//Reminder//EN",
+    "PRODID:-//Five a Day//Reminder//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",

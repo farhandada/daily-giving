@@ -2,7 +2,7 @@ import { Finder } from "@/components/Finder";
 import { TabBar } from "@/components/TabBar";
 import { aiEnabled, charities } from "@/lib/charities";
 
-export const metadata = { title: "Find a charity | Daily giving" };
+export const metadata = { title: "Find a charity | Five a Day" };
 
 export default function FindPage() {
   return (

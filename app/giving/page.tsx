@@ -2,7 +2,7 @@ import { MyGiving } from "@/components/MyGiving";
 import { TabBar } from "@/components/TabBar";
 import { charities } from "@/lib/charities";
 
-export const metadata = { title: "My giving | Daily giving" };
+export const metadata = { title: "My giving | Five a Day" };
 
 export default function GivingPage() {
   const names = Object.fromEntries(charities.map((c) => [c.id, c.name]));

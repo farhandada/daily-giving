@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { charities } from "@/lib/charities";
 
-export const alt = "Daily giving: drop in a few dollars every day, to charities graded from their public tax filings.";
+export const alt = "Five a Day: drop in a few dollars every day, to charities graded from their public tax filings.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

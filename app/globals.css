@@ -41,7 +41,14 @@
 }
 
 html {
-  background: var(--desk);
+  background: var(--page);
+}
+
+/* On a laptop the phone-width app sits on a dark green desk. */
+@media (min-width: 640px) {
+  html {
+    background: var(--flame-dark);
+  }
 }
 
 body {

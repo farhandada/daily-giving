@@ -1,4 +1,4 @@
-# Daily giving
+# Five a Day
 
 Give a few dollars a day to a charity you can check.
 

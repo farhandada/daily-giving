@@ -223,7 +223,7 @@ export function Finder({ charities, ai: aiOn = false, intro, onGave }: FinderPro
             Back
           </button>
         ) : intro ? (
-          <span className="text-[17px] font-extrabold text-flame-deep">Daily giving</span>
+          <span className="text-[17px] font-extrabold text-flame-deep">Five a Day</span>
         ) : (
           <span />
         )}

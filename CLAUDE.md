@@ -1,4 +1,4 @@
-# Daily giving app (BuildGood Ramadan Buildathon)
+# Five a Day, the daily giving app (BuildGood Ramadan Buildathon)
 
 Full context lives in `docs/BUILD_HANDOFF.md`. Read it before any build work. This file is the short version plus what changed since it was written.
 

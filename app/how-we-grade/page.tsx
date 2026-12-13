@@ -2,7 +2,7 @@ import { BackLink } from "@/components/BackLink";
 import { charities } from "@/lib/charities";
 import { Coin, GradeCoin } from "@/components/Coin";
 
-export const metadata = { title: "How we grade | Daily giving" };
+export const metadata = { title: "How we grade | Five a Day" };
 
 const PARTS = [
   {

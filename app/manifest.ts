@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Daily giving",
-    short_name: "Daily giving",
+    name: "Five a Day",
+    short_name: "Five a Day",
     description: "Build a small daily giving habit with charities graded from their public tax filings.",
     start_url: "/",
     display: "standalone",

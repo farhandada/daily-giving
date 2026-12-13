@@ -14,7 +14,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const c = charityDetail(id);
-  return { title: c ? `${c.name} | Daily giving` : "Daily giving" };
+  return { title: c ? `${c.name} | Five a Day` : "Five a Day" };
 }
 
 function zakatText(status: string): string {
