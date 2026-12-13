@@ -51,7 +51,8 @@ function useDemoLink(charities: CharitySummary[]) {
       try {
         sessionStorage.clear();
       } catch {}
-      return update({ gifts: [], charityId: null });
+      update({ gifts: [], charityId: null });
+      return window.location.replace(window.location.pathname); // start again from the first screen
     }
     const days = Math.floor(Number(demo));
     const best = [...charities].filter((c) => c.donateUrl).sort((a, b) => b.score - a.score || (b.programsPer100 ?? 0) - (a.programsPer100 ?? 0) || a.name.localeCompare(b.name))[0];
@@ -169,7 +170,7 @@ export function Today({ charities, ai }: Props) {
                 <Coin size={42} />
               </m.span>
             ) : (
-              <span className={`block size-[42px] rounded-full border-[3px] border-dashed ${d.isToday ? "border-flame-deep" : "border-locked-edge"}`} />
+              <span className={`block size-[42px] rounded-full border-2 border-dashed ${d.isToday ? "border-flame-deep" : "border-locked-edge"}`} />
             )}
             <span className={`text-xs font-extrabold ${d.isToday ? "text-flame-deep" : "text-muted"}`} aria-hidden="true">
               {d.isToday ? "Today" : d.label}
@@ -185,7 +186,7 @@ export function Today({ charities, ai }: Props) {
       </p>
 
       <div className="flex flex-1 items-center justify-center gap-5 py-6">
-        <Jar width={160} coins={monthGifts.length} glass="var(--sun-soft)" />
+        <Jar width={160} coins={monthGifts.length} />
         <p>
           <span className="block text-[68px] leading-[0.85] font-extrabold tracking-[-0.03em] [font-stretch:75%]">{money(sum(monthGifts))}</span>
           <span className="mt-2 block text-[15px] leading-snug text-muted">
@@ -232,7 +233,7 @@ export function Today({ charities, ai }: Props) {
             ) : (
               <Link
                 href="/find"
-                className="mt-3 flex h-[60px] w-full items-center justify-center rounded-[18px] bg-give text-xl font-extrabold text-white shadow-[0_5px_0_var(--give-edge)] active:translate-y-1 active:shadow-none"
+                className="mt-3 flex h-[60px] w-full items-center justify-center rounded-2xl bg-give text-xl font-extrabold text-white active:scale-[0.98]"
               >
                 Find a charity
               </Link>
@@ -309,13 +310,13 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
         </p>
         <div className="relative mb-1" aria-hidden="true">
           <m.div style={{ originY: 1 }} animate={landed && !reduce ? { scaleY: [1, 0.9, 1], scaleX: [1, 1.06, 1] } : undefined} transition={{ duration: 0.35 }}>
-            <Jar width={138} coins={jarCoins} glass="var(--flame-dark)" stroke="#fff" coinFill="var(--sun)" drop dropDelay={0.3} />
+            <Jar width={138} coins={jarCoins} tone="dark" drop dropDelay={0.3} />
           </m.div>
           {landed && !reduce &&
             BURST.map(([x, y, turn], i) => (
               <m.span
                 key={i}
-                className="absolute top-1/3 left-1/2 -ml-2 block size-4 rounded-full border-2 border-white bg-sun"
+                className="absolute top-1/3 left-1/2 -ml-2 block size-4 rounded-full border border-[var(--coin-line)] bg-coin"
                 initial={{ x: 0, y: 0, opacity: 1, scale: 0.6 }}
                 animate={{ x, y: [0, y, y + 70], opacity: [1, 1, 0], scale: 1, rotate: turn }}
                 transition={{ duration: 0.8, ease: "easeOut", times: [0, 0.45, 1] }}
@@ -353,7 +354,7 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
         <button
           type="button"
           onClick={onDone}
-          className="flex h-[60px] w-full items-center justify-center rounded-[18px] bg-white text-xl font-extrabold text-ink shadow-[0_5px_0_var(--flame-dark)] active:translate-y-1 active:shadow-none"
+          className="flex h-[60px] w-full items-center justify-center rounded-2xl bg-white text-xl font-extrabold text-flame-deep active:scale-[0.98]"
         >
           Done
         </button>

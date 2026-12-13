@@ -28,7 +28,7 @@ export function Intro({ count, onStart }: { count: number; onStart: () => void }
       variants={staggered(0.08, 0.1)}
       initial="hidden"
       animate="show"
-      className="flex flex-1 flex-col bg-sun px-6 pt-7 pb-3 sm:rounded-[32px]"
+      className="flex flex-1 flex-col bg-flame-deep px-6 pt-7 pb-3 text-white sm:rounded-[32px]"
     >
       <p className="text-[17px] font-extrabold">Daily giving</p>
 
@@ -44,7 +44,7 @@ export function Intro({ count, onStart }: { count: number; onStart: () => void }
               animate={reduce || dropping ? undefined : { y: [0, -8, 0] }}
               transition={{ duration: 2.4, ease: "easeInOut", repeat: Infinity, delay: 1 }}
             >
-              <Coin size={104} label="$5" />
+              <Coin size={96} label="$5" />
             </m.div>
           </m.div>
           <m.div
@@ -52,14 +52,14 @@ export function Intro({ count, onStart }: { count: number; onStart: () => void }
             animate={dropping ? { scaleY: [1, 1, 0.93, 1], scaleX: [1, 1, 1.04, 1] } : undefined}
             transition={{ duration: 0.62, times: [0, 0.6, 0.78, 1] }}
           >
-            <Jar width={190} coins={5} />
+            <Jar width={184} coins={5} tone="dark" />
           </m.div>
         </div>
 
-        <m.h1 variants={rise} className="mt-6 text-[52px] leading-[0.95] font-extrabold tracking-[-0.03em] [font-stretch:80%]">
+        <m.h1 variants={rise} className="mt-7 text-[44px] leading-none font-bold tracking-[-0.025em]">
           Drop in a few dollars. Every day.
         </m.h1>
-        <m.p variants={rise} className="mt-4 text-lg leading-snug">
+        <m.p variants={rise} className="mt-4 text-lg leading-snug text-mist">
           Small gifts add up. All {count} charities here are graded from their own tax returns.
         </m.p>
       </div>
@@ -68,7 +68,7 @@ export function Intro({ count, onStart }: { count: number; onStart: () => void }
         <button
           type="button"
           onClick={start}
-          className="flex min-h-[60px] w-full items-center justify-center rounded-[18px] bg-give text-xl font-extrabold text-white shadow-[0_5px_0_var(--give-edge)] transition-transform active:translate-y-1 active:shadow-none"
+          className="flex min-h-[60px] w-full items-center justify-center rounded-2xl bg-white text-xl font-extrabold text-flame-deep transition-transform active:scale-[0.98]"
         >
           Pick a cause to start
         </button>

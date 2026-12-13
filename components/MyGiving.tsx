@@ -27,7 +27,7 @@ export function MyGiving({ names }: Props) {
         </p>
         <Link
           href="/"
-          className="mt-6 flex h-14 w-full items-center justify-center rounded-2xl bg-give text-xl font-extrabold text-white shadow-[0_4px_0_var(--give-edge)] active:translate-y-1 active:shadow-none"
+          className="mt-6 flex h-14 w-full items-center justify-center rounded-2xl bg-give text-xl font-extrabold text-white active:scale-[0.98]"
         >
           Make your first gift
         </Link>
@@ -53,7 +53,7 @@ export function MyGiving({ names }: Props) {
   return (
     <>
       <div className="mt-6 flex items-center gap-5">
-        <Jar width={104} coins={gifts.length} glass="var(--sun-soft)" />
+        <Jar width={104} coins={gifts.length} />
         <div>
           <p className="text-[15px] text-muted">Given since {longDate(first)}</p>
           <p className="text-[76px] leading-[0.9] font-extrabold tracking-[-0.03em] text-flame-deep [font-stretch:75%]">
@@ -71,9 +71,9 @@ export function MyGiving({ names }: Props) {
           {marks.map((m) => (
             <li key={m.key} className="flex flex-col items-center gap-1.5 text-center">
               {m.state === "done" ? (
-                <Coin size={44} fill="var(--sun)" />
+                <Coin size={44} />
               ) : (
-                <span className={`block size-11 rounded-full border-[3px] border-dashed ${m.state === "next" ? "border-flame-deep" : "border-locked-edge"}`} aria-hidden="true" />
+                <span className={`block size-11 rounded-full border-2 border-dashed ${m.state === "next" ? "border-flame-deep" : "border-locked-edge"}`} aria-hidden="true" />
               )}
               <span className={`text-[11px] leading-tight font-extrabold ${m.state === "locked" ? "text-muted" : ""}`}>{m.label}</span>
               <span className="sr-only">{m.state === "done" ? m.sub : m.state === "next" ? "Up next" : "Not reached yet"}</span>

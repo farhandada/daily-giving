@@ -1,20 +1,26 @@
 @import "tailwindcss";
 
-/* Design tokens: direction B "Coin jar": orange coins, yellow sun, ink outlines. */
+/* Design tokens: "Coin jar" in forest green and gold. */
 :root {
   --ink: #1b1b1f;
   --muted: #5c5f66;
   --hairline: #e6e8eb;
-  --locked-edge: #cdd1d6;
+  --locked-edge: #c3c8ce;
   --page: #ffffff;
   --desk: #f1f2f4;
-  --give: #1f9d55;
-  --give-edge: #17803f;
-  --flame: #f07c1e;
-  --flame-deep: #c2410c;
-  --flame-dark: #9a3309;
-  --sun: #ffc533;
-  --sun-soft: #fff7dc;
+  /* Forest green carries the brand: first screen, finale, numbers, buttons. */
+  --give: #14432f;
+  --give-edge: #14432f;
+  --flame: #b07d1c;
+  --flame-deep: #14432f;
+  --flame-dark: #0e3323;
+  /* Gold coins. */
+  --coin: #f0c35a;
+  --coin-rim: #c9922a;
+  --coin-line: #6e4e0e;
+  --glass: #eef3f0;
+  --glass-dark: #1d5a40;
+  --mist: #d5e4dc;
 }
 
 @theme inline {
@@ -29,8 +35,8 @@
   --color-flame: var(--flame);
   --color-flame-deep: var(--flame-deep);
   --color-flame-dark: var(--flame-dark);
-  --color-sun: var(--sun);
-  --color-sun-soft: var(--sun-soft);
+  --color-coin: var(--coin);
+  --color-mist: var(--mist);
   --font-sans: var(--font-bricolage);
 }
 

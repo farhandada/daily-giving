@@ -62,7 +62,7 @@ async function CharityDetails({ params }: { params: Promise<{ id: string }> }) {
   const parts = c.per100
     ? [
         { key: "programs", label: "Programs", value: c.per100.programs, color: "bg-give" },
-        { key: "management", label: "Admin", value: c.per100.management, color: "bg-ink" },
+        { key: "management", label: "Admin", value: c.per100.management, color: "bg-[#9aa1a9]" },
         { key: "fundraising", label: "Fundraising", value: c.per100.fundraising, color: "bg-flame" },
       ]
     : null;

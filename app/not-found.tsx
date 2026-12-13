@@ -8,7 +8,7 @@ export default function NotFound() {
       <p className="mt-2 text-[15px] text-muted">The link may be old, or the charity may have left our list.</p>
       <Link
         href="/"
-        className="mt-auto flex h-14 w-full items-center justify-center rounded-2xl bg-give text-xl font-extrabold text-white shadow-[0_4px_0_var(--give-edge)] active:translate-y-1 active:shadow-none"
+        className="mt-auto flex h-14 w-full items-center justify-center rounded-2xl bg-give text-xl font-extrabold text-white active:scale-[0.98]"
       >
         Go to Today
       </Link>

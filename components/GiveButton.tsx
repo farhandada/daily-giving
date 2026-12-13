@@ -19,7 +19,7 @@ type Props = {
 const QUICK = [1, 3, 5, 10];
 
 const primary =
-  "flex min-h-14 w-full items-center justify-center rounded-2xl bg-give px-4 py-3 text-center text-xl leading-tight font-extrabold text-white shadow-[0_4px_0_var(--give-edge)] transition-transform active:translate-y-1 active:shadow-none";
+  "flex min-h-14 w-full items-center justify-center rounded-2xl bg-give px-4 py-3 text-center text-xl leading-tight font-extrabold text-white transition-transform active:scale-[0.98]";
 
 // Opens the charity's own donation page in a new tab, then asks whether the
 // person gave. Nothing is counted until they say yes.
@@ -117,7 +117,7 @@ export function GiveButton({ charity, label, onGave }: Props) {
             <p id={`${amountId}-hint`} className="mt-1 min-h-5 text-[13px] text-muted">
               {text !== "" && amount === null ? "Type an amount, like 5 or 12.50." : "Only you can see this."}
             </p>
-            <button type="submit" disabled={amount === null} className={`mt-3 ${primary} disabled:bg-locked-edge disabled:shadow-none`}>
+            <button type="submit" disabled={amount === null} className={`mt-3 ${primary} disabled:bg-locked-edge`}>
               {amount === null ? "Yes, I gave" : `Yes, I gave ${money(amount)}`}
             </button>
           </form>

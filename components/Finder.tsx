@@ -206,9 +206,9 @@ export function Finder({ charities, ai: aiOn = false, intro, onGave }: FinderPro
     : [q ? causeWords : "Every cause", region ? `in ${regionLabel(region)}` : ""].filter(Boolean).join(" ") + (zakat ? ", for zakat" : "");
 
   const slide = reduce ? 0 : 24;
-  const titleCls = "text-[28px] leading-tight font-extrabold outline-none";
+  const titleCls = "text-[28px] leading-tight font-bold tracking-[-0.02em] outline-none";
   const tile =
-    "flex min-h-16 w-full items-center rounded-2xl border-[3px] border-ink bg-page px-4 text-left text-[17px] leading-tight font-extrabold shadow-[0_4px_0_var(--ink)] transition-transform active:translate-y-1 active:shadow-none";
+    "flex min-h-16 w-full items-center rounded-2xl border-[1.5px] border-ink bg-page px-4 text-left text-[17px] leading-tight font-bold transition-[transform,background-color] hover:bg-desk active:scale-[0.97] active:bg-desk";
   // Only offer places that some charity for this cause reports working in.
   const places = REGIONS.filter((r) => byCause.some((c) => c.regions.includes(r.key)));
 
@@ -267,7 +267,7 @@ export function Finder({ charities, ai: aiOn = false, intro, onGave }: FinderPro
                   placeholder="Medicine, water, orphans"
                   autoComplete="off"
                   enterKeyHint="next"
-                  className="h-13 w-full rounded-xl border-[3px] border-ink bg-page pr-3 pl-11 text-[17px] font-bold placeholder:font-normal placeholder:text-muted focus:border-flame-deep"
+                  className="h-13 w-full rounded-xl border-[1.5px] border-ink bg-page pr-3 pl-11 text-[17px] font-bold placeholder:font-normal placeholder:text-muted focus:border-flame-deep"
                 />
               </div>
               {q && (
@@ -319,7 +319,7 @@ export function Finder({ charities, ai: aiOn = false, intro, onGave }: FinderPro
                     type="submit"
                     disabled={searching || (!aiOn && byCause.length === 0)}
                     aria-busy={searching}
-                    className="flex h-14 w-full items-center justify-center rounded-2xl bg-give text-xl font-extrabold text-white shadow-[0_4px_0_var(--give-edge)] active:translate-y-1 active:shadow-none disabled:bg-locked-edge disabled:shadow-none"
+                    className="flex h-14 w-full items-center justify-center rounded-2xl bg-give text-xl font-extrabold text-white active:scale-[0.98] disabled:bg-locked-edge"
                   >
                     {searching ? "Finding matches" : aiOn ? "Find matches" : "Next"}
                   </button>
@@ -351,7 +351,7 @@ export function Finder({ charities, ai: aiOn = false, intro, onGave }: FinderPro
                       aria-label="Where it helps"
                       value={region ?? ""}
                       onChange={(e) => setRegion(e.target.value || null)}
-                      className="h-11 max-w-[58%] min-w-0 flex-1 rounded-xl border-2 border-ink bg-page px-2 text-[15px] font-bold"
+                      className="h-11 max-w-[58%] min-w-0 flex-1 rounded-xl border-[1.5px] border-ink bg-page px-2 text-[15px] font-bold"
                     >
                       <option value="">Anywhere</option>
                       {places.map((r) => (
