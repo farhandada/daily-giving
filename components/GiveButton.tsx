@@ -34,7 +34,13 @@ export function GiveButton({ charity, label, onGave }: Props) {
   const amountId = useId();
   // The give button is gone once the question shows, so move focus to the
   // question when it mounts (after the button's exit animation).
-  const question = useCallback((el: HTMLParagraphElement | null) => el?.focus(), []);
+  // Then bring the whole step into view, so the confirm button is not left
+  // under the tab bar on a short screen.
+  const question = useCallback((el: HTMLParagraphElement | null) => {
+    if (!el) return;
+    el.focus({ preventScroll: true });
+    el.closest("[data-ask]")?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, []);
   const amount = parseAmount(text);
 
   if (!charity.donateUrl) {
@@ -67,6 +73,8 @@ export function GiveButton({ charity, label, onGave }: Props) {
       {asking ? (
         <m.div
           key="ask"
+          data-ask
+          className="scroll-mt-4 scroll-mb-24"
           aria-live="polite"
           initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
