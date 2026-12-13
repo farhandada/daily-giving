@@ -7,7 +7,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { CharitySummary } from "@/lib/charities";
 import { dayKey, getServerSnapshot, getSnapshot, MILESTONES, nextMark, streak, subscribe, update, type Gift } from "@/lib/streak";
 import { staggered, useRise } from "@/lib/motion";
-import { takeCelebrate } from "@/lib/give";
+import { clearCelebrate, getCelebrate, noCelebrate, subscribeCelebrate } from "@/lib/give";
 import { money } from "@/lib/money";
 import { playClink, primeSound } from "@/lib/sound";
 import { Coin, Jar, JAR_HOLDS } from "./Coin";
@@ -76,7 +76,7 @@ function timeLeft(now: Date): string {
 export function Today({ charities, ai }: Props) {
   const snap = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   // A first gift of the day confirmed on another screen opens the finale here.
-  const [celebrateId, setCelebrateId] = useState<string | null>(() => takeCelebrate());
+  const celebrateId = useSyncExternalStore(subscribeCelebrate, getCelebrate, noCelebrate);
   const [started, setStarted] = useState(alreadyStarted);
   // The finale can be opened again from Today, without recording anything.
   const [replayId, setReplayId] = useState<string | null>(null);
@@ -138,7 +138,7 @@ export function Today({ charities, ai }: Props) {
             } catch {}
             setStarted(false);
           }}
-          onGave={() => setCelebrateId(takeCelebrate())} />
+          onGave={() => {}} />
         <div className="sticky bottom-0 mt-auto bg-page pt-2">
           <TabBar current="/" />
         </div>
@@ -163,7 +163,7 @@ export function Today({ charities, ai }: Props) {
         charityName={byId(celebrateId ?? replayId)?.name ?? "your charity"}
         onDone={() => {
           backFromFinale.current = true;
-          setCelebrateId(null);
+          clearCelebrate();
           setReplayId(null);
         }}
       />
@@ -268,7 +268,7 @@ export function Today({ charities, ai }: Props) {
             {last?.donateUrl ? (
               <>
                 <div className="mt-3">
-                  <GiveButton charity={last} label={`Give to ${last.name} again`} onGave={(firstToday) => firstToday && setCelebrateId(last.id)} />
+                  <GiveButton charity={last} label={`Give to ${last.name} again`} onGave={() => {}} />
                 </div>
                 <p className="mt-1 text-center">
                   <Link href="/find" className="inline-flex h-11 items-center text-[15px] font-semibold text-give-edge">
