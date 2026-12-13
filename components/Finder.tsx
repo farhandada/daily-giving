@@ -305,9 +305,9 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
                     setAi(null);
                     setMissed(false);
                   }}
-                  placeholder="Medicine, water, orphans"
+                  placeholder={aiOn ? "Ask AI: orphans in Gaza" : "Medicine, water, orphans"}
                   autoComplete="off"
-                  enterKeyHint="next"
+                  enterKeyHint={aiOn ? "search" : "next"}
                   className="h-13 w-full rounded-xl border-[1.5px] border-ink bg-page pr-3 pl-11 text-[17px] font-bold placeholder:font-normal placeholder:text-muted focus:border-flame-deep"
                 />
               </div>
@@ -317,11 +317,12 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
                     ? "Nothing in our list matches that yet. Try a cause like water or orphans."
                     : byCause.length === 0 && !aiOn
                     ? "Nothing in our list matches that yet. Try a cause like water or orphans."
-                    : byCause.length === 0
-                    ? "Describe it in your own words and we\u2019ll look for a fit."
+                    : aiOn
+                    ? "AI picks the best fit from our graded charities. It never writes a number."
                     : `${byCause.length} ${byCause.length === 1 ? "charity matches" : "charities match"}`}
                 </p>
               )}
+              {!q && aiOn && <p className="mt-2 text-sm text-muted">Ask AI in your own words, or tap a cause.</p>}
               {!q && (
                 <m.ul
                   className="mt-5 grid grid-cols-2 gap-3"
@@ -364,7 +365,7 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
                     aria-busy={searching}
                     className="flex h-14 w-full items-center justify-center rounded-2xl bg-give text-xl font-extrabold text-white active:scale-[0.98] disabled:bg-locked-edge"
                   >
-                    {searching ? "Finding matches" : aiOn ? "Find matches" : "Next"}
+                    {searching ? "Finding your match" : aiOn ? "Find my match" : "Next"}
                   </button>
                 </div>
               ) : (
@@ -408,7 +409,7 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
               )}
               {pick ? (
                 <>
-                  <p className="mt-3 text-sm font-bold text-flame-deep">{ai ? "Best fit" : "Best grade"}</p>
+                  <p className="mt-3 text-sm font-bold text-flame-deep">{ai ? "Best fit, picked by AI" : "Best grade"}</p>
                   <h1 ref={heading} tabIndex={-1} className={`mt-1 ${titleCls}`}>
                     {pick.name}
                   </h1>
