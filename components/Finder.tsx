@@ -129,14 +129,13 @@ type FinderProps = {
 export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
   const router = useRouter();
   const snap = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-  // Before the first gift, Back on the cause question returns to the front page.
-  const onHome =
-    snap && snap.gifts.length === 0
-      ? () => {
-          openFront();
-          router.push("/", { transitionTypes: ["nav-back"] });
-        }
-      : undefined;
+  // Back on the cause question returns to the front page, before and after the first gift.
+  const onHome = snap
+    ? () => {
+        openFront();
+        router.push("/", { transitionTypes: ["nav-back"] });
+      }
+    : undefined;
   const reduce = useReducedMotion();
   const [step, setStep] = useState<Step>("what");
   const [dir, setDir] = useState(1);

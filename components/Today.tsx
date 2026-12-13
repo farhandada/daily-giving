@@ -181,8 +181,11 @@ export function Today({ charities }: Props) {
           <span className="text-[96px] leading-[0.82] font-extrabold tracking-[-0.04em] text-flame-deep [font-stretch:75%]">{info.count}</span>
           <span className="mb-1.5 text-lg font-extrabold">{plural(info.count, "day", "days")} in a row</span>
         </h1>
-        <button type="button" onClick={openFront} aria-label="Five a Day, open the front page" className="-mt-3 -mr-1 h-11 shrink-0 px-1 text-[15px] font-extrabold text-flame-deep">
-          Five a Day
+        <button type="button" onClick={openFront} aria-label="Five a Day, open the front page" className="-mt-3 -mr-1 inline-flex h-11 shrink-0 items-center gap-1.5 px-1 text-[15px] font-extrabold text-flame-deep underline underline-offset-4">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="m3 11 9-8 9 8M5 10v10h14V10" />
+          </svg>
+          Home
         </button>
       </div>
 
