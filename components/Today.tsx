@@ -5,10 +5,11 @@ import { AnimatePresence, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { CharitySummary } from "@/lib/charities";
-import { dayKey, getServerSnapshot, getSnapshot, nextMark, streak, subscribe, update, type Gift } from "@/lib/streak";
+import { dayKey, getServerSnapshot, getSnapshot, MILESTONES, nextMark, streak, subscribe, update, type Gift } from "@/lib/streak";
 import { staggered, useRise } from "@/lib/motion";
 import { takeCelebrate } from "@/lib/give";
 import { money } from "@/lib/money";
+import { playClink, primeSound } from "@/lib/sound";
 import { Coin, Jar, JAR_HOLDS } from "./Coin";
 import { Finder } from "./Finder";
 import { GiveButton } from "./GiveButton";
@@ -205,7 +206,10 @@ export function Today({ charities, ai }: Props) {
             <p className="mt-1 flex flex-wrap gap-x-6">
               <button
                 type="button"
-                onClick={() => setReplayId(gifts.findLast((g) => g.date === todayKey)?.charityId ?? snap.charityId)}
+                onClick={() => {
+                  primeSound();
+                  setReplayId(gifts.findLast((g) => g.date === todayKey)?.charityId ?? snap.charityId);
+                }}
                 className="inline-flex h-11 items-center text-[15px] font-semibold text-give-edge"
               >
                 See today&rsquo;s coin drop again
@@ -272,11 +276,15 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
 
   useEffect(() => {
     title.current?.focus();
-    const t = setTimeout(() => setLanded(true), 680);
+    const t = setTimeout(() => {
+      setLanded(true);
+      playClink();
+    }, 680);
     return () => clearTimeout(t);
   }, []);
 
   const shown = still ? info.count : info.count - 1;
+  const hitMark = MILESTONES.some((x) => x.kind === "days" && x.days === info.count);
   // The jar shows this month's coins; once it is full, the newest still drops in on top.
   const jarCoins = Math.min(monthGifts.length, JAR_HOLDS);
 
@@ -288,7 +296,7 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
       className="flex flex-1 flex-col overflow-hidden bg-flame-deep px-6 pt-12 pb-7 text-white sm:rounded-[32px]"
     >
       <h1 ref={title} tabIndex={-1} className="text-lg font-bold outline-none">
-        {info.count === 1 ? "Your streak has started" : "You kept it going"}
+        {info.count === 1 ? "Your streak has started" : hitMark ? `${info.count} day mark reached` : "You kept it going"}
       </h1>
 
       <div className="mt-5 flex items-end justify-between gap-2">

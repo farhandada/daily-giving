@@ -7,6 +7,8 @@ import { useCallback, useId, useRef, useState } from "react";
 import { lastAmount, recordGift } from "@/lib/give";
 import { EASE } from "@/lib/motion";
 import { money, parseAmount } from "@/lib/money";
+import { primeSound } from "@/lib/sound";
+import { Coin } from "./Coin";
 
 type Props = {
   charity: { id: string; name: string; donateUrl: string | null };
@@ -45,6 +47,7 @@ export function GiveButton({ charity, label, onGave }: Props) {
 
   function open() {
     window.open(charity.donateUrl!, "_blank", "noopener,noreferrer");
+    primeSound(); // load the coin clink now, so it is ready for the finale
     const prev = lastAmount();
     setText(prev ? String(prev) : "");
     setAsking(true);
@@ -53,6 +56,7 @@ export function GiveButton({ charity, label, onGave }: Props) {
   function confirm() {
     if (done.current || amount === null) return; // a double tap records one gift
     done.current = true;
+    primeSound(); // this tap is what lets the coin clink play in the finale
     const { firstToday } = recordGift(charity.id, amount);
     if (onGave) onGave(firstToday);
     else router.push("/");
@@ -80,25 +84,27 @@ export function GiveButton({ charity, label, onGave }: Props) {
             <label htmlFor={amountId} className="mt-4 block text-[15px] font-bold">
               How much did you give?
             </label>
-            <div className="mt-2 grid grid-cols-4 gap-2" role="group" aria-label="Common amounts">
+            <div className="mt-3 grid grid-cols-4 gap-2" role="group" aria-label="Common amounts">
               {QUICK.map((n) => {
                 const on = amount === n;
                 return (
-                  <button
+                  <m.button
                     key={n}
                     type="button"
                     aria-pressed={on}
+                    aria-label={money(n)}
                     onClick={() => setText(String(n))}
-                    className={`h-12 rounded-xl border-2 text-lg font-extrabold tabular-nums transition-colors ${
-                      on ? "border-flame-deep bg-flame-deep text-white" : "border-locked-edge bg-page text-ink hover:border-muted"
-                    }`}
+                    whileTap={reduce ? undefined : { scale: 0.88 }}
+                    animate={{ y: on && !reduce ? -6 : 0, opacity: on || amount === null || !QUICK.includes(amount) ? 1 : 0.75 }}
+                    transition={{ type: "spring", visualDuration: 0.25, bounce: 0.45 }}
+                    className="flex justify-center rounded-full"
                   >
-                    {money(n)}
-                  </button>
+                    <Coin size={68} label={money(n)} labelSize={n >= 10 ? 28 : 34} />
+                  </m.button>
                 );
               })}
             </div>
-            <div className="relative mt-2">
+            <div className="relative mt-3">
               <span className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-xl font-extrabold text-muted" aria-hidden="true">
                 $
               </span>
