@@ -103,11 +103,13 @@ type FinderProps = {
   // Whether the server can match free text with AI. Without it, Find uses keywords only.
   ai?: boolean;
   intro?: boolean;
+  /** Set on the first visit: Back on the cause step returns to the front page. */
+  onHome?: () => void;
   // Passed to the give button. Without it, a confirmed gift goes to Today.
   onGave?: (firstToday: boolean) => void;
 };
 
-export function Finder({ charities, ai: aiOn = false, intro, onGave }: FinderProps) {
+export function Finder({ charities, ai: aiOn = false, intro, onHome, onGave }: FinderProps) {
   const reduce = useReducedMotion();
   const [step, setStep] = useState<Step>("what");
   const [dir, setDir] = useState(1);
@@ -215,8 +217,8 @@ export function Finder({ charities, ai: aiOn = false, intro, onGave }: FinderPro
   return (
     <div className="flex flex-1 flex-col">
       <div className="flex h-11 items-center justify-between">
-        {step !== "what" ? (
-          <button type="button" onClick={back} className="-ml-1 inline-flex h-11 items-center gap-1 px-1 text-[15px] font-semibold text-give-edge">
+        {step !== "what" || onHome ? (
+          <button type="button" onClick={step !== "what" ? back : onHome} className="-ml-1 inline-flex h-11 items-center gap-1 px-1 text-[15px] font-semibold text-give-edge">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="m15 18-6-6 6-6" />
             </svg>

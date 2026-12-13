@@ -116,7 +116,18 @@ export function Today({ charities, ai }: Props) {
     }
     return (
       <m.main initial={{ opacity: 0, y: reduce ? 0 : 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28 }} className="flex flex-1 flex-col px-6 pt-4">
-        <Finder charities={charities} ai={ai} intro onGave={() => setCelebrateId(takeCelebrate())} />
+        <Finder
+          charities={charities}
+          ai={ai}
+          intro
+          onHome={() => {
+            try {
+              sessionStorage.removeItem(STARTED_KEY);
+              sessionStorage.removeItem(ANSWERS_KEY);
+            } catch {}
+            setStarted(false);
+          }}
+          onGave={() => setCelebrateId(takeCelebrate())} />
         <div className="sticky bottom-0 mt-auto bg-page pt-2">
           <TabBar current="/" />
         </div>
