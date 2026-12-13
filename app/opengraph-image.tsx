@@ -1,12 +1,12 @@
 import { ImageResponse } from "next/og";
 import { charities } from "@/lib/charities";
 
-export const alt = "Daily giving: build a daily giving habit with charities graded from their public tax filings.";
+export const alt = "Daily giving: drop in a few dollars every day, to charities graded from their public tax filings.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 const COUNT = String(charities.length); // from the verified charity table
-const TEXT = `${COUNT}charities graded Build a daily giving habit. Every grade comes from the charity’s own IRS Form 990.`;
+const TEXT = `${COUNT}charities graded Drop in a few dollars. Every day. Every grade comes from the charity’s own IRS Form 990.`;
 
 // Bricolage Grotesque as in the app: condensed for the number, normal width for words. Only the glyphs used are fetched.
 async function font(width: number, weight: number): Promise<ArrayBuffer | null> {
@@ -40,23 +40,23 @@ export default async function OpengraphImage() {
           alignItems: "center",
           gap: 72,
           padding: "0 96px",
-          background: "#FFFFFF",
-          color: "#1B1B1F",
+          background: "#14432F",
+          color: "#FFFFFF",
           fontFamily: fonts.length ? "Bricolage" : undefined,
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column", color: "#C2410C" }}>
+        <div style={{ display: "flex", flexDirection: "column", color: "#F0C35A" }}>
           <div style={{ fontSize: 340, fontWeight: 800, lineHeight: 0.82, letterSpacing: -10, fontFamily: condensed ? "Condensed" : undefined }}>
             {COUNT}
           </div>
-          <div style={{ fontSize: 48, fontWeight: 800, color: "#1B1B1F", marginTop: 16 }}>charities graded</div>
+          <div style={{ fontSize: 48, fontWeight: 800, color: "#FFFFFF", marginTop: 16 }}>charities graded</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
           <div style={{ display: "flex", flexDirection: "column", fontSize: 72, fontWeight: 800, lineHeight: 1.05, letterSpacing: -1 }}>
-            <span>Build a daily</span>
-            <span>giving habit.</span>
+            <span>Drop in a few</span>
+            <span>dollars. Every day.</span>
           </div>
-          <div style={{ fontSize: 36, color: "#5C5F66", marginTop: 28, lineHeight: 1.25 }}>
+          <div style={{ fontSize: 36, color: "#D5E4DC", marginTop: 28, lineHeight: 1.25 }}>
             Every grade comes from the charity’s own IRS Form 990.
           </div>
         </div>

@@ -1,5 +1,6 @@
 import { BackLink } from "@/components/BackLink";
 import { charities } from "@/lib/charities";
+import { Coin, GradeCoin } from "@/components/Coin";
 
 export const metadata = { title: "How we grade | Daily giving" };
 
@@ -70,7 +71,10 @@ export default function HowWeGrade() {
     <main className="flex flex-1 flex-col px-6 pt-3 pb-12">
       <BackLink fallback="/find" />
 
-      <h1 className="mt-2 text-[34px] leading-tight font-extrabold">How we grade</h1>
+      <div className="mt-3 flex items-center gap-4">
+        <GradeCoin letter="A+" size={76} />
+        <h1 className="text-[34px] leading-none font-bold tracking-[-0.02em]">How we grade</h1>
+      </div>
       <p className="mt-3 text-lg leading-snug">
         Every grade comes from one public document: the charity&rsquo;s latest tax return, IRS Form 990. We read the
         numbers straight from the IRS. Nobody types them in, and the AI never writes a number.
@@ -85,9 +89,9 @@ export default function HowWeGrade() {
                   <span className="text-muted">{i + 1}. </span>
                   {p.name}
                 </h3>
-                <span className="shrink-0 text-[26px] leading-none font-extrabold text-flame-deep [font-stretch:75%]">
-                  {p.points}
-                  <span className="sr-only"> points</span>
+                <span className="shrink-0 self-center">
+                  <Coin size={46} label={String(p.points)} labelSize={40} />
+                  <span className="sr-only">{p.points} points</span>
                 </span>
               </div>
               <dl className="mt-2 space-y-1 text-[15px]">

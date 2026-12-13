@@ -69,7 +69,7 @@ async function CharityDetails({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <>
-      <h1 className="mt-2 text-[30px] leading-tight font-extrabold">{c.name}</h1>
+      <h1 className="mt-2 text-[30px] leading-tight font-bold tracking-[-0.02em]">{c.name}</h1>
       <p className="mt-1 text-[15px] text-muted first-letter:uppercase">{c.causes.join(", ")}</p>
 
       <div className="mt-6 flex items-center gap-5">
