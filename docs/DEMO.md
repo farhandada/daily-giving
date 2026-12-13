@@ -32,7 +32,7 @@ The first screen only shows on an empty device, and the "7 day mark" finale need
 | 1:35 to 2:10 | Tap "Full breakdown": grade, where the money went, how the grade adds up, zakat, where it works. Tap "See the filing" for a second | "Here's how the grade adds up, line by line, and the filing it comes from. Nothing is estimated. If a box is blank, it says Not available." | Works, Clear |
 | 2:10 to 2:45 | Tap "Give to ...", the charity's own page opens. Come back, tap the $5 coin, "Yes, I gave $5" | "The app never touches money. I give on the charity's own site, come back, and say how much." | Works |
 | 2:45 to 3:10 | Finale: the coin drops into the jar with a clink, the count ticks up to 7, "7 day mark reached", yearly pace. Tap "Remind me daily" | "Every gift is a coin in my jar. My streak is private. Only I can see it. One missed day a week doesn't break it. And a reminder brings me back tomorrow." | Useful, Creative |
-| 3:10 to 3:25 | Tap Done. Today: the week as coins and the jar for the month. Tap My giving: the milestone coins | "Milestones at 3, 7, 14, 30 days, Ramadan, and 100." | Works |
+| 3:10 to 3:25 | Tap Done. Today: the week as coins and the jar for the month. Tap My giving: the milestone coins. Tap "Share my streak" to show the picture (on a laptop it saves the picture instead of opening a share sheet) | "Milestones at 3, 7, 14, 30 days, Ramadan, and 100. And if I want to, I can share my streak as a picture." | Works |
 | 3:25 to 3:45 | How we grade page | "Where the numbers come from: the IRS's own e-file data, checked against its list of tax-exempt charities. The AI never writes a number." | Clear |
 | 3:45 to 4:00 | Back to the first screen | Reach and what's next (below). | Track |
 
