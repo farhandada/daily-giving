@@ -1,56 +1,76 @@
 "use client";
 
 import Link from "next/link";
-import { animate, useMotionValue, useReducedMotion, useTransform } from "motion/react";
+import { AnimatePresence, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { CharitySummary } from "@/lib/charities";
-import {
-  dayKey,
-  getServerSnapshot,
-  getSnapshot,
-  milestoneViews,
-  nextMark,
-  streak,
-  subscribe,
-  type Gift,
-} from "@/lib/streak";
-import { EASE, staggered, useRise } from "@/lib/motion";
+import { dayKey, getServerSnapshot, getSnapshot, nextMark, streak, subscribe, update, type Gift } from "@/lib/streak";
+import { staggered, useRise } from "@/lib/motion";
 import { takeCelebrate } from "@/lib/give";
 import { money } from "@/lib/money";
+import { Coin, Jar, JAR_HOLDS } from "./Coin";
 import { Finder } from "./Finder";
 import { GiveButton } from "./GiveButton";
+import { Intro } from "./Intro";
 import { ReminderLink } from "./ReminderLink";
 import { TabBar } from "./TabBar";
 
 type Props = { charities: CharitySummary[]; ai?: boolean };
 
-// Zigzag offsets for the milestone path, from the picked design.
-const OFFSETS = [0, 72, 116, 72, 0, 52];
-const NODE = 52;
 const DAILY_PACE_MAX = 100;
-const ROW = 64;
+const STARTED_KEY = "daily-giving:started";
+const ANSWERS_KEY = "daily-giving:answers";
 
-// A smooth line through the node centers, drawn behind the nodes.
-function pathThrough(n: number) {
-  const pts = OFFSETS.slice(0, n).map((x, i) => [x + NODE / 2, i * ROW + NODE / 2]);
-  return pts
-    .map(([x, y], i) => {
-      if (i === 0) return `M${x} ${y}`;
-      const [px, py] = pts[i - 1];
-      const my = (py + y) / 2;
-      return `C${px} ${my} ${x} ${my} ${x} ${y}`;
-    })
-    .join(" ");
+const sum = (list: Gift[]) => Math.round(list.reduce((s, g) => s + g.amount, 0) * 100) / 100;
+const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
+
+function shift(d: Date, n: number): Date {
+  const x = new Date(d);
+  x.setDate(x.getDate() + n);
+  return x;
+}
+
+// Has this visitor already tapped past the intro in this tab?
+function alreadyStarted(): boolean {
+  try {
+    return !!(sessionStorage.getItem(STARTED_KEY) || sessionStorage.getItem(ANSWERS_KEY));
+  } catch {
+    return false;
+  }
+}
+
+// For recording the demo video only: /?demo=4 fills in a sample streak of that
+// many days ending yesterday, and /?demo=reset clears the device. Nothing links here.
+function useDemoLink(charities: CharitySummary[]) {
+  useEffect(() => {
+    const demo = new URLSearchParams(window.location.search).get("demo");
+    if (!demo) return;
+    window.history.replaceState(null, "", window.location.pathname);
+    if (demo === "reset") {
+      try {
+        sessionStorage.clear();
+      } catch {}
+      return update({ gifts: [], charityId: null });
+    }
+    const days = Math.floor(Number(demo));
+    const best = [...charities].filter((c) => c.donateUrl).sort((a, b) => b.score - a.score || (b.programsPer100 ?? 0) - (a.programsPer100 ?? 0) || a.name.localeCompare(b.name))[0];
+    if (!best || !(days >= 1 && days <= 120)) return;
+    const now = new Date();
+    const gifts = Array.from({ length: days }, (_, i) => ({ date: dayKey(shift(now, i - days)), charityId: best.id, amount: 3 }));
+    update({ gifts, charityId: best.id });
+  }, [charities]);
 }
 
 export function Today({ charities, ai }: Props) {
   const snap = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   // A first gift of the day confirmed on another screen opens the finale here.
   const [celebrateId, setCelebrateId] = useState<string | null>(() => takeCelebrate());
+  const [started, setStarted] = useState(alreadyStarted);
   const step = celebrateId ? "finale" : "idle";
   const heading = useRef<HTMLHeadingElement>(null);
   const backFromFinale = useRef(false);
+  useDemoLink(charities);
 
   // The finale replaces the whole screen, so put focus back on the streak when it closes.
   useEffect(() => {
@@ -75,22 +95,35 @@ export function Today({ charities, ai }: Props) {
 
   const { gifts, now } = snap;
 
-  // First visit: start by asking what they want to give to.
+  // First visit: one picture of the idea, then ask what they want to give to.
   if (gifts.length === 0) {
+    if (!started) {
+      return (
+        <Intro
+          count={charities.length}
+          onStart={() => {
+            try {
+              sessionStorage.setItem(STARTED_KEY, "1");
+            } catch {}
+            setStarted(true);
+          }}
+        />
+      );
+    }
     return (
-      <main className="flex flex-1 flex-col px-6 pt-4">
+      <m.main initial={{ opacity: 0, y: reduce ? 0 : 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28 }} className="flex flex-1 flex-col px-6 pt-4">
         <Finder charities={charities} ai={ai} intro onGave={() => setCelebrateId(takeCelebrate())} />
         <div className="sticky bottom-0 mt-auto bg-page pt-2">
           <TabBar current="/" />
         </div>
-      </main>
+      </m.main>
     );
   }
 
   const byId = (id: string | null) => (id ? charities.find((c) => c.id === id) : undefined);
   const last = byId(snap.charityId);
   const info = streak(gifts, now);
-  const marks = milestoneViews(info, gifts, now);
+  const next = nextMark(info.count);
   const todayKey = dayKey(now);
   const todayNames = [...new Set(gifts.filter((g) => g.date === todayKey).map((g) => byId(g.charityId)?.name ?? ""))].filter(Boolean);
 
@@ -108,62 +141,63 @@ export function Today({ charities, ai }: Props) {
     );
   }
 
+  // A week of coin slots: the last four days, today, and the two days ahead.
+  const given = new Set(gifts.map((g) => g.date));
+  const week = Array.from({ length: 7 }, (_, i) => {
+    const d = shift(now, i - 4);
+    const key = dayKey(d);
+    return { key, isToday: i === 4, ahead: i > 4, filled: given.has(key), label: d.toLocaleDateString("en-US", { weekday: "short" }), long: d.toLocaleDateString("en-US", { weekday: "long" }) };
+  });
+  const monthGifts = gifts.filter((g) => g.date.startsWith(todayKey.slice(0, 7)));
+  const monthName = now.toLocaleDateString("en-US", { month: "long" });
+
   return (
     <main className="flex flex-1 flex-col px-6 pt-7 pb-1">
-      <header className="flex items-start justify-between">
-        <h1 ref={heading} tabIndex={-1} className="text-flame-deep outline-none">
-          <span className="block text-[88px] leading-[0.85] font-extrabold tracking-[-0.03em] [font-stretch:75%]">{info.count}</span>{" "}
-          <span className="mt-1 block text-[17px] font-bold text-ink">{info.count === 1 ? "day" : "days"} in a row</span>
-        </h1>
-      </header>
+      <h1 ref={heading} tabIndex={-1} className="flex items-end gap-3 outline-none">
+        <span className="text-[96px] leading-[0.82] font-extrabold tracking-[-0.04em] text-flame-deep [font-stretch:75%]">{info.count}</span>
+        <span className="mb-1.5 text-lg font-extrabold">{plural(info.count, "day", "days")} in a row</span>
+      </h1>
 
-      <div className="relative mt-6" style={{ height: (marks.length - 1) * ROW + NODE }}>
-        <svg className="absolute inset-0 overflow-visible" width="100%" height="100%" aria-hidden="true">
-          <path d={pathThrough(marks.length)} fill="none" stroke="var(--hairline)" strokeWidth="6" strokeLinecap="round" />
-          {marks.filter((mark) => mark.state === "done").length > 0 && (
-            <m.path
-              d={pathThrough(marks.findIndex((mark) => mark.state !== "done") === -1 ? marks.length : marks.findIndex((mark) => mark.state !== "done") + 1)}
-              fill="none" stroke="var(--give)" strokeWidth="6" strokeLinecap="round"
-              initial={reduce ? false : { pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 0.7, delay: 0.12, ease: "easeInOut" }}
-            />
-          )}
-        </svg>
-        <m.ol className="relative" aria-label="Milestones" variants={staggered(0.045)} initial="hidden" animate="show">
-          {marks.map((mark, i) => (
-            <m.li key={mark.key} variants={rise} className="absolute flex items-center gap-3" style={{ left: OFFSETS[i], top: i * ROW }}>
-              <m.span
-                initial={mark.state === "next" ? { scale: 0.6 } : false}
-                animate={{ scale: 1 }}
-                transition={{ type: "spring", visualDuration: 0.35, bounce: 0.3, delay: i * 0.045 + 0.25 }}
-                className={`flex shrink-0 items-center justify-center rounded-full text-lg font-extrabold ${
-                  mark.state === "done"
-                    ? "bg-give text-white"
-                    : mark.state === "next"
-                      ? "bg-flame-deep text-white"
-                      : "border-2 border-locked-edge bg-page text-muted"
-                }`}
-                style={{ width: NODE, height: NODE }}
-                aria-hidden="true"
-              >
-                {mark.state === "done" ? <Check /> : mark.short === "R" ? <Crescent small /> : mark.short}
+      <m.ol aria-label="This week" className="mt-7 flex justify-between" variants={staggered(0.05, 0.1)} initial="hidden" animate="show">
+        {week.map((d) => (
+          <li key={d.key} className="flex flex-col items-center gap-1.5">
+            {d.filled ? (
+              <m.span variants={reduce ? rise : { hidden: { scale: 0, rotate: -90 }, show: { scale: 1, rotate: 0, transition: { type: "spring", visualDuration: 0.4, bounce: 0.45 } } }}>
+                <Coin size={42} />
               </m.span>
-              <span>
-                <span className={`block text-base font-bold ${mark.state === "locked" ? "text-muted" : ""}`}>{mark.label}</span>
-                {mark.sub && <span className="block text-[13px] text-muted">{mark.sub}</span>}
-                {mark.state === "locked" && <span className="sr-only">Not reached yet</span>}
-              </span>
-            </m.li>
-          ))}
-        </m.ol>
+            ) : (
+              <span className={`block size-[42px] rounded-full border-[3px] border-dashed ${d.isToday ? "border-flame-deep" : "border-locked-edge"}`} />
+            )}
+            <span className={`text-xs font-extrabold ${d.isToday ? "text-flame-deep" : "text-muted"}`} aria-hidden="true">
+              {d.isToday ? "Today" : d.label}
+            </span>
+            <span className="sr-only">
+              {d.isToday ? "Today" : d.long}: {d.filled ? "gave" : d.ahead ? "still to come" : d.isToday ? "not yet" : "no gift"}
+            </span>
+          </li>
+        ))}
+      </m.ol>
+      <p className="mt-4 text-[15px] font-extrabold">
+        {next ? `${next.left} more ${plural(next.left, "coin", "coins")} to your ${next.days} day mark` : "You are past the 100 day mark."}
+      </p>
+
+      <div className="flex flex-1 items-center justify-center gap-5 py-6">
+        <Jar width={160} coins={monthGifts.length} glass="var(--sun-soft)" />
+        <p>
+          <span className="block text-[68px] leading-[0.85] font-extrabold tracking-[-0.03em] [font-stretch:75%]">{money(sum(monthGifts))}</span>
+          <span className="mt-2 block text-[15px] leading-snug text-muted">
+            in your jar
+            <br />
+            for {monthName}
+          </span>
+        </p>
       </div>
 
-      <div className="mt-auto pt-6">
+      <div>
         {info.givenToday ? (
           <section>
-            <p className="text-[17px] font-bold">You gave today.</p>
-            <p className="mt-1 text-sm text-muted">To {listNames(todayNames)}. Come back tomorrow to keep your streak going.</p>
+            <p className="text-[17px] font-bold">Today&rsquo;s coin is in.</p>
+            <p className="mt-1 text-sm text-muted">It went to {listNames(todayNames)}. Come back tomorrow to keep your streak going.</p>
             <p className="mt-1 flex flex-wrap gap-x-6">
               <ReminderLink now={now} className="inline-flex h-11 items-center text-[15px] font-semibold text-give-edge" />
               <Link href="/find" className="inline-flex h-11 items-center text-[15px] font-semibold text-give-edge">
@@ -173,7 +207,7 @@ export function Today({ charities, ai }: Props) {
           </section>
         ) : (
           <section>
-            <p className="text-[15px] text-muted">Give today to keep your streak going.</p>
+            <p className="text-[15px] text-muted">Drop in today&rsquo;s coin to keep your streak.</p>
             {last?.donateUrl ? (
               <>
                 <div className="mt-3">
@@ -188,7 +222,7 @@ export function Today({ charities, ai }: Props) {
             ) : (
               <Link
                 href="/find"
-                className="mt-3 flex h-14 w-full items-center justify-center rounded-2xl bg-give text-xl font-extrabold text-white shadow-[0_4px_0_var(--give-edge)] active:translate-y-1 active:shadow-none"
+                className="mt-3 flex h-[60px] w-full items-center justify-center rounded-[18px] bg-give text-xl font-extrabold text-white shadow-[0_5px_0_var(--give-edge)] active:translate-y-1 active:shadow-none"
               >
                 Find a charity
               </Link>
@@ -206,82 +240,97 @@ function listNames(names: string[]): string {
   return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 }
 
+// Where the little coins fly when the big one lands: [x, y, turn].
+const BURST = [
+  [-70, -90, -200], [-38, -130, 160], [0, -150, -120], [40, -125, 220], [74, -84, -160], [-96, -40, 140], [98, -36, -220], [18, -96, 180],
+];
+
 function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date; charityName: string; onDone: () => void }) {
   const info = streak(gifts, now);
   const next = nextMark(info.count);
-  const monthPrefix = dayKey(now).slice(0, 7);
-  const sum = (list: Gift[]) => Math.round(list.reduce((s, g) => s + g.amount, 0) * 100) / 100;
-  const monthTotal = sum(gifts.filter((g) => g.date.startsWith(monthPrefix)));
-  const allTotal = sum(gifts);
+  const monthGifts = gifts.filter((g) => g.date.startsWith(dayKey(now).slice(0, 7)));
+  const monthTotal = sum(monthGifts);
   const amount = gifts[gifts.length - 1]?.amount ?? 0; // the gift just confirmed
   const monthName = now.toLocaleDateString("en-US", { month: "long" });
-  const progress = next ? Math.round(((next.days - next.left) / next.days) * 100) : 100;
   const reduce = useReducedMotion();
   const rise = useRise();
-  const count = useMotionValue(reduce ? info.count : 0);
-  const shown = useTransform(() => Math.round(count.get()));
   const title = useRef<HTMLHeadingElement>(null);
+  // The count ticks up at the moment the coin lands in the jar.
+  const [landed, setLanded] = useState(false);
+  const still = reduce || landed;
 
   useEffect(() => {
     title.current?.focus();
+    const t = setTimeout(() => setLanded(true), 680);
+    return () => clearTimeout(t);
   }, []);
 
-  useEffect(() => {
-    if (reduce) {
-      count.set(info.count);
-      return;
-    }
-    const controls = animate(count, info.count, { duration: 0.9, delay: 0.15, ease: EASE });
-    return () => controls.stop();
-  }, [count, info.count, reduce]);
+  const shown = still ? info.count : info.count - 1;
+  // The jar shows this month's coins; once it is full, the newest still drops in on top.
+  const jarCoins = Math.min(monthGifts.length, JAR_HOLDS);
 
   return (
     <m.main
-      variants={staggered(0.1)}
+      variants={staggered(0.09, 0.75)}
       initial="hidden"
       animate="show"
-      className="flex flex-1 flex-col bg-flame-deep px-6 pt-14 pb-7 text-white sm:rounded-[32px]"
+      className="flex flex-1 flex-col overflow-hidden bg-flame-deep px-6 pt-12 pb-7 text-white sm:rounded-[32px]"
     >
-      <m.h1 ref={title} tabIndex={-1} variants={rise} className="flex items-center gap-2 text-lg font-bold outline-none">
-        <Crescent white /> {info.count === 1 ? "Your streak has started" : "You kept it going"}
-      </m.h1>
-      <p className="mt-4 text-[min(280px,62vw)] leading-[0.82] font-extrabold tracking-[-0.04em] tabular-nums [font-stretch:75%]">
-        <m.span aria-hidden="true">{shown}</m.span>
-        <span className="sr-only">{info.count}</span>
-      </p>
-      <m.p variants={rise} className="mt-2 text-[26px] font-bold">{info.count === 1 ? "day" : "days"} in a row</m.p>
-      <m.p variants={rise} className="mt-5 text-lg">
+      <h1 ref={title} tabIndex={-1} className="text-lg font-bold outline-none">
+        {info.count === 1 ? "Your streak has started" : "You kept it going"}
+      </h1>
+
+      <div className="mt-5 flex items-end justify-between gap-2">
+        <p className="relative overflow-hidden text-[min(250px,58vw)] leading-[0.82] font-extrabold tracking-[-0.04em] tabular-nums [font-stretch:75%]">
+          <AnimatePresence mode="popLayout" initial={false}>
+            <m.span
+              key={shown}
+              aria-hidden="true"
+              className="block"
+              initial={reduce ? false : { y: "70%", opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: "-70%", opacity: 0, transition: { duration: 0.16 } }}
+              transition={{ type: "spring", visualDuration: 0.4, bounce: 0.4 }}
+            >
+              {shown}
+            </m.span>
+          </AnimatePresence>
+          <span className="sr-only">{info.count}</span>
+        </p>
+        <div className="relative mb-1" aria-hidden="true">
+          <m.div style={{ originY: 1 }} animate={landed && !reduce ? { scaleY: [1, 0.9, 1], scaleX: [1, 1.06, 1] } : undefined} transition={{ duration: 0.35 }}>
+            <Jar width={138} coins={jarCoins} glass="var(--flame-dark)" stroke="#fff" coinFill="var(--sun)" drop dropDelay={0.3} />
+          </m.div>
+          {landed && !reduce &&
+            BURST.map(([x, y, turn], i) => (
+              <m.span
+                key={i}
+                className="absolute top-1/3 left-1/2 -ml-2 block size-4 rounded-full border-2 border-white bg-sun"
+                initial={{ x: 0, y: 0, opacity: 1, scale: 0.6 }}
+                animate={{ x, y: [0, y, y + 70], opacity: [1, 1, 0], scale: 1, rotate: turn }}
+                transition={{ duration: 0.8, ease: "easeOut", times: [0, 0.45, 1] }}
+              />
+            ))}
+        </div>
+      </div>
+      <m.p variants={rise} className="mt-3 text-[28px] leading-tight font-extrabold">{plural(info.count, "day", "days")} in a row</m.p>
+      <m.p variants={rise} className="mt-4 text-lg leading-snug">
         Your {money(amount)} went to {charityName}.
         {/* A yearly pace only makes sense for an everyday amount, not a one-off zakat payment. */}
         {amount <= DAILY_PACE_MAX && <> At {money(amount)} a day, that&rsquo;s {money(amount * 365)} a year.</>}
       </m.p>
 
-      {next && (
-        <m.div variants={rise} className="mt-7">
-          <div className="mb-2.5 flex justify-between text-[15px] font-bold">
-            <span>Next mark: {next.days} days</span>
-            <span>{next.left} to go</span>
-          </div>
-          <div className="h-3.5 overflow-hidden rounded-full bg-flame-dark" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} aria-label={`Progress to ${next.days} days`}>
-            <m.div
-              className="h-3.5 w-full rounded-full bg-white"
-              initial={reduce ? false : { x: "-100%" }}
-              animate={{ x: `${progress - 100}%` }}
-              transition={{ duration: 0.5, delay: 0.5, ease: EASE }}
-            />
-          </div>
-        </m.div>
-      )}
-
-      <m.div variants={rise} className="mt-6 flex gap-8">
+      <m.div variants={rise} className="mt-7 flex gap-9">
         <div>
-          <p className="text-[40px] leading-none font-extrabold [font-stretch:75%]">{money(monthTotal)}</p>
-          <p className="mt-1 text-sm">{monthName}</p>
+          <p className="text-[52px] leading-[0.85] font-extrabold [font-stretch:75%]">{money(monthTotal)}</p>
+          <p className="mt-1.5 text-sm">in your jar for {monthName}</p>
         </div>
-        {allTotal !== monthTotal && (
+        {next && (
           <div>
-            <p className="text-[40px] leading-none font-extrabold [font-stretch:75%]">{money(allTotal)}</p>
-            <p className="mt-1 text-sm">given in total</p>
+            <p className="text-[52px] leading-[0.85] font-extrabold [font-stretch:75%]">{next.left}</p>
+            <p className="mt-1.5 text-sm">
+              {plural(next.left, "coin", "coins")} to your {next.days} day mark
+            </p>
           </div>
         )}
       </m.div>
@@ -294,30 +343,11 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
         <button
           type="button"
           onClick={onDone}
-          className="flex h-[60px] w-full items-center justify-center rounded-2xl bg-white text-xl font-extrabold text-ink shadow-[0_4px_0_var(--flame-dark)] active:translate-y-1 active:shadow-none"
+          className="flex h-[60px] w-full items-center justify-center rounded-[18px] bg-white text-xl font-extrabold text-ink shadow-[0_5px_0_var(--flame-dark)] active:translate-y-1 active:shadow-none"
         >
           Done
         </button>
       </m.div>
     </m.main>
-  );
-}
-
-function Crescent({ small, white }: { small?: boolean; white?: boolean }) {
-  const s = small ? 24 : 26;
-  return (
-    <svg width={s} height={s} viewBox="0 0 24 24" aria-hidden="true"
-      fill={white ? "#fff" : small ? "currentColor" : "var(--flame)"}
-      stroke={white || small ? "none" : "var(--flame-deep)"} strokeWidth="2" strokeLinejoin="round">
-      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-    </svg>
-  );
-}
-
-function Check() {
-  return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M20 6 9 17l-5-5" />
-    </svg>
   );
 }

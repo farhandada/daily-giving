@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Design tokens: direction C "Milestone path", orange. See CLAUDE.md. */
+/* Design tokens: direction B "Coin jar": orange coins, yellow sun, ink outlines. */
 :root {
   --ink: #1b1b1f;
   --muted: #5c5f66;
@@ -13,6 +13,8 @@
   --flame: #f07c1e;
   --flame-deep: #c2410c;
   --flame-dark: #9a3309;
+  --sun: #ffc533;
+  --sun-soft: #fff7dc;
 }
 
 @theme inline {
@@ -27,6 +29,8 @@
   --color-flame: var(--flame);
   --color-flame-deep: var(--flame-deep);
   --color-flame-dark: var(--flame-dark);
+  --color-sun: var(--sun);
+  --color-sun-soft: var(--sun-soft);
   --font-sans: var(--font-bricolage);
 }
 
