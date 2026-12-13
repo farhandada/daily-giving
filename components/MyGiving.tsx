@@ -20,16 +20,19 @@ export function MyGiving({ names }: Props) {
 
   if (gifts.length === 0) {
     return (
-      <section className="mt-10">
-        <p className="text-[22px] font-extrabold">Nothing here yet.</p>
+      <section className="mt-8">
+        <div className="flex justify-center" aria-hidden="true">
+          <Jar width={132} coins={0} />
+        </div>
+        <p className="mt-6 text-[22px] font-bold">Your jar is empty.</p>
         <p className="mt-2 text-[15px] text-muted">
-          After you give, tap &ldquo;Yes, I gave&rdquo; and the gift shows up here with the charity it went to.
+          After you give, tap &ldquo;Yes, I gave&rdquo; and a coin lands here, with the charity it went to.
         </p>
         <Link
           href="/"
           className="mt-6 flex h-14 w-full items-center justify-center rounded-2xl bg-give text-xl font-extrabold text-white active:scale-[0.98]"
         >
-          Make your first gift
+          Drop in your first coin
         </Link>
       </section>
     );

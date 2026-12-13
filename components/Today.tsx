@@ -255,10 +255,14 @@ function listNames(names: string[]): string {
   return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 }
 
-// Where the little coins fly when the big one lands: [x, y, turn].
-const BURST = [
-  [-70, -90, -200], [-38, -130, 160], [0, -150, -120], [40, -125, 220], [74, -84, -160], [-96, -40, 140], [98, -36, -220], [18, -96, 180],
-];
+// Where the little coins fly when the big one lands: [x, y, turn, size].
+const BURST = Array.from({ length: 16 }, (_, i) => {
+  const angle = (-170 + (i * 160) / 15) * (Math.PI / 180);
+  const far = 95 + ((i * 53) % 80);
+  return [Math.cos(angle) * far, Math.sin(angle) * far, (i % 2 ? 1 : -1) * (140 + i * 20), 12 + (i % 3) * 5];
+});
+// Then a few more fall past from the top of the screen: [left %, delay, size].
+const RAIN = Array.from({ length: 12 }, (_, i) => [4 + ((i * 37) % 92), 0.15 + ((i * 7) % 10) * 0.07, 14 + (i % 3) * 6]);
 
 function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date; charityName: string; onDone: () => void }) {
   const info = streak(gifts, now);
@@ -284,6 +288,8 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
   }, []);
 
   const shown = still ? info.count : info.count - 1;
+  // The number shares its row with the jar, so longer counts are set smaller.
+  const numberSize = info.count < 10 ? "text-[min(250px,58vw)]" : info.count < 100 ? "text-[min(180px,42vw)]" : "text-[min(128px,30vw)]";
   const hitMark = MILESTONES.some((x) => x.kind === "days" && x.days === info.count);
   // The jar shows this month's coins; once it is full, the newest still drops in on top.
   const jarCoins = Math.min(monthGifts.length, JAR_HOLDS);
@@ -293,23 +299,37 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
       variants={staggered(0.09, 0.75)}
       initial="hidden"
       animate="show"
-      className="flex flex-1 flex-col overflow-hidden bg-flame-deep px-6 pt-12 pb-7 text-white sm:rounded-[32px]"
+      className="relative flex flex-1 flex-col overflow-hidden bg-flame-deep px-6 pt-12 pb-7 text-white sm:rounded-[32px]"
     >
+      {landed && !reduce && (
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          {RAIN.map(([left, delay, size], i) => (
+            <m.span
+              key={i}
+              className="absolute -top-8 block rounded-full border border-[var(--coin-line)] bg-coin"
+              style={{ left: `${left}%`, width: size, height: size }}
+              initial={{ y: 0, opacity: 0.9 }}
+              animate={{ y: "110dvh", rotate: (i % 2 ? 1 : -1) * 300 }}
+              transition={{ duration: 1.5 + (i % 4) * 0.2, ease: [0.4, 0, 0.9, 0.6], delay }}
+            />
+          ))}
+        </div>
+      )}
       <h1 ref={title} tabIndex={-1} className="text-lg font-bold outline-none">
         {info.count === 1 ? "Your streak has started" : hitMark ? `${info.count} day mark reached` : "You kept it going"}
       </h1>
 
       <div className="mt-5 flex items-end justify-between gap-2">
-        <p className="relative overflow-hidden text-[min(250px,58vw)] leading-[0.82] font-extrabold tracking-[-0.04em] tabular-nums [font-stretch:75%]">
+        <p className={`relative overflow-hidden leading-[0.82] font-extrabold tracking-[-0.04em] tabular-nums [font-stretch:75%] ${numberSize}`}>
           <AnimatePresence mode="popLayout" initial={false}>
             <m.span
               key={shown}
               aria-hidden="true"
               className="block"
-              initial={reduce ? false : { y: "70%", opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
+              initial={reduce ? false : { y: "70%", opacity: 0, scale: 0.9 }}
+              animate={{ y: 0, opacity: 1, scale: 1 }}
               exit={{ y: "-70%", opacity: 0, transition: { duration: 0.16 } }}
-              transition={{ type: "spring", visualDuration: 0.4, bounce: 0.4 }}
+              transition={{ type: "spring", visualDuration: 0.45, bounce: 0.55 }}
             >
               {shown}
             </m.span>
@@ -317,17 +337,18 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
           <span className="sr-only">{info.count}</span>
         </p>
         <div className="relative mb-1" aria-hidden="true">
-          <m.div style={{ originY: 1 }} animate={landed && !reduce ? { scaleY: [1, 0.9, 1], scaleX: [1, 1.06, 1] } : undefined} transition={{ duration: 0.35 }}>
+          <m.div style={{ originY: 1 }} animate={landed && !reduce ? { scaleY: [1, 0.84, 1.05, 1], scaleX: [1, 1.1, 0.97, 1], rotate: [0, -3, 2, 0] } : undefined} transition={{ duration: 0.5 }}>
             <Jar width={138} coins={jarCoins} tone="dark" drop dropDelay={0.3} />
           </m.div>
           {landed && !reduce &&
-            BURST.map(([x, y, turn], i) => (
+            BURST.map(([x, y, turn, size], i) => (
               <m.span
                 key={i}
-                className="absolute top-1/3 left-1/2 -ml-2 block size-4 rounded-full border border-[var(--coin-line)] bg-coin"
-                initial={{ x: 0, y: 0, opacity: 1, scale: 0.6 }}
-                animate={{ x, y: [0, y, y + 70], opacity: [1, 1, 0], scale: 1, rotate: turn }}
-                transition={{ duration: 0.8, ease: "easeOut", times: [0, 0.45, 1] }}
+                className="absolute top-1/3 left-1/2 block rounded-full border border-[var(--coin-line)] bg-coin"
+                style={{ width: size, height: size, marginLeft: -size / 2 }}
+                initial={{ x: 0, y: 0, opacity: 1, scale: 0.4 }}
+                animate={{ x: [0, x, x * 1.15], y: [0, y, y + 110], opacity: [1, 1, 0], scale: 1, rotate: turn }}
+                transition={{ duration: 0.95, ease: "easeOut", times: [0, 0.4, 1], delay: (i % 4) * 0.03 }}
               />
             ))}
         </div>

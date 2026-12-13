@@ -7,7 +7,7 @@ import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "re
 import type { CharitySummary } from "@/lib/charities";
 import { EASE } from "@/lib/motion";
 import { REGIONS, regionLabel } from "@/lib/regions";
-import { GradeCoin } from "./Coin";
+import { Coin, GradeCoin, Jar } from "./Coin";
 import { GiveButton } from "./GiveButton";
 import { CountUp } from "./MotionBits";
 
@@ -397,7 +397,10 @@ export function Finder({ charities, ai: aiOn = false, intro, onGave }: FinderPro
                 </>
               ) : (
                 <>
-                  <h1 ref={heading} tabIndex={-1} className={`mt-2 ${titleCls}`}>
+                  <div className="mt-6 flex justify-center" aria-hidden="true">
+                    <Jar width={112} coins={0} />
+                  </div>
+                  <h1 ref={heading} tabIndex={-1} className={`mt-5 ${titleCls}`}>
                     No match yet
                   </h1>
                   <p className="mt-2 text-[15px]">None of our graded charities fit this cause with those filters.</p>
@@ -414,9 +417,9 @@ export function Finder({ charities, ai: aiOn = false, intro, onGave }: FinderPro
               {rest.length > 0 && (
                 <section className="mt-8">
                   <div className="flex items-end justify-between gap-4 border-b-2 border-hairline pb-1 text-sm font-bold text-muted">
-                    <h2>{ai ? "Also a good fit" : "Other matches, best grade first"}</h2>
+                    <h2>{ai ? "Also a good fit" : `${rest.length} more, best grade first`}</h2>
                     <p className="shrink-0 text-[12px]" aria-hidden="true">
-                      Programs<span className="ml-4 inline-block w-9 text-right">Grade</span>
+                      Programs<span className="ml-3 inline-block w-10 text-center">Grade</span>
                     </p>
                   </div>
                   <m.ul initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.03 } } }}>
@@ -431,12 +434,12 @@ export function Finder({ charities, ai: aiOn = false, intro, onGave }: FinderPro
                             <span className="block text-base font-bold">{c.name}</span>
                             {why(c.id) && <span className="block text-[13px] text-muted">{why(c.id)}</span>}
                           </span>
-                          <span className="shrink-0 text-[15px] text-muted">
+                          <span className="shrink-0 text-[15px] font-semibold tabular-nums text-muted">
                             {c.programsPer100 === null ? "Not available" : <><span className="sr-only">Programs </span>{c.programsPer100}%</>}
                           </span>
-                          <span className="w-9 shrink-0 text-right text-[22px] leading-none font-extrabold [font-stretch:75%]">
-                            <span className="sr-only">Grade </span>
-                            {c.letter}
+                          <span className="flex w-10 shrink-0 justify-center">
+                            <Coin size={38} label={c.letter} labelSize={c.letter.length > 1 ? 36 : 44} />
+                            <span className="sr-only">Grade {c.letter}</span>
                           </span>
                         </Link>
                       </m.li>
