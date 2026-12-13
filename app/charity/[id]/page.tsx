@@ -2,6 +2,7 @@ import { BackLink } from "@/components/BackLink";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { GradeCoin } from "@/components/Coin";
 import { GiveButton } from "@/components/GiveButton";
 import { CountUp, RevealBar } from "@/components/MotionBits";
 import { charities, charityDetail } from "@/lib/charities";
@@ -71,12 +72,9 @@ async function CharityDetails({ params }: { params: Promise<{ id: string }> }) {
       <h1 className="mt-2 text-[30px] leading-tight font-extrabold">{c.name}</h1>
       <p className="mt-1 text-[15px] text-muted first-letter:uppercase">{c.causes.join(", ")}</p>
 
-      <div className="mt-6 flex items-end gap-4">
-        <p className="text-[96px] leading-[0.8] font-extrabold tracking-[-0.03em] text-flame-deep [font-stretch:75%]">
-          <span className="sr-only">Grade </span>
-          {c.letter}
-        </p>
-        <p className="pb-1 text-[15px]">
+      <div className="mt-6 flex items-center gap-5">
+        <GradeCoin letter={c.letter} size={112} />
+        <p className="text-[15px]">
           <span className="block font-bold">
             <CountUp value={c.score} /> out of 100
           </span>

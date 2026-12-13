@@ -14,8 +14,8 @@ export function TabBar({ current }: { current: string }) {
           key={t.href}
           href={t.href}
           aria-current={current === t.href ? "page" : undefined}
-          className={`flex h-14 flex-1 items-center justify-center text-[15px] font-semibold ${
-            current === t.href ? "text-ink" : "text-muted"
+          className={`-mt-0.5 flex h-14 flex-1 items-center justify-center border-t-[3px] text-[15px] ${
+            current === t.href ? "border-flame-deep font-extrabold text-ink" : "border-transparent font-semibold text-muted"
           }`}
         >
           {t.label}

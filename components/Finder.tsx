@@ -7,6 +7,7 @@ import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "re
 import type { CharitySummary } from "@/lib/charities";
 import { EASE } from "@/lib/motion";
 import { REGIONS, regionLabel } from "@/lib/regions";
+import { GradeCoin } from "./Coin";
 import { GiveButton } from "./GiveButton";
 import { CountUp } from "./MotionBits";
 
@@ -369,23 +370,13 @@ export function Finder({ charities, ai: aiOn = false, intro, onGave }: FinderPro
                     {pick.name}
                   </h1>
                   {why(pick.id) && <p className="mt-2 text-[17px] leading-snug">{why(pick.id)}</p>}
-                  <div className="mt-3 flex gap-8">
+                  <div className="mt-4 flex items-center gap-5">
+                    <GradeCoin letter={pick.letter} size={104} />
                     <div>
-                      <m.p
-                        className="origin-bottom-left text-[56px] leading-[0.9] font-extrabold text-flame-deep [font-stretch:75%]"
-                        initial={reduce ? false : { scale: 0.7, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        transition={{ type: "spring", visualDuration: 0.35, bounce: 0.3, delay: 0.1 }}
-                      >
-                        {pick.letter}
-                      </m.p>
-                      <p className="mt-1 text-[13px] text-muted">grade</p>
-                    </div>
-                    <div>
-                      <p className="text-[56px] leading-[0.9] font-extrabold [font-stretch:75%]">
-                        {pick.programsPer100 === null ? "Not available" : <CountUp value={pick.programsPer100} format="percent" delay={0.15} />}
+                      <p className="text-[64px] leading-[0.85] font-extrabold tracking-[-0.03em] [font-stretch:75%]">
+                        {pick.programsPer100 === null ? <span className="text-[28px] leading-tight tracking-normal">Not available</span> : <CountUp value={pick.programsPer100} format="percent" delay={0.25} />}
                       </p>
-                      <p className="mt-1 text-[13px] text-muted">spent on programs</p>
+                      <p className="mt-1.5 text-[15px] text-muted">spent on programs</p>
                     </div>
                   </div>
                   <p className="mt-3 text-[13px] text-muted">

@@ -2,22 +2,40 @@
 
 import * as m from "motion/react-m";
 import { useReducedMotion } from "motion/react";
+import { useAnimateIn } from "@/lib/motion";
 
 // The app's one picture: a coin, and the jar the coins land in.
 
-type CoinProps = { size: number; label?: string; fill?: string; className?: string };
+type CoinProps = { size: number; label?: string; fill?: string; className?: string; labelSize?: number };
 
-export function Coin({ size, label, fill = "var(--flame)", className }: CoinProps) {
+export function Coin({ size, label, fill = "var(--flame)", className, labelSize = 36 }: CoinProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true" className={`shrink-0 ${className ?? ""}`}>
       <circle cx="50" cy="50" r="45" fill={fill} stroke="var(--ink)" strokeWidth={300 / size + 3} />
       <circle cx="50" cy="50" r="33" fill="none" stroke="var(--ink)" strokeWidth={150 / size + 1.2} strokeDasharray="2 7" strokeLinecap="round" />
       {label && (
-        <text x="50" y="51" textAnchor="middle" dominantBaseline="central" fontSize="36" fontWeight="800" fill="var(--ink)">
+        <text x="50" y="51" textAnchor="middle" dominantBaseline="central" fontSize={labelSize} fontWeight="800" fill="var(--ink)">
           {label}
         </text>
       )}
     </svg>
+  );
+}
+
+// A charity's letter grade, struck on a gold coin that spins into place.
+export function GradeCoin({ letter, size = 96 }: { letter: string; size?: number }) {
+  const reduce = useReducedMotion();
+  const animateIn = useAnimateIn();
+  return (
+    <m.div
+      className="shrink-0"
+      initial={reduce || !animateIn ? false : { scale: 0.3, rotate: -220, opacity: 0 }}
+      animate={{ scale: 1, rotate: -8, opacity: 1 }}
+      transition={{ type: "spring", visualDuration: 0.55, bounce: 0.4, delay: 0.1 }}
+    >
+      <Coin size={size} label={letter} fill="var(--sun)" labelSize={letter.length > 1 ? 38 : 46} />
+      <span className="sr-only">Grade {letter}</span>
+    </m.div>
   );
 }
 

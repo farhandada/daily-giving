@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { money } from "@/lib/money";
+import { Coin, Jar } from "./Coin";
 import { CountUp, RevealBar } from "./MotionBits";
 import { useSyncExternalStore } from "react";
 import { getServerSnapshot, getSnapshot, milestoneViews, streak, subscribe } from "@/lib/streak";
@@ -36,7 +37,8 @@ export function MyGiving({ names }: Props) {
 
   const total = Math.round(gifts.reduce((s, g) => s + g.amount, 0) * 100) / 100;
   const first = [...gifts].sort((a, b) => a.date.localeCompare(b.date))[0].date;
-  const reached = milestoneViews(streak(gifts, now), gifts, now).filter((m) => m.state === "done");
+  const marks = milestoneViews(streak(gifts, now), gifts, now);
+  const upNext = marks.find((m) => m.state === "next" && m.sub);
 
   const byCharity = new Map<string, { amount: number; count: number }>();
   for (const g of gifts) {
@@ -50,32 +52,38 @@ export function MyGiving({ names }: Props) {
 
   return (
     <>
-      <p className="mt-6 text-[15px] text-muted">Given since {longDate(first)}</p>
-      <p className="text-[88px] leading-[0.9] font-extrabold tracking-[-0.03em] text-flame-deep [font-stretch:75%]">
-        <CountUp value={total} format="money" />
-      </p>
-      <p className="mt-1 text-[15px] font-bold">
-        {gifts.length} {gifts.length === 1 ? "gift" : "gifts"}
-      </p>
+      <div className="mt-6 flex items-center gap-5">
+        <Jar width={104} coins={gifts.length} glass="var(--sun-soft)" />
+        <div>
+          <p className="text-[15px] text-muted">Given since {longDate(first)}</p>
+          <p className="text-[76px] leading-[0.9] font-extrabold tracking-[-0.03em] text-flame-deep [font-stretch:75%]">
+            <CountUp value={total} format="money" />
+          </p>
+          <p className="mt-1 text-[15px] font-bold">
+            {gifts.length} {gifts.length === 1 ? "gift" : "gifts"}
+          </p>
+        </div>
+      </div>
 
       <section className="mt-9">
         <h2 className="text-lg font-extrabold">Milestones in this streak</h2>
-        {reached.length === 0 ? (
-          <p className="mt-2 text-[15px] text-muted">Your first one is 3 days in a row.</p>
-        ) : (
-          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-3">
-            {reached.map((m) => (
-              <li key={m.key} className="flex items-center gap-2.5">
-                <span className="flex size-11 items-center justify-center rounded-full bg-give-edge text-[15px] font-extrabold text-white" aria-hidden="true">
-                  {m.short}
-                </span>
-                <span>
-                  <span className="block text-[15px] font-bold">{m.label}</span>
-                  <span className="block text-[13px] text-muted">{m.sub}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
+        <ol className="mt-4 grid grid-cols-6">
+          {marks.map((m) => (
+            <li key={m.key} className="flex flex-col items-center gap-1.5 text-center">
+              {m.state === "done" ? (
+                <Coin size={44} fill="var(--sun)" />
+              ) : (
+                <span className={`block size-11 rounded-full border-[3px] border-dashed ${m.state === "next" ? "border-flame-deep" : "border-locked-edge"}`} aria-hidden="true" />
+              )}
+              <span className={`text-[11px] leading-tight font-extrabold ${m.state === "locked" ? "text-muted" : ""}`}>{m.label}</span>
+              <span className="sr-only">{m.state === "done" ? m.sub : m.state === "next" ? "Up next" : "Not reached yet"}</span>
+            </li>
+          ))}
+        </ol>
+        {upNext && (
+          <p className="mt-3 text-[15px] text-muted">
+            Next: {upNext.label}. {upNext.sub.replace(/^./, (ch) => ch.toUpperCase())}.
+          </p>
         )}
       </section>
 
