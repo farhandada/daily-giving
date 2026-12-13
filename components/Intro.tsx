@@ -44,7 +44,7 @@ export function Intro({ count, onStart }: { count: number; onStart: () => void }
               animate={reduce || dropping ? undefined : { y: [0, -8, 0] }}
               transition={{ duration: 2.4, ease: "easeInOut", repeat: Infinity, delay: 1 }}
             >
-              <Coin size={104} label="$3" />
+              <Coin size={104} label="$5" />
             </m.div>
           </m.div>
           <m.div

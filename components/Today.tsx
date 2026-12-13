@@ -57,7 +57,7 @@ function useDemoLink(charities: CharitySummary[]) {
     const best = [...charities].filter((c) => c.donateUrl).sort((a, b) => b.score - a.score || (b.programsPer100 ?? 0) - (a.programsPer100 ?? 0) || a.name.localeCompare(b.name))[0];
     if (!best || !(days >= 1 && days <= 120)) return;
     const now = new Date();
-    const gifts = Array.from({ length: days }, (_, i) => ({ date: dayKey(shift(now, i - days)), charityId: best.id, amount: 3 }));
+    const gifts = Array.from({ length: days }, (_, i) => ({ date: dayKey(shift(now, i - days)), charityId: best.id, amount: 5 }));
     update({ gifts, charityId: best.id });
   }, [charities]);
 }
@@ -67,7 +67,9 @@ export function Today({ charities, ai }: Props) {
   // A first gift of the day confirmed on another screen opens the finale here.
   const [celebrateId, setCelebrateId] = useState<string | null>(() => takeCelebrate());
   const [started, setStarted] = useState(alreadyStarted);
-  const step = celebrateId ? "finale" : "idle";
+  // The finale can be opened again from Today, without recording anything.
+  const [replayId, setReplayId] = useState<string | null>(null);
+  const step = celebrateId || replayId ? "finale" : "idle";
   const heading = useRef<HTMLHeadingElement>(null);
   const backFromFinale = useRef(false);
   useDemoLink(charities);
@@ -132,10 +134,11 @@ export function Today({ charities, ai }: Props) {
       <Finale
         gifts={gifts}
         now={now}
-        charityName={byId(celebrateId)?.name ?? "your charity"}
+        charityName={byId(celebrateId ?? replayId)?.name ?? "your charity"}
         onDone={() => {
           backFromFinale.current = true;
           setCelebrateId(null);
+          setReplayId(null);
         }}
       />
     );
@@ -199,6 +202,13 @@ export function Today({ charities, ai }: Props) {
             <p className="text-[17px] font-bold">Today&rsquo;s coin is in.</p>
             <p className="mt-1 text-sm text-muted">It went to {listNames(todayNames)}. Come back tomorrow to keep your streak going.</p>
             <p className="mt-1 flex flex-wrap gap-x-6">
+              <button
+                type="button"
+                onClick={() => setReplayId(gifts.findLast((g) => g.date === todayKey)?.charityId ?? snap.charityId)}
+                className="inline-flex h-11 items-center text-[15px] font-semibold text-give-edge"
+              >
+                See today&rsquo;s coin drop again
+              </button>
               <ReminderLink now={now} className="inline-flex h-11 items-center text-[15px] font-semibold text-give-edge" />
               <Link href="/find" className="inline-flex h-11 items-center text-[15px] font-semibold text-give-edge">
                 Give to another charity
