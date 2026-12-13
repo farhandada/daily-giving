@@ -4,6 +4,7 @@ import Link from "next/link";
 import { money } from "@/lib/money";
 import { Coin, Jar } from "./Coin";
 import { CountUp, RevealBar } from "./MotionBits";
+import { ShareStreak } from "./ShareStreak";
 import { useSyncExternalStore } from "react";
 import { getServerSnapshot, getSnapshot, milestoneViews, streak, subscribe } from "@/lib/streak";
 
@@ -40,7 +41,8 @@ export function MyGiving({ names }: Props) {
 
   const total = Math.round(gifts.reduce((s, g) => s + g.amount, 0) * 100) / 100;
   const first = [...gifts].sort((a, b) => a.date.localeCompare(b.date))[0].date;
-  const marks = milestoneViews(streak(gifts, now), gifts, now);
+  const info = streak(gifts, now);
+  const marks = milestoneViews(info, gifts, now);
   const upNext = marks.find((m) => m.state === "next" && m.sub);
 
   const byCharity = new Map<string, { amount: number; count: number }>();
@@ -69,7 +71,10 @@ export function MyGiving({ names }: Props) {
       </div>
 
       <section className="mt-9">
-        <h2 className="text-lg font-extrabold">Milestones in this streak</h2>
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-lg font-extrabold">Streak milestones</h2>
+          {info.count > 0 && <ShareStreak days={info.count} className="-my-2 inline-flex h-11 shrink-0 items-center text-[15px] font-semibold text-give-edge" />}
+        </div>
         <ol className="mt-4 grid grid-cols-6">
           {marks.map((m) => (
             <li key={m.key} className="flex flex-col items-center gap-1.5 text-center">

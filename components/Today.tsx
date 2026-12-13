@@ -14,6 +14,7 @@ import { Coin, Jar, JAR_HOLDS } from "./Coin";
 import { Finder } from "./Finder";
 import { GiveButton } from "./GiveButton";
 import { Intro } from "./Intro";
+import { ShareStreak } from "./ShareStreak";
 import { ReminderLink } from "./ReminderLink";
 import { TabBar } from "./TabBar";
 
@@ -418,10 +419,12 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
       </m.div>
 
       <m.div variants={rise} className="mt-auto pt-[clamp(10px,3dvh,32px)]">
-        <p className="mb-2 text-center">
+        <p className="text-center">
           <ReminderLink now={now} className="inline-flex min-h-11 items-center text-[17px] font-bold underline underline-offset-4" />
         </p>
-        <p className="mb-3.5 text-center text-sm [@media(max-height:600px)]:hidden">Only you can see your streak.</p>
+        <p className="mb-2 text-center [@media(max-height:600px)]:hidden">
+          <ShareStreak days={info.count} className="inline-flex min-h-11 items-center text-[17px] font-bold underline underline-offset-4" />
+        </p>
         <button
           type="button"
           onClick={onDone}
