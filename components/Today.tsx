@@ -64,6 +64,15 @@ function useDemoLink(charities: CharitySummary[]) {
   }, [charities]);
 }
 
+// How long until midnight on this device, when today's slot closes.
+function timeLeft(now: Date): string {
+  const end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const mins = Math.max(1, Math.ceil((end.getTime() - now.getTime()) / 60_000));
+  if (mins < 60) return `${mins} ${mins === 1 ? "minute" : "minutes"} left`;
+  const hours = Math.floor(mins / 60);
+  return `${hours} ${hours === 1 ? "hour" : "hours"} left`;
+}
+
 export function Today({ charities, ai }: Props) {
   const snap = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   // A first gift of the day confirmed on another screen opens the finale here.
@@ -191,7 +200,12 @@ export function Today({ charities, ai }: Props) {
                 <Coin size={42} />
               </m.span>
             ) : (
-              <span className={`block size-[42px] rounded-full border-2 border-dashed ${d.isToday ? "border-flame-deep" : "border-locked-edge"}`} />
+              <m.span
+                className={`block size-[42px] rounded-full border-2 border-dashed ${d.isToday ? "border-flame-deep" : "border-locked-edge"}`}
+                // Today's empty slot breathes until the coin goes in.
+                animate={d.isToday && !reduce ? { scale: [1, 1.1, 1], backgroundColor: ["rgba(240,195,90,0)", "rgba(240,195,90,0.35)", "rgba(240,195,90,0)"] } : undefined}
+                transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+              />
             )}
             <span className={`text-xs font-extrabold ${d.isToday ? "text-flame-deep" : "text-muted"}`} aria-hidden="true">
               {d.isToday ? "Today" : d.label}
@@ -242,7 +256,15 @@ export function Today({ charities, ai }: Props) {
           </section>
         ) : (
           <section>
-            <p className="text-[15px] text-muted">Drop in today&rsquo;s coin to keep your streak.</p>
+            <p className="text-[15px] text-muted">
+              {info.count > 0 ? (
+                <>
+                  <strong className="font-extrabold text-ink">{timeLeft(now)}</strong> to drop in today&rsquo;s coin.
+                </>
+              ) : (
+                <>Drop in today&rsquo;s coin to start a new streak.</>
+              )}
+            </p>
             {last?.donateUrl ? (
               <>
                 <div className="mt-3">
