@@ -36,7 +36,7 @@ The first screen only shows on an empty device, and the "7 day mark" finale need
 | 3:25 to 3:45 | How we grade page | "Where the numbers come from: the IRS's own e-file data, checked against its list of tax-exempt charities. The AI never writes a number." | Clear |
 | 3:45 to 4:00 | Back to the first screen | Reach and what's next (below). | Track |
 
-**Optional beat (only if the Claude key is live and tested):** at 0:35, instead of tapping Food, type "orphans in Gaza who need food" and tap Find matches. Say: "It understands what I mean, but it can only pick charities from our graded list."
+**Optional beat (only if the Claude key is live and tested):** at 0:35, instead of tapping Food, type "orphans in Gaza who need food" in the Ask AI box and tap "Find my match". Say: "It understands what I mean, but it can only pick charities from our graded list."
 
 **Reach and impact, sourced, pick one or two:**
 - $5 a day is $1,825 a year.
