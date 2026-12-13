@@ -55,7 +55,7 @@ export function GiveButton({ charity, label, onGave }: Props) {
     window.open(charity.donateUrl!, "_blank", "noopener,noreferrer");
     primeSound(); // load the coin clink now, so it is ready for the finale
     const prev = lastAmount();
-    setText(prev ? String(prev) : "");
+    setText(String(prev ?? 5)); // the first time, start on the suggested $5
     setAsking(true);
   }
 
