@@ -10,6 +10,7 @@ import type { CharitySummary } from "@/lib/charities";
 import { dayKey, getServerSnapshot, getSnapshot, MILESTONES, nextMark, streak, subscribe, update, type Gift } from "@/lib/streak";
 import { staggered, useRise } from "@/lib/motion";
 import { closeFront, getFront, noFront, openFront, subscribeFront } from "@/lib/front";
+import { LAUNCHGOOD_ID, LAUNCHGOOD_NAME } from "@/lib/launchgood";
 import { clearCelebrate, getCelebrate, noCelebrate, subscribeCelebrate } from "@/lib/give";
 import { money } from "@/lib/money";
 import { playClink, primeSound } from "@/lib/sound";
@@ -141,18 +142,19 @@ export function Today({ charities }: Props) {
   }
 
   const byId = (id: string | null) => (id ? charities.find((c) => c.id === id) : undefined);
+  const nameOf = (id: string | null) => (id === LAUNCHGOOD_ID ? LAUNCHGOOD_NAME : byId(id)?.name);
   const last = byId(snap.charityId);
   const info = streak(gifts, now);
   const next = nextMark(info.count);
   const todayKey = dayKey(now);
-  const todayNames = [...new Set(gifts.filter((g) => g.date === todayKey).map((g) => byId(g.charityId)?.name ?? ""))].filter(Boolean);
+  const todayNames = [...new Set(gifts.filter((g) => g.date === todayKey).map((g) => nameOf(g.charityId) ?? ""))].filter(Boolean);
 
   if (step === "finale") {
     return (
       <Finale
         gifts={gifts}
         now={now}
-        charityName={byId(celebrateId ?? replayId)?.name ?? "your charity"}
+        charityName={nameOf(celebrateId ?? replayId) ?? "your charity"}
         onDone={() => {
           backFromFinale.current = true;
           clearCelebrate();

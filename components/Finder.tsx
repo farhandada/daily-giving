@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, ViewTransition } from "react";
 import type { CharitySummary } from "@/lib/charities";
 import { closeFront, openFront } from "@/lib/front";
+import { LAUNCHGOOD_ID, LAUNCHGOOD_NAME, launchgoodLabel, launchgoodUrl } from "@/lib/launchgood";
 import { EASE } from "@/lib/motion";
 import { REGIONS, regionLabel } from "@/lib/regions";
 import { getServerSnapshot, getSnapshot, subscribe } from "@/lib/streak";
@@ -154,6 +155,8 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
   const [searching, setSearching] = useState(false);
   const [missed, setMissed] = useState(false);
   const restored = useRef(false);
+  // Which give step is open on the results, so the other button steps aside.
+  const [askingFor, setAskingFor] = useState<"pick" | "launchgood" | null>(null);
 
   // Bring back the answers after a trip to a charity page, without replaying the slide.
   useLayoutEffect(() => {
@@ -197,6 +200,7 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
     setStep(next);
   }
   const back = () => {
+    setAskingFor(null);
     setTile(null);
     go("what");
   };
@@ -434,9 +438,23 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
                       {pick.zakatLimit && <span className="font-bold"> {pick.zakatLimit}</span>}
                     </p>
                   )}
-                  <div className="mt-5">
-                    <GiveButton charity={pick} label={`Give to ${pick.name}`} onGave={onGave} />
-                  </div>
+                  {askingFor !== "launchgood" && (
+                    <div className="mt-5">
+                      <GiveButton key={pick.id} charity={pick} label={`Give to ${pick.name}`} onGave={onGave} onAsking={(on) => setAskingFor(on ? "pick" : null)} />
+                    </div>
+                  )}
+                  {!zakat && askingFor !== "pick" && (
+                    <div className="mt-3">
+                      <GiveButton
+                        quiet
+                        charity={{ id: LAUNCHGOOD_ID, name: LAUNCHGOOD_NAME, donateUrl: launchgoodUrl(tile) }}
+                        label={launchgoodLabel(tile)}
+                        onGave={onGave}
+                        onAsking={(on) => setAskingFor(on ? "launchgood" : null)}
+                      />
+                      {askingFor === null && <p className="mt-1.5 text-center text-[13px] text-muted">LaunchGood campaigns are not graded here.</p>}
+                    </div>
+                  )}
                 </>
               ) : (
                 <>

@@ -15,6 +15,10 @@ type Props = {
   label?: string;
   // Called after the gift is recorded. Without it, the person is taken to Today.
   onGave?: (firstToday: boolean) => void;
+  // A second, smaller way to give that sits under the main button.
+  quiet?: boolean;
+  // Told when the "did you give?" step opens or closes.
+  onAsking?: (asking: boolean) => void;
 };
 
 // One tap for the usual amounts; the field still takes any other.
@@ -25,10 +29,17 @@ const primary =
 
 // Opens the charity's own donation page in a new tab, then asks whether the
 // person gave. Nothing is counted until they say yes.
-export function GiveButton({ charity, label, onGave }: Props) {
+const secondary =
+  "flex min-h-12 w-full items-center justify-center rounded-2xl border-[1.5px] border-give-edge bg-page px-4 py-2.5 text-center text-[16px] leading-tight font-bold text-give-edge transition-[transform,background-color] active:scale-[0.98] active:bg-mist";
+
+export function GiveButton({ charity, label, onGave, quiet, onAsking }: Props) {
   const router = useRouter();
   const reduce = useReducedMotion();
-  const [asking, setAsking] = useState(false);
+  const [asking, setAskingState] = useState(false);
+  const setAsking = (next: boolean) => {
+    setAskingState(next);
+    onAsking?.(next);
+  };
   const [text, setText] = useState("");
   const done = useRef(false);
   const amountId = useId();
@@ -145,7 +156,7 @@ export function GiveButton({ charity, label, onGave }: Props) {
         </m.div>
       ) : (
         <m.div key="give" exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
-          <button type="button" onClick={open} className={primary}>
+          <button type="button" onClick={open} className={quiet ? secondary : primary}>
             {label ?? `Give to ${charity.name}`}
           </button>
         </m.div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { LAUNCHGOOD_ID } from "@/lib/launchgood";
 import Link from "next/link";
 import { money } from "@/lib/money";
 import { Coin, Jar } from "./Coin";
@@ -105,6 +106,8 @@ export function MyGiving({ names }: Props) {
                   <Link href={`/charity/${id}`} transitionTypes={["nav-forward"]} className="text-[15px] font-bold underline-offset-2 hover:underline">
                     {names[id]}
                   </Link>
+                ) : id === LAUNCHGOOD_ID ? (
+                  <span className="text-[15px] font-bold">LaunchGood campaigns</span>
                 ) : (
                   <span className="text-[15px] font-bold">A charity no longer in our list</span>
                 )}
