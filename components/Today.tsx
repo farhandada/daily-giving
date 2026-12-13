@@ -104,7 +104,7 @@ export function Today({ charities }: Props) {
   // Server render and first paint: an empty shell, filled once the device state loads.
   if (!snap) {
     return (
-      <main className="flex flex-1 flex-col px-6 pt-10 pb-2">
+      <main className="flex flex-1 flex-col px-6 pt-10">
         <div className="mt-auto">
           <TabBar current="/" />
         </div>
@@ -173,7 +173,7 @@ export function Today({ charities }: Props) {
   const monthName = now.toLocaleDateString("en-US", { month: "long" });
 
   return (
-    <main className="flex flex-1 flex-col px-6 pt-7 pb-1">
+    <main className="flex flex-1 flex-col px-6 pt-7">
       <div className="flex items-start justify-between">
         <h1 ref={heading} tabIndex={-1} className="flex items-end gap-3 outline-none">
           <span className="text-[96px] leading-[0.82] font-extrabold tracking-[-0.04em] text-flame-deep [font-stretch:75%]">{info.count}</span>
