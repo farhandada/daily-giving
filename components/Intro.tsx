@@ -9,7 +9,7 @@ import { Coin, Jar } from "./Coin";
 
 // First open: says what the app is with one picture, a coin over a jar.
 // Tapping the button drops the coin in, then the cause question takes over.
-export function Intro({ count, onStart }: { count: number; onStart: () => void }) {
+export function Intro({ count, onStart, cta = "Pick a cause to start" }: { count: number; onStart: () => void; cta?: string }) {
   const reduce = useReducedMotion();
   const rise = useRise();
   const [dropping, setDropping] = useState(false);
@@ -70,7 +70,7 @@ export function Intro({ count, onStart }: { count: number; onStart: () => void }
           onClick={start}
           className="flex min-h-[60px] w-full items-center justify-center rounded-2xl bg-white text-xl font-extrabold text-flame-deep transition-transform active:scale-[0.98]"
         >
-          Pick a cause to start
+          {cta}
         </button>
         <p className="mt-1 text-center">
           <Link href="/how-we-grade" className="inline-flex h-11 items-center text-[15px] font-bold underline underline-offset-2">

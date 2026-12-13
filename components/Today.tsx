@@ -71,6 +71,8 @@ export function Today({ charities, ai }: Props) {
   const [started, setStarted] = useState(alreadyStarted);
   // The finale can be opened again from Today, without recording anything.
   const [replayId, setReplayId] = useState<string | null>(null);
+  // The front page can be opened again from the name at the top of Today.
+  const [front, setFront] = useState(false);
   const step = celebrateId || replayId ? "finale" : "idle";
   const heading = useRef<HTMLHeadingElement>(null);
   const backFromFinale = useRef(false);
@@ -142,6 +144,8 @@ export function Today({ charities, ai }: Props) {
   const todayKey = dayKey(now);
   const todayNames = [...new Set(gifts.filter((g) => g.date === todayKey).map((g) => byId(g.charityId)?.name ?? ""))].filter(Boolean);
 
+  if (front) return <Intro count={charities.length} cta="Back to today" onStart={() => setFront(false)} />;
+
   if (step === "finale") {
     return (
       <Finale
@@ -169,10 +173,15 @@ export function Today({ charities, ai }: Props) {
 
   return (
     <main className="flex flex-1 flex-col px-6 pt-7 pb-1">
-      <h1 ref={heading} tabIndex={-1} className="flex items-end gap-3 outline-none">
-        <span className="text-[96px] leading-[0.82] font-extrabold tracking-[-0.04em] text-flame-deep [font-stretch:75%]">{info.count}</span>
-        <span className="mb-1.5 text-lg font-extrabold">{plural(info.count, "day", "days")} in a row</span>
-      </h1>
+      <div className="flex items-start justify-between">
+        <h1 ref={heading} tabIndex={-1} className="flex items-end gap-3 outline-none">
+          <span className="text-[96px] leading-[0.82] font-extrabold tracking-[-0.04em] text-flame-deep [font-stretch:75%]">{info.count}</span>
+          <span className="mb-1.5 text-lg font-extrabold">{plural(info.count, "day", "days")} in a row</span>
+        </h1>
+        <button type="button" onClick={() => setFront(true)} aria-label="Five a Day, open the front page" className="-mt-3 -mr-1 h-11 shrink-0 px-1 text-[15px] font-extrabold text-flame-deep">
+          Five a Day
+        </button>
+      </div>
 
       <m.ol aria-label="This week" className="mt-[clamp(14px,3dvh,28px)] flex justify-between" variants={staggered(0.05, 0.1)} initial="hidden" animate="show">
         {week.map((d) => (
