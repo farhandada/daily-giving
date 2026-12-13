@@ -85,11 +85,17 @@ input:focus-visible {
 ::view-transition {
   pointer-events: none;
 }
-/* Nothing outside the screen itself changes, so the page behind it holds still. */
-::view-transition-group(root),
-::view-transition-old(root),
+/* Nothing outside the screen itself animates: the new page behind it shows
+   at once. The old copy is dropped so the two are never blended together. */
+::view-transition-group(root) {
+  animation: none;
+}
+::view-transition-old(root) {
+  display: none;
+}
 ::view-transition-new(root) {
   animation: none;
+  mix-blend-mode: normal;
 }
 ::view-transition-old(.fade) {
   animation: 90ms ease-out both vt-fade reverse;
