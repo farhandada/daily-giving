@@ -43,12 +43,9 @@ const takesZakat = (s: string) => s === "policy" || s === "accepts";
 const rank = (a: CharitySummary, b: CharitySummary) =>
   b.score - a.score || (b.programsPer100 ?? 0) - (a.programsPer100 ?? 0) || a.name.localeCompare(b.name);
 
-type Step = "what" | "where" | "zakat" | "results";
-const ORDER: Step[] = ["what", "where", "zakat", "results"];
-const SHORT: Step[] = ["what", "zakat", "results"];
-
-// Causes that already name a place, so asking "where" again adds nothing.
-const PLACES = new Set(["gaza", "syria"]);
+// One question, then the answer. Place and zakat are filters on the results.
+type Step = "what" | "results";
+const ORDER: Step[] = ["what", "results"];
 
 function filterBy(list: CharitySummary[], q: string, region: string | null, zakat: boolean | null) {
   const causes = new Set(list.flatMap((c) => c.causes));
@@ -61,16 +58,6 @@ function filterBy(list: CharitySummary[], q: string, region: string | null, zaka
       .filter((c) => !zakat || takesZakat(c.zakatStatus))
       .sort(rank),
   };
-}
-
-// Skip "where" when the cause is a place, or when no region would narrow the list.
-function skipsWhere(list: CharitySummary[], q: string): boolean {
-  const { hit, list: byCause } = filterBy(list, q, null, null);
-  if (hit.length > 0 && hit.every((x) => PLACES.has(norm(x)))) return true;
-  return !REGIONS.some((r) => {
-    const n = byCause.filter((c) => c.regions.includes(r.key)).length;
-    return n > 0 && n < byCause.length;
-  });
 }
 
 type AiPick = { id: string; why: string | null };
@@ -173,23 +160,14 @@ export function Finder({ charities, ai: aiOn = false, intro, onGave }: FinderPro
   const byCause = useMemo(() => filterBy(charities, q, null, null).list, [charities, q]);
   const { hit, list: matches } = useMemo(() => filterBy(charities, q, region, zakat), [charities, q, region, zakat]);
 
-  const skipWhere = useMemo(() => skipsWhere(charities, q), [charities, q]);
-  const flow = skipWhere ? SHORT : ORDER;
-  const questions = flow.length - 1;
-  const at = Math.max(0, flow.indexOf(step));
-
-  function go(next: Step, forQuery = q) {
-    if (next === "where" && skipsWhere(charities, forQuery)) {
-      setRegion(null);
-      next = "zakat";
-    }
-    setDir(ORDER.indexOf(next) >= ORDER.indexOf(step) ? 1 : -1);
+  function go(next: Step) {
+    setDir(next === "results" ? 1 : -1);
     setStep(next);
   }
-  const back = () => {
-    const prev = ai && step === "results" ? "what" : flow[Math.max(0, at - 1)];
-    setDir(-1);
-    setStep(prev);
+  const back = () => go("what");
+  const clearFilters = () => {
+    setRegion(null);
+    setZakat(null);
   };
 
   // AI picks keep the model's order (best fit first); keyword results are best grade first.
@@ -201,9 +179,9 @@ export function Finder({ charities, ai: aiOn = false, intro, onGave }: FinderPro
   const rest = shownList.filter((c) => c !== pick);
 
   async function submitWhat() {
-    if (!q) return go("where");
+    if (!q) return go("results");
     if (!aiOn) {
-      if (byCause.length > 0) go("where");
+      if (byCause.length > 0) go("results");
       return;
     }
     setSearching(true);
@@ -216,7 +194,7 @@ export function Finder({ charities, ai: aiOn = false, intro, onGave }: FinderPro
       go("results");
     } else if (byCause.length > 0) {
       setAi(null);
-      go("where");
+      go("results");
     } else {
       setMissed(true);
     }
@@ -228,8 +206,10 @@ export function Finder({ charities, ai: aiOn = false, intro, onGave }: FinderPro
 
   const slide = reduce ? 0 : 24;
   const titleCls = "text-[28px] leading-tight font-extrabold outline-none";
-  const row =
-    "flex min-h-14 w-full items-center justify-between gap-3 border-b-2 border-hairline py-3 text-left text-[17px] font-bold transition-colors hover:bg-desk active:bg-desk sm:-mx-3 sm:px-3";
+  const tile =
+    "flex min-h-16 w-full items-center rounded-2xl border-[3px] border-ink bg-page px-4 text-left text-[17px] leading-tight font-extrabold shadow-[0_4px_0_var(--ink)] transition-transform active:translate-y-1 active:shadow-none";
+  // Only offer places that some charity for this cause reports working in.
+  const places = REGIONS.filter((r) => byCause.some((c) => c.regions.includes(r.key)));
 
   return (
     <div className="flex flex-1 flex-col">
@@ -245,18 +225,6 @@ export function Finder({ charities, ai: aiOn = false, intro, onGave }: FinderPro
           <span className="text-[17px] font-extrabold text-flame-deep">Daily giving</span>
         ) : (
           <span />
-        )}
-        {step !== "results" && (
-          <span className="flex gap-1.5" aria-label={`Question ${at + 1} of ${questions}`} role="img">
-            {Array.from({ length: questions }, (_, i) => (
-              <m.span
-                key={i}
-                className="h-1.5 rounded-full"
-                animate={{ width: i === at ? 22 : 8, backgroundColor: i <= at ? "#c2410c" : "#e6e8eb" }}
-                transition={{ duration: 0.25, ease: EASE }}
-              />
-            ))}
-          </span>
         )}
       </div>
 
@@ -278,12 +246,7 @@ export function Finder({ charities, ai: aiOn = false, intro, onGave }: FinderPro
                 if (!searching) submitWhat();
               }}
             >
-              {intro && (
-                <p className="text-[15px] leading-snug text-muted">
-                  Give a few dollars a day and build the habit. All {charities.length} charities here are graded from their own tax returns.
-                </p>
-              )}
-              <h1 ref={heading} tabIndex={-1} className={`${intro ? "mt-2" : ""} ${titleCls}`}>
+              <h1 ref={heading} tabIndex={-1} className={titleCls}>
                 <label htmlFor={inputId}>What do you want to give to?</label>
               </h1>
               <div className="relative mt-4">
@@ -303,7 +266,7 @@ export function Finder({ charities, ai: aiOn = false, intro, onGave }: FinderPro
                   placeholder="Medicine, water, orphans"
                   autoComplete="off"
                   enterKeyHint="next"
-                  className="h-13 w-full rounded-xl border-2 border-locked-edge bg-page pr-3 pl-11 text-[17px] placeholder:text-muted focus:border-flame-deep"
+                  className="h-13 w-full rounded-xl border-[3px] border-ink bg-page pr-3 pl-11 text-[17px] font-bold placeholder:font-normal placeholder:text-muted focus:border-flame-deep"
                 />
               </div>
               {q && (
@@ -318,26 +281,36 @@ export function Finder({ charities, ai: aiOn = false, intro, onGave }: FinderPro
                 </p>
               )}
               {!q && (
-                <ul className="mt-5" aria-label="Popular causes">
+                <m.ul
+                  className="mt-5 grid grid-cols-2 gap-3"
+                  aria-label="Popular causes"
+                  initial="hidden"
+                  animate="show"
+                  variants={{ show: { transition: { staggerChildren: 0.04, delayChildren: 0.05 } } }}
+                >
                   {causes.slice(0, 6).map((x) => (
-                    <li key={x}>
+                    <m.li
+                      key={x}
+                      variants={{
+                        hidden: { opacity: 0, scale: reduce ? 1 : 0.85 },
+                        show: { opacity: 1, scale: 1, transition: { type: "spring", visualDuration: 0.3, bounce: 0.35 } },
+                      }}
+                    >
                       <button
                         type="button"
                         onClick={() => {
                           setQuery(x);
                           setAi(null);
-                          go("where", norm(x));
+                          clearFilters();
+                          go("results");
                         }}
-                        className={`${row} first-letter:uppercase`}
+                        className={tile}
                       >
-                        <span className="first-letter:uppercase">{x}</span>
-                        <svg className="text-muted" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="m9 18 6-6-6-6" />
-                        </svg>
+                        <span className="block first-letter:uppercase">{x}</span>
                       </button>
-                    </li>
+                    </m.li>
                   ))}
-                </ul>
+                </m.ul>
               )}
               {q ? (
                 <div className="mt-6">
@@ -351,79 +324,44 @@ export function Finder({ charities, ai: aiOn = false, intro, onGave }: FinderPro
                   </button>
                 </div>
               ) : (
-                <button type="submit" className="mt-3 mb-2 inline-flex h-11 w-fit items-center text-[15px] font-semibold text-give-edge">
-                  Skip, show every charity
+                <button type="submit" className="mt-4 mb-2 inline-flex h-11 w-fit items-center text-[15px] font-semibold text-give-edge">
+                  Show every charity
                 </button>
               )}
             </form>
           )}
 
-          {step === "where" && (
-            <>
-              <h1 ref={heading} tabIndex={-1} className={titleCls}>
-                Where should it help?
-              </h1>
-              <p className="mt-2 text-[15px] text-muted">From where each charity reports spending in its tax return.</p>
-              <ul className="mt-4">
-                {[{ key: null, label: "Anywhere", hint: "Show every match" }, ...REGIONS].map((r) => {
-                  const n = r.key ? byCause.filter((c) => c.regions.includes(r.key!)).length : byCause.length;
-                  if (n === 0) return null;
-                  return (
-                    <li key={r.key ?? "any"}>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setRegion(r.key);
-                          go("zakat");
-                        }}
-                        className={row}
-                      >
-                        <span>
-                          <span className="block">{r.label}</span>
-                          <span className="block text-[13px] font-normal text-muted">{r.hint}</span>
-                        </span>
-                        <span className="shrink-0 text-[15px] font-semibold text-muted">{n}</span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </>
-          )}
-
-          {step === "zakat" && (
-            <>
-              <h1 ref={heading} tabIndex={-1} className={titleCls}>
-                Is this your zakat?
-              </h1>
-              <ul className="mt-4">
-                {[
-                  { v: true, label: "Yes, it's zakat", hint: "Only charities that say they accept zakat" },
-                  { v: false, label: "No", hint: "Show every match" },
-                ].map((o) => (
-                  <li key={String(o.v)}>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setZakat(o.v);
-                        go("results");
-                      }}
-                      className={row}
-                    >
-                      <span>
-                        <span className="block">{o.label}</span>
-                        <span className="block text-[13px] font-normal text-muted">{o.hint}</span>
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-
           {step === "results" && (
             <>
               <p className="text-sm font-bold text-muted first-letter:uppercase">{summary}</p>
+              {!ai && (
+                <div className="mt-3 flex items-center gap-3">
+                  <label className="flex h-11 flex-1 cursor-pointer items-center gap-2.5 text-[15px] font-bold">
+                    <input
+                      type="checkbox"
+                      checked={!!zakat}
+                      onChange={(e) => setZakat(e.target.checked ? true : null)}
+                      className="size-6 shrink-0 accent-[var(--flame-deep)]"
+                    />
+                    Zakat only
+                  </label>
+                  {places.length > 1 && (
+                    <select
+                      aria-label="Where it helps"
+                      value={region ?? ""}
+                      onChange={(e) => setRegion(e.target.value || null)}
+                      className="h-11 max-w-[58%] min-w-0 flex-1 rounded-xl border-2 border-ink bg-page px-2 text-[15px] font-bold"
+                    >
+                      <option value="">Anywhere</option>
+                      {places.map((r) => (
+                        <option key={r.key} value={r.key}>
+                          {r.label}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                </div>
+              )}
               {pick ? (
                 <>
                   <p className="mt-3 text-sm font-bold text-flame-deep">{ai ? "Best fit" : "Best grade"}</p>
@@ -471,9 +409,13 @@ export function Finder({ charities, ai: aiOn = false, intro, onGave }: FinderPro
                   <h1 ref={heading} tabIndex={-1} className={`mt-2 ${titleCls}`}>
                     No match yet
                   </h1>
-                  <p className="mt-2 text-[15px]">None of our graded charities fit all three answers.</p>
-                  <button type="button" onClick={() => go("what")} className="mt-4 inline-flex h-11 w-fit items-center text-[15px] font-semibold text-give-edge underline underline-offset-2">
-                    Change my answers
+                  <p className="mt-2 text-[15px]">None of our graded charities fit this cause with those filters.</p>
+                  <button
+                    type="button"
+                    onClick={() => (region || zakat ? clearFilters() : go("what"))}
+                    className="mt-4 inline-flex h-11 w-fit items-center text-[15px] font-semibold text-give-edge underline underline-offset-2"
+                  >
+                    {region || zakat ? "Clear the filters" : "Pick another cause"}
                   </button>
                 </>
               )}
