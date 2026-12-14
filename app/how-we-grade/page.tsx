@@ -1,6 +1,7 @@
 import { BackLink } from "@/components/BackLink";
 import { charities } from "@/lib/charities";
 import { Coin } from "@/components/Coin";
+import { Fold } from "@/components/Fold";
 
 export const metadata = { title: "How we grade | Five a Day" };
 
@@ -57,6 +58,14 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
+function Detail({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <Fold title={title}>
+      <div className="space-y-3 text-[15px] leading-relaxed">{children}</div>
+    </Fold>
+  );
+}
+
 const ext = "font-semibold text-give-edge underline underline-offset-2";
 
 export default function HowWeGrade() {
@@ -76,8 +85,8 @@ export default function HowWeGrade() {
         <h1 className="text-[34px] leading-none font-bold tracking-[-0.02em]">How we grade</h1>
       </div>
       <p className="mt-3 text-lg leading-snug">
-        Every grade comes from one public document: the charity&rsquo;s latest tax return, IRS Form 990. We read the
-        numbers straight from the IRS. Nobody types them in, and the AI never writes a number.
+        Every grade comes from the charity&rsquo;s latest tax return, IRS Form 990. Nobody types the numbers in, and
+        the AI never writes one.
       </p>
 
       <Section title="Five parts, 100 points">
@@ -109,15 +118,16 @@ export default function HowWeGrade() {
         </p>
       </Section>
 
-      <Section title="When an answer is missing">
+      <div className="mt-10 border-t-2 border-hairline">
+      <Detail title="When an answer is missing">
         <p>
           If a part does not apply, or the return leaves a box blank, we leave that part out and grade the charity out
           of the parts that are left. A blank never counts as a No. On a charity&rsquo;s page those parts say
           &ldquo;Not available&rdquo;.
         </p>
-      </Section>
+      </Detail>
 
-      <Section title="From points to a letter">
+      <Detail title="From points to a letter">
         <p>We use the US school scale.</p>
         <ul className="grid grid-cols-3 gap-x-4 gap-y-1.5">
           {SCALE.map(([l, s]) => (
@@ -127,9 +137,9 @@ export default function HowWeGrade() {
             </li>
           ))}
         </ul>
-      </Section>
+      </Detail>
 
-      <Section title="Where the bars come from">
+      <Detail title="Where the bars come from">
         <p>
           The bars follow the published rules of{" "}
           <a href="https://www.charitynavigator.org/about-us/our-methodology/" target="_blank" rel="noopener noreferrer" className={ext}>
@@ -142,9 +152,9 @@ export default function HowWeGrade() {
           . The weights of the five parts, the points inside Board and policies, and the letter scale are our own
           choice. We do not copy anyone&rsquo;s ratings.
         </p>
-      </Section>
+      </Detail>
 
-      <Section title="Who makes the list">
+      <Detail title="Who makes the list">
         <p>
           A charity must be listed by the IRS as able to receive tax-deductible gifts, must not have lost its tax
           exemption, and must have filed its full Form 990 electronically. Its spending totals must add up, and its
@@ -162,25 +172,26 @@ export default function HowWeGrade() {
           </a>
           .
         </p>
-      </Section>
+      </Detail>
 
-      <Section title="What a grade can't tell you">
+      <Detail title="What a grade can't tell you">
         <ul className="list-disc space-y-2 pl-5">
           <li>Whether the programs work. A grade measures money and management, not impact.</li>
           <li>Anything about other years. We use one return per charity, the latest one we could check.</li>
           <li>Cash on hand exactly. Net assets include things like buildings, so reserves can look bigger than the cash.</li>
           <li>Anything the charity did not report. Board and audit answers are as the charity gave them to the IRS.</li>
         </ul>
-      </Section>
+      </Detail>
 
-      <Section title={`Our ${charities.length} charities today`}>
+      <Detail title={`Our ${charities.length} charities today`}>
         <p>
           {bands.map((b, i) => `${counts.get(b)} in the ${b} range${i < bands.length - 1 ? ", " : "."}`).join("")} Most
           land high because the list starts with well-known, established charities, and because the grade stops adding
           points once a charity clears a good bar. When grades tie, Find picks the one that spends a bigger share on
           programs.
         </p>
-      </Section>
+      </Detail>
+      </div>
     </main>
   );
 }

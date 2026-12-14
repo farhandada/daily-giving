@@ -28,7 +28,7 @@ export function MyGiving({ names }: Props) {
         </div>
         <p className="mt-6 text-[22px] font-bold">Your jar is empty.</p>
         <p className="mt-2 text-[15px] text-muted">
-          After you give, tap &ldquo;Yes, I gave&rdquo; and a coin lands here, with the charity it went to.
+          After you give, add it to your jar and a coin lands here, with the charity it went to.
         </p>
         <Link
           href="/"
