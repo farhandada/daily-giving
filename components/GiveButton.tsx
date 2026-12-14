@@ -56,6 +56,18 @@ export function GiveButton({ charity, label, onGave, quiet, bare, onAsking }: Pr
     el.closest("[data-ask]")?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }, []);
   const amount = parseAmount(text);
+  // Round-up: the person types what they just spent, and the gift is the
+  // change up to the next dollar ($5.62 gives $0.38; a whole dollar gives $1).
+  const [rounding, setRounding] = useState(false);
+  const [spent, setSpent] = useState("");
+  const spentId = useId();
+  const spentAmount = parseAmount(spent);
+  const nextDollar = spentAmount === null ? null : Math.floor(spentAmount) + 1;
+  function roundUp(value: string) {
+    setSpent(value);
+    const n = parseAmount(value);
+    setText(n === null ? "" : (Math.round((Math.floor(n) + 1 - n) * 100) / 100).toFixed(2));
+  }
 
   if (!charity.donateUrl) {
     return (
@@ -145,6 +157,35 @@ export function GiveButton({ charity, label, onGave, quiet, bare, onAsking }: Pr
             <p id={`${amountId}-hint`} className="mt-1 min-h-5 text-[13px] text-muted">
               {text !== "" && amount === null ? "Type an amount, like 5 or 0.50." : "Any amount counts, even a few cents."}
             </p>
+            {rounding ? (
+              <div className="mt-2">
+                <label htmlFor={spentId} className="block text-sm font-bold">
+                  What did you just spend?
+                </label>
+                <div className="relative mt-1.5">
+                  <span className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-xl font-extrabold text-muted" aria-hidden="true">
+                    $
+                  </span>
+                  <input
+                    id={spentId}
+                    value={spent}
+                    onChange={(e) => roundUp(e.target.value)}
+                    inputMode="decimal"
+                    autoComplete="off"
+                    autoFocus
+                    placeholder="5.62"
+                    className="h-14 w-full rounded-xl border-2 border-locked-edge bg-page pr-4 pl-9 text-xl font-extrabold tabular-nums placeholder:font-normal placeholder:text-muted focus:border-flame-deep"
+                  />
+                </div>
+                <p className="mt-1 min-h-5 text-[13px] text-muted" aria-live="polite">
+                  {spentAmount !== null && nextDollar !== null && amount !== null ? `${money(spentAmount)} rounds up to ${money(nextDollar)}. You give ${money(amount)}.` : "Coming next: link your bank and round up every purchase."}
+                </p>
+              </div>
+            ) : (
+              <button type="button" onClick={() => setRounding(true)} className="mt-1 h-11 text-[15px] font-semibold text-give-edge underline underline-offset-2">
+                Round up a purchase instead
+              </button>
+            )}
             <button type="submit" disabled={amount === null} className={`mt-3 ${primary} disabled:bg-locked-edge`}>
               {amount === null ? "Add it to my jar" : `Yes, add ${money(amount)} to my jar`}
             </button>
