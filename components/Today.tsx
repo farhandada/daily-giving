@@ -213,7 +213,7 @@ export function Today({ charities }: Props) {
         ))}
       </m.ol>
       <p className="mt-4 text-[15px] font-extrabold">
-        {next ? `${next.left} more ${plural(next.left, "coin", "coins")} to your ${next.days} day mark` : "You are past the 100 day mark."}
+        {next ? `${next.left} more ${plural(next.left, "coin", "coins")} to your ${next.days} day mark` : info.count === 100 ? "You reached the 100 day mark." : "You are past the 100 day mark."}
       </p>
 
       <div className="flex flex-1 items-center justify-center gap-5 py-3">

@@ -143,7 +143,10 @@ export function GiveButton({ charity, label, onGave, quiet, bare, onAsking }: Pr
                     type="button"
                     aria-pressed={on}
                     aria-label={money(n)}
-                    onClick={() => setText(String(n))}
+                    onClick={() => {
+                      setText(String(n));
+                      setSpent(""); // a coin replaces the round-up, so its line should not stay
+                    }}
                     whileTap={reduce ? undefined : { scale: 0.88 }}
                     animate={{ y: on && !reduce ? -6 : 0, opacity: on || amount === null || !QUICK.includes(amount) ? 1 : 0.75 }}
                     transition={{ type: "spring", visualDuration: 0.25, bounce: 0.45 }}
