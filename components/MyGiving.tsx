@@ -27,9 +27,6 @@ export function MyGiving({ names }: Props) {
           <Jar width={132} coins={0} />
         </div>
         <p className="mt-6 text-[22px] font-bold">Your jar is empty.</p>
-        <p className="mt-2 text-[15px] text-muted">
-          After you give, add it to your jar and a coin lands here, with the charity it went to.
-        </p>
         <Link
           href="/"
           className="mt-6 flex h-14 w-full items-center justify-center rounded-2xl bg-give text-xl font-extrabold text-white active:scale-[0.98]"
@@ -125,7 +122,7 @@ export function MyGiving({ names }: Props) {
       </section>
 
       <p className="mt-6 text-[13px] text-muted">
-        This counts the gifts you confirmed in this app. It is saved only on this device, and only you can see it. Your receipts come from each charity.
+        Saved only on this device. Your receipts come from each charity.
       </p>
     </>
   );

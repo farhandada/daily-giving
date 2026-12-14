@@ -62,7 +62,7 @@ export function Intro({ count, onStart, cta = "Pick a cause to start" }: { count
           Drop in a few dollars. Every day.
         </m.h1>
         <m.p variants={rise} className="mt-[clamp(10px,2dvh,16px)] text-[17px] leading-snug text-mist">
-          Small gifts add up. All {count} charities here are graded from their own tax returns.
+          All {count} charities here are graded from their own tax returns.
         </m.p>
       </div>
 

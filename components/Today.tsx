@@ -233,7 +233,7 @@ export function Today({ charities }: Props) {
         {info.givenToday ? (
           <section>
             <p className="text-[17px] font-bold">Today&rsquo;s coin is in.</p>
-            <p className="mt-1 text-sm text-muted">It went to {listNames(todayNames)}. Come back tomorrow to keep your streak going.</p>
+            <p className="mt-1 text-sm text-muted">It went to {listNames(todayNames)}.</p>
             <p className="mt-1 flex flex-wrap gap-x-6">
               <button
                 type="button"

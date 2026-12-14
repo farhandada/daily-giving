@@ -13,6 +13,7 @@ import { REGIONS, regionLabel } from "@/lib/regions";
 import { getServerSnapshot, getSnapshot, subscribe } from "@/lib/streak";
 import { Coin, GradeCoin, Jar } from "./Coin";
 import { GiveButton } from "./GiveButton";
+import { Steps } from "./Steps";
 import { CountUp } from "./MotionBits";
 
 // Everyday words people type, mapped to the causes in the charity table.
@@ -64,9 +65,10 @@ const takesZakat = (s: string) => s === "policy" || s === "accepts";
 const rank = (a: CharitySummary, b: CharitySummary) =>
   b.score - a.score || (b.programsPer100 ?? 0) - (a.programsPer100 ?? 0) || a.name.localeCompare(b.name);
 
-// One question, then the answer. Place and zakat are filters on the results.
-type Step = "what" | "results";
-const ORDER: Step[] = ["what", "results"];
+// Two questions, then the answer: the cause, the place, the best match.
+// Zakat is a filter on the results.
+type Step = "what" | "where" | "results";
+const ORDER: Step[] = ["what", "where", "results"];
 
 function filterBy(list: CharitySummary[], q: string, region: string | null, zakat: boolean | null) {
   const causes = new Set(list.flatMap((c) => c.causes));
@@ -195,12 +197,26 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
   const { hit, list: matches } = useMemo(() => filterBy(charities, q, region, zakat), [charities, q, region, zakat]);
 
   function go(next: Step) {
-    setDir(next === "results" ? 1 : -1);
+    setDir(ORDER.indexOf(next) >= ORDER.indexOf(step) ? 1 : -1);
     setStep(next);
   }
+  // Only offer places that some charity for this cause reports working in.
+  const placesFor = (cause: string) => {
+    const forCause = filterBy(charities, cause, null, null).list;
+    return [
+      ...(forCause.some((c) => c.causes.includes("Gaza")) ? [{ key: GAZA, label: "Gaza" }] : []),
+      ...REGIONS.filter((r) => forCause.some((c) => c.regions.includes(r.key))),
+    ];
+  };
+  const places: { key: string; label: string }[] = placesFor(q);
+  // The place question is asked for a picked or typed cause. AI results and
+  // "Show every charity" skip it.
+  const askedWhere = !ai && !!q && places.length > 1;
   const back = () => {
     setAskingFor(null);
+    if (step === "results" && askedWhere) return go("where");
     setTile(null);
+    setRegion(null);
     go("what");
   };
   const clearFilters = () => {
@@ -219,7 +235,7 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
   async function submitWhat() {
     if (!q) return go("results");
     if (!aiOn) {
-      if (byCause.length > 0) go("results");
+      if (byCause.length > 0) go(places.length > 1 ? "where" : "results");
       return;
     }
     setSearching(true);
@@ -232,7 +248,7 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
       go("results");
     } else if (byCause.length > 0) {
       setAi(null);
-      go("results");
+      go(places.length > 1 ? "where" : "results");
     } else {
       setMissed(true);
     }
@@ -248,11 +264,6 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
   const titleCls = "text-[28px] leading-tight font-bold tracking-[-0.02em] outline-none";
   const tileCls =
     "flex min-h-[60px] w-full items-center rounded-2xl border-[1.5px] border-ink bg-page px-4 text-left text-[17px] leading-tight font-bold transition-colors hover:bg-desk active:bg-mist";
-  // Only offer places that some charity for this cause reports working in.
-  const places: { key: string; label: string }[] = [
-    ...(byCause.some((c) => c.causes.includes("Gaza")) ? [{ key: GAZA, label: "Gaza" }] : []),
-    ...REGIONS.filter((r) => byCause.some((c) => c.regions.includes(r.key))),
-  ];
 
   return (
     <div className="flex flex-1 flex-col">
@@ -279,6 +290,7 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
           transition={{ duration: 0.22, ease: EASE }}
           className="mt-3 flex flex-1 flex-col"
         >
+          {askingFor === null && <Steps at={step === "what" ? 1 : step === "where" ? 2 : 3} />}
           {step === "what" && (
             <form
               className="flex flex-1 flex-col"
@@ -321,7 +333,6 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
                     : `${byCause.length} ${byCause.length === 1 ? "charity matches" : "charities match"}`}
                 </p>
               )}
-              {!q && aiOn && <p className="mt-2 text-sm text-muted">Ask AI in your own words, or tap a cause.</p>}
               {!q && (
                 <m.ul
                   className="mt-5 grid grid-cols-2 gap-3"
@@ -346,7 +357,7 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
                           setTile(t.tag);
                           setAi(null);
                           clearFilters();
-                          go("results");
+                          go(placesFor(t.tag).length > 1 ? "where" : "results");
                         }}
                         className={tileCls}
                       >
@@ -375,6 +386,33 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
             </form>
           )}
 
+          {step === "where" && (
+            <>
+              <h1 ref={heading} tabIndex={-1} className={titleCls}>
+                Where should it help?
+              </h1>
+              <p className="mt-1 text-sm font-bold text-muted first-letter:uppercase">{causeWords}</p>
+              <ul className="mt-5 grid grid-cols-2 gap-3" aria-label="Places">
+                {[{ key: "", label: "Anywhere" }, ...places].map((p) => (
+                  <li key={p.key} className={p.label.length > 20 ? "col-span-2" : undefined}>
+                    <m.button
+                      type="button"
+                      whileTap={reduce ? undefined : { scale: 0.95 }}
+                      transition={{ type: "spring", visualDuration: 0.18, bounce: 0.3 }}
+                      onClick={() => {
+                        setRegion(p.key || null);
+                        go("results");
+                      }}
+                      className={tileCls}
+                    >
+                      {p.label}
+                    </m.button>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+
           {step === "results" && (
             <>
               <p className="text-sm font-bold text-muted first-letter:uppercase">{summary}</p>
@@ -389,7 +427,7 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
                     />
                     Zakat only
                   </label>
-                  {places.length > 1 && (
+                  {places.length > 1 && !askedWhere && (
                     <select
                       aria-label="Where it helps"
                       value={region ?? ""}
@@ -427,7 +465,7 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
                     </div>
                   </div>
                   <p className="mt-3 text-[13px] text-muted">
-                    From its tax return for the {pick.fiscalYear}.{" "}
+                    Tax return, {pick.fiscalYear}.{" "}
                     <Link href={`/charity/${pick.id}`} transitionTypes={["nav-forward"]} className="font-semibold text-give-edge underline underline-offset-2">
                       Full breakdown
                     </Link>
@@ -440,7 +478,7 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
                   )}
                   {askingFor !== "launchgood" && (
                     <div className="mt-5">
-                      <GiveButton key={pick.id} charity={pick} label={`Give to ${pick.name}`} onGave={onGave} onAsking={(on) => setAskingFor(on ? "pick" : null)} />
+                      <GiveButton key={pick.id} bare charity={pick} label={`Give to ${pick.name}`} onGave={onGave} onAsking={(on) => setAskingFor(on ? "pick" : null)} />
                     </div>
                   )}
                   {!zakat && askingFor !== "pick" && (
@@ -483,7 +521,6 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
                       Programs<span className="mr-6 ml-3 inline-block w-10 text-center">Grade</span>
                     </p>
                   </div>
-                  <p className="mt-2 text-[13px] text-muted">Tap one to see it and give.</p>
                   <m.ul initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.03 } } }}>
                     {rest.map((c) => (
                       <m.li
