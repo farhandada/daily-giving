@@ -9,7 +9,8 @@ let clip: AudioBuffer | null = null;
 export function primeSound() {
   try {
     ctx ??= new AudioContext();
-    if (ctx.state === "suspended") void ctx.resume();
+    // iPhones can report "interrupted" after a trip to another tab, so wake it from any state.
+    if (ctx.state !== "running") void ctx.resume();
     if (clip) return;
     const audio = ctx;
     fetch("/clink.mp3")

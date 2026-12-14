@@ -44,11 +44,17 @@ export function load(): Stored {
   return { gifts: [], charityId: null };
 }
 
+// True when the last save did not reach the device (storage blocked). The
+// gifts then live only in memory, and must not be thrown away on a refresh.
+let unsaved = false;
+
 export function save(s: Stored) {
   try {
     localStorage.setItem(KEY, JSON.stringify(s));
+    unsaved = false;
   } catch {
     // storage unavailable: the streak just won't persist
+    unsaved = true;
   }
 }
 
@@ -172,18 +178,29 @@ function emit() {
   for (const l of listeners) l();
 }
 
+// Read the clock again, and the device too unless the gifts only exist in memory.
+function refresh() {
+  if (document.visibilityState !== "visible") return;
+  cache = unsaved && cache ? { ...cache, now: new Date() } : null;
+  emit();
+}
+
+// One clock for every screen: the time left counts down, and a screen left
+// open past midnight moves on to the new day.
+let clock: ReturnType<typeof setInterval> | null = null;
+
 export function subscribe(listener: () => void) {
   listeners.add(listener);
-  const refresh = () => {
-    if (document.visibilityState === "visible") {
-      cache = null; // the date may have changed while the donate tab was open
-      emit();
-    }
-  };
+  // The date may also have changed while the donate tab was open.
   document.addEventListener("visibilitychange", refresh);
+  clock ??= setInterval(refresh, 60_000);
   return () => {
     listeners.delete(listener);
     document.removeEventListener("visibilitychange", refresh);
+    if (listeners.size === 0 && clock) {
+      clearInterval(clock);
+      clock = null;
+    }
   };
 }
 
