@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, ViewTransition } from "react";
 import type { CharitySummary } from "@/lib/charities";
 import { closeFront, openFront } from "@/lib/front";
-import { LAUNCHGOOD_ID, LAUNCHGOOD_NAME, launchgoodLabel, launchgoodUrl } from "@/lib/launchgood";
+import { LAUNCHGOOD_ID, LAUNCHGOOD_NAME, LAUNCHGOOD_LABEL, launchgoodNote, launchgoodUrl } from "@/lib/launchgood";
 import { EASE } from "@/lib/motion";
 import { REGIONS, regionLabel } from "@/lib/regions";
 import { getServerSnapshot, getSnapshot, subscribe } from "@/lib/streak";
@@ -300,7 +300,7 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: -dir * slide }}
           transition={{ duration: 0.22, ease: EASE }}
-          className="mt-3 flex flex-1 flex-col"
+          className="mt-1 flex flex-1 flex-col"
         >
           {askingFor === null && <Steps at={step === "what" ? 1 : step === "where" ? 2 : 3} />}
           {step === "what" && (
@@ -429,7 +429,7 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
             <>
               <p className="text-sm font-bold text-muted first-letter:uppercase">{summary}</p>
               {!ai && (
-                <div className="mt-3 flex items-center gap-3">
+                <div className="mt-1 flex items-center gap-3">
                   <label className="flex h-11 flex-1 cursor-pointer items-center gap-2.5 text-[15px] font-bold">
                     <input
                       type="checkbox"
@@ -463,10 +463,10 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
                     {pick.name}
                   </h1>
                   {why(pick.id) && <p className="mt-2 text-[17px] leading-snug">{why(pick.id)}</p>}
-                  <div className="mt-4 flex items-center gap-5">
+                  <div className="mt-3 flex items-center gap-5">
                     <ViewTransition name={`grade-${pick.id}`} share="coin" default="none">
                       <span className="block">
-                        <GradeCoin letter={pick.letter} size={104} />
+                        <GradeCoin letter={pick.letter} size={88} />
                       </span>
                     </ViewTransition>
                     <div>
@@ -476,7 +476,7 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
                       <p className="mt-1.5 text-[15px] text-muted">spent on programs</p>
                     </div>
                   </div>
-                  <p className="mt-3 text-[13px] text-muted">
+                  <p className="mt-2 text-[13px] text-muted">
                     Tax return, {pick.fiscalYear}.{" "}
                     <Link href={`/charity/${pick.id}`} transitionTypes={["nav-forward"]} className="font-semibold text-give-edge underline underline-offset-2">
                       Full breakdown
@@ -489,7 +489,7 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
                     </p>
                   )}
                   {askingFor !== "launchgood" && (
-                    <div className="mt-5">
+                    <div className="mt-3">
                       <GiveButton key={pick.id} bare charity={pick} label={`Give to ${pick.name}`} onGave={onGave} onAsking={(on) => setAskingFor(on ? "pick" : null)} />
                     </div>
                   )}
@@ -498,11 +498,11 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
                       <GiveButton
                         quiet
                         charity={{ id: LAUNCHGOOD_ID, name: LAUNCHGOOD_NAME, donateUrl: launchgoodUrl(tile) }}
-                        label={launchgoodLabel(tile)}
+                        label={LAUNCHGOOD_LABEL}
+                        note={launchgoodNote(tile)}
                         onGave={onGave}
                         onAsking={(on) => setAskingFor(on ? "launchgood" : null)}
                       />
-                      {askingFor === null && <p className="mt-1.5 text-center text-[13px] text-muted">LaunchGood campaigns are not graded here.</p>}
                     </div>
                   )}
                 </>

@@ -20,6 +20,8 @@ type Props = {
   quiet?: boolean;
   // Leaves out the step bar before the tap, where the screen already shows one.
   bare?: boolean;
+  // A small second line inside the button, under the label.
+  note?: string;
   // Told when the "did you give?" step opens or closes.
   onAsking?: (asking: boolean) => void;
 };
@@ -33,9 +35,9 @@ const primary =
 // Opens the charity's own donation page in a new tab, then asks whether the
 // person gave. Nothing is counted until they say yes.
 const secondary =
-  "flex min-h-12 w-full items-center justify-center rounded-2xl border-[1.5px] border-give-edge bg-page px-4 py-2.5 text-center text-[16px] leading-tight font-bold text-give-edge transition-[transform,background-color] active:scale-[0.98] active:bg-mist";
+  "flex min-h-[60px] w-full items-center justify-center rounded-2xl border-[1.5px] border-[var(--coin-rim)] bg-coin px-4 py-2.5 text-center text-[18px] leading-tight font-extrabold text-ink transition-transform active:scale-[0.98]";
 
-export function GiveButton({ charity, label, onGave, quiet, bare, onAsking }: Props) {
+export function GiveButton({ charity, label, note, onGave, quiet, bare, onAsking }: Props) {
   const router = useRouter();
   const reduce = useReducedMotion();
   const [asking, setAsking] = useState(false);
@@ -221,7 +223,10 @@ export function GiveButton({ charity, label, onGave, quiet, bare, onAsking }: Pr
         <m.div key="give" exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
           {!quiet && !bare && <Steps at={4} />}
           <button type="button" onClick={open} className={quiet ? secondary : primary}>
-            <span>{label ?? `Give to ${charity.name}`}</span>
+            <span>
+              {label ?? `Give to ${charity.name}`}
+              {note && <span className="mt-0.5 block text-[13px] leading-tight font-semibold">{note}</span>}
+            </span>
             <svg className="ml-2 shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M7 17 17 7M9 7h8v8" />
             </svg>
