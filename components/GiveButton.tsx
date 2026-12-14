@@ -143,7 +143,7 @@ export function GiveButton({ charity, label, onGave, quiet, bare, onAsking }: Pr
               />
             </div>
             <p id={`${amountId}-hint`} className="mt-1 min-h-5 text-[13px] text-muted">
-              {text !== "" && amount === null ? "Type an amount, like 5 or 12.50." : ""}
+              {text !== "" && amount === null ? "Type an amount, like 5 or 0.50." : "Any amount counts, even a few cents."}
             </p>
             <button type="submit" disabled={amount === null} className={`mt-3 ${primary} disabled:bg-locked-edge`}>
               {amount === null ? "Add it to my jar" : `Yes, add ${money(amount)} to my jar`}

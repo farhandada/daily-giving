@@ -7,7 +7,7 @@ import { Coin, Jar } from "./Coin";
 import { CountUp, RevealBar } from "./MotionBits";
 import { ShareStreak } from "./ShareStreak";
 import { useSyncExternalStore } from "react";
-import { getServerSnapshot, getSnapshot, milestoneViews, streak, subscribe } from "@/lib/streak";
+import { dayKey, getServerSnapshot, getSnapshot, milestoneViews, streak, subscribe } from "@/lib/streak";
 
 type Props = { names: Record<string, string> };
 
@@ -43,6 +43,13 @@ export function MyGiving({ names }: Props) {
   const marks = milestoneViews(info, gifts, now);
   const upNext = marks.find((m) => m.state === "next" && m.sub);
 
+  // The last seven days, today included, against the seven before them.
+  const daysAgo = (n: number) => dayKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - n));
+  const sumBetween = (from: string, to: string) =>
+    Math.round(gifts.filter((g) => g.date >= from && g.date <= to).reduce((s, g) => s + g.amount, 0) * 100) / 100;
+  const thisWeek = sumBetween(daysAgo(6), daysAgo(0));
+  const lastWeek = sumBetween(daysAgo(13), daysAgo(7));
+
   const byCharity = new Map<string, { amount: number; count: number }>();
   for (const g of gifts) {
     const row = byCharity.get(g.charityId) ?? { amount: 0, count: 0 };
@@ -67,6 +74,18 @@ export function MyGiving({ names }: Props) {
           </p>
         </div>
       </div>
+
+      <dl className="mt-6 grid grid-cols-2 border-y-2 border-hairline py-3">
+        {[
+          ["Last 7 days", thisWeek],
+          ["The 7 days before", lastWeek],
+        ].map(([label, sum]) => (
+          <div key={label}>
+            <dt className="text-[13px] text-muted">{label}</dt>
+            <dd className="text-[28px] leading-tight font-extrabold [font-stretch:75%]">{money(sum as number)}</dd>
+          </div>
+        ))}
+      </dl>
 
       <section className="mt-9">
         <div className="flex items-center justify-between gap-3">
