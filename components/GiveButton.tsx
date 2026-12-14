@@ -3,7 +3,7 @@
 import * as m from "motion/react-m";
 import { AnimatePresence, useReducedMotion } from "motion/react";
 import { useRouter } from "next/navigation";
-import { useCallback, useId, useRef, useState } from "react";
+import { useCallback, useId, useLayoutEffect, useRef, useState } from "react";
 import { lastAmount, recordGift } from "@/lib/give";
 import { EASE } from "@/lib/motion";
 import { money, parseAmount } from "@/lib/money";
@@ -38,11 +38,21 @@ const secondary =
 export function GiveButton({ charity, label, onGave, quiet, bare, onAsking }: Props) {
   const router = useRouter();
   const reduce = useReducedMotion();
-  const [asking, setAskingState] = useState(false);
-  const setAsking = (next: boolean) => {
-    setAskingState(next);
-    onAsking?.(next);
-  };
+  const [asking, setAsking] = useState(false);
+  // Tell the screen around this button whether the question is open. This runs
+  // as an effect so it also says "closed" when the button is taken off the
+  // page with the question still open (a different top charity, or coming
+  // back to a kept-alive Find), and the screen does not keep its steps hidden.
+  const tellAsking = useRef(onAsking);
+  useLayoutEffect(() => {
+    tellAsking.current = onAsking;
+  });
+  // A layout effect, so the screen never paints the question and its own steps together.
+  useLayoutEffect(() => {
+    if (!asking) return;
+    tellAsking.current?.(true);
+    return () => tellAsking.current?.(false);
+  }, [asking]);
   const [text, setText] = useState("");
   const done = useRef(false);
   const amountId = useId();
@@ -82,6 +92,7 @@ export function GiveButton({ charity, label, onGave, quiet, bare, onAsking }: Pr
     primeSound(); // load the coin clink now, so it is ready for the finale
     const prev = lastAmount();
     setText(String(prev ?? 5)); // the first time, start on the suggested $5
+    done.current = false; // a new question, so a new gift can be recorded
     setAsking(true);
   }
 
@@ -90,6 +101,11 @@ export function GiveButton({ charity, label, onGave, quiet, bare, onAsking }: Pr
     done.current = true;
     primeSound(); // this tap is what lets the coin clink play in the finale
     const { firstToday } = recordGift(charity.id, amount);
+    // Close the question. This screen can stay alive in the background, and
+    // it should offer the give button again when the person comes back.
+    setAsking(false);
+    setRounding(false);
+    setSpent("");
     if (onGave) onGave(firstToday);
     else router.push("/");
   }
