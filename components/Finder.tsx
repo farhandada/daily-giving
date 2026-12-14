@@ -72,11 +72,16 @@ const ORDER: Step[] = ["what", "where", "results"];
 
 function filterBy(list: CharitySummary[], q: string, region: string | null, zakat: boolean | null) {
   const causes = new Set(list.flatMap((c) => c.causes));
-  const hit = q ? [...causes].filter((x) => causeMatches(x, q)) : [];
+  // A charity's own name wins over the cause words inside it: "Islamic Relief
+  // USA" should find that charity, not every charity tagged relief or US.
+  // A plain cause word such as "water" or "relief" still searches by cause.
+  const isCauseWord = [...causes].some((x) => norm(x) === q || (WORDS[norm(x)] ?? []).includes(q));
+  const byName = q.length >= 3 && !isCauseWord ? list.filter((c) => norm(c.name).includes(q)) : [];
+  const hit = q && byName.length === 0 ? [...causes].filter((x) => causeMatches(x, q)) : [];
   return {
     hit,
-    list: list
-      .filter((c) => !q || c.causes.some((x) => hit.includes(x)) || norm(c.name).includes(q))
+    list: (byName.length > 0 ? byName : list)
+      .filter((c) => !q || byName.length > 0 || c.causes.some((x) => hit.includes(x)) || norm(c.name).includes(q))
       .filter((c) => !region || (region === GAZA ? c.causes.includes("Gaza") : c.regions.includes(region)))
       .filter((c) => !zakat || takesZakat(c.zakatStatus))
       .sort(rank),
@@ -110,6 +115,7 @@ function readAnswers(): Answers | null {
     if (!a || !ORDER.includes(a.step) || typeof a.query !== "string") return null;
     // A place this app does not offer would leave the results empty with no way to clear it.
     if (a.region != null && a.region !== GAZA && !REGIONS.some((r) => r.key === a.region)) return null;
+    if (a.ai != null && !Array.isArray(a.ai)) return null;
     return a;
   } catch {
     return null;
@@ -232,7 +238,10 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
     ? ai.map((p) => charities.find((c) => c.id === p.id)).filter((c): c is CharitySummary => !!c)
     : matches;
   const why = (id: string) => ai?.find((p) => p.id === id)?.why ?? null;
-  const pick = shownList.find((c) => c.donateUrl) ?? null;
+  // The top spot goes to the best one you can give to from here. If none has a
+  // confirmed donation page, the best match still shows, and its give button says so.
+  const pick = shownList.find((c) => c.donateUrl) ?? shownList[0] ?? null;
+  const passedOver = pick !== null && pick !== shownList[0];
   const rest = shownList.filter((c) => c !== pick);
 
   async function submitWhat() {
@@ -449,7 +458,7 @@ export function Finder({ charities, ai: aiOn = false, onGave }: FinderProps) {
               )}
               {pick ? (
                 <>
-                  <p className="mt-3 text-sm font-bold text-flame-deep">{ai ? "Best fit, picked by AI" : "Best grade"}</p>
+                  <p className="mt-3 text-sm font-bold text-flame-deep">{ai ? (passedOver ? "A good fit, picked by AI" : "Best fit, picked by AI") : passedOver ? "Best grade you can give to here" : "Best grade"}</p>
                   <h1 ref={heading} tabIndex={-1} className={`mt-1 ${titleCls}`}>
                     {pick.name}
                   </h1>
