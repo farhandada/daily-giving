@@ -122,7 +122,6 @@ export function Today({ charities }: Props) {
   if (front || (gifts.length === 0 && !started)) {
     return (
       <Intro
-        count={charities.length}
         cta={gifts.length === 0 ? "Pick a cause to start" : "Back to today"}
         onStart={() => {
           if (gifts.length > 0) return closeFront();

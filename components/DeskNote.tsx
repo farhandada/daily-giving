@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { charities } from "@/lib/charities";
 import { Coin, Jar } from "./Coin";
 
 // Only on laptop screens: tells a visitor on a big screen what the phone
@@ -14,7 +13,7 @@ export function DeskNote() {
       </div>
       <p className="mt-6 text-[40px] leading-none font-bold tracking-[-0.02em]">Five a Day</p>
       <p className="mt-4 text-lg leading-snug">
-        Drop in a few dollars every day, to any charity you choose, and keep the habit going. We graded {charities.length} charities from their own public tax returns, IRS Form 990.
+        Drop in a few dollars every day, to any charity you choose, and keep the habit going. Every charity is graded from its own public tax return, IRS Form 990.
       </p>
       <p className="mt-4 text-[15px] leading-relaxed text-mist">
         Made for phones. Try it here, or open <span className="font-semibold whitespace-nowrap text-white">daily-giving.vercel.app</span> on your phone. Your streak is saved on the device you use.

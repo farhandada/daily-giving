@@ -10,7 +10,7 @@ import { Coin, Jar } from "./Coin";
 
 // First open: says what the app is with one picture, a coin over a jar.
 // Tapping the button drops the coin in, then the cause question takes over.
-export function Intro({ count, onStart, cta = "Pick a cause to start" }: { count: number; onStart: () => void; cta?: string }) {
+export function Intro({ onStart, cta = "Pick a cause to start" }: { onStart: () => void; cta?: string }) {
   const reduce = useReducedMotion();
   useGreenChrome();
   const rise = useRise();
@@ -62,7 +62,7 @@ export function Intro({ count, onStart, cta = "Pick a cause to start" }: { count
           Drop in a few dollars. Every day.
         </m.h1>
         <m.p variants={rise} className="mt-[clamp(10px,2dvh,16px)] text-[17px] leading-snug text-mist">
-          All {count} charities here are graded from their own tax returns.
+          Every charity here is graded from its own tax return.
         </m.p>
       </div>
 
