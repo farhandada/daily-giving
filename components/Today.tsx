@@ -18,6 +18,7 @@ import { Coin, Jar, JAR_HOLDS } from "./Coin";
 import { GiveButton } from "./GiveButton";
 import { Intro } from "./Intro";
 import { ShareStreak } from "./ShareStreak";
+import { QUOTES, quoteIndexFor } from "@/lib/quotes";
 import { ReminderLink } from "./ReminderLink";
 import { TabBar } from "./TabBar";
 
@@ -303,6 +304,7 @@ const BURST = Array.from({ length: 16 }, (_, i) => {
 const RAIN = Array.from({ length: 12 }, (_, i) => [4 + ((i * 37) % 92), 0.15 + ((i * 7) % 10) * 0.07, 14 + (i % 3) * 6]);
 
 function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date; charityName: string; onDone: () => void }) {
+  const quote = QUOTES[quoteIndexFor(now)];
   const info = streak(gifts, now);
   const next = nextMark(info.count);
   const monthGifts = gifts.filter((g) => g.date.startsWith(dayKey(now).slice(0, 7)));
@@ -328,7 +330,7 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
 
   const shown = still ? info.count : info.count - 1;
   // The number shares its row with the jar, so longer counts are set smaller.
-  const numberSize = info.count < 10 ? "text-[min(250px,58vw,30dvh)]" : info.count < 100 ? "text-[min(180px,42vw,26dvh)]" : "text-[min(128px,30vw,20dvh)]";
+  const numberSize = info.count < 10 ? "text-[min(250px,58vw,30dvh)] [@media(max-height:720px)]:text-[min(250px,58vw,22dvh)]" : info.count < 100 ? "text-[min(180px,42vw,26dvh)] [@media(max-height:720px)]:text-[min(180px,42vw,20dvh)]" : "text-[min(128px,30vw,20dvh)]";
   const hitMark = MILESTONES.some((x) => x.kind === "days" && x.days === info.count);
   // The jar shows this month's coins; once it is full, the newest still drops in on top.
   const jarCoins = Math.min(monthGifts.length, JAR_HOLDS);
@@ -338,7 +340,7 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
       variants={staggered(0.09, 0.75)}
       initial="hidden"
       animate="show"
-      className="relative flex flex-1 flex-col overflow-hidden bg-flame-deep px-6 pt-[clamp(20px,5dvh,48px)] pb-[clamp(12px,3dvh,28px)] text-white sm:rounded-[32px]"
+      className="relative flex flex-1 flex-col overflow-hidden bg-flame-deep px-6 pt-[clamp(20px,5dvh,48px)] [@media(max-height:720px)]:pt-[clamp(16px,3dvh,48px)] pb-[clamp(12px,3dvh,28px)] text-white sm:rounded-[32px]"
     >
       {landed && !reduce && (
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -359,7 +361,7 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
       </h1>
 
       <div className="mt-[clamp(8px,2dvh,20px)] flex items-end justify-between gap-2">
-        <p className={`relative overflow-hidden leading-[0.82] font-extrabold tracking-[-0.04em] tabular-nums [font-stretch:75%] ${numberSize}`}>
+        <p className={`relative -my-[0.1em] overflow-hidden py-[0.1em] leading-[0.82] font-extrabold tracking-[-0.04em] tabular-nums [font-stretch:75%] ${numberSize}`}>
           <AnimatePresence mode="popLayout" initial={false}>
             <m.span
               key={shown}
@@ -377,7 +379,7 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
         </p>
         <div className="relative mb-1" aria-hidden="true">
           <m.div style={{ originY: 1 }} animate={landed && !reduce ? { scaleY: [1, 0.84, 1.05, 1], scaleX: [1, 1.1, 0.97, 1], rotate: [0, -3, 2, 0] } : undefined} transition={{ duration: 0.5 }}>
-            <Jar width={138} coins={jarCoins} tone="dark" drop dropDelay={0.3} className="h-[clamp(96px,20dvh,159px)] w-auto" />
+            <Jar width={138} coins={jarCoins} tone="dark" drop dropDelay={0.3} className="h-[clamp(96px,20dvh,159px)] w-auto [@media(max-height:720px)]:h-[clamp(88px,16dvh,159px)]" />
           </m.div>
           {landed && !reduce &&
             BURST.map(([x, y, turn, size], i) => (
@@ -398,8 +400,15 @@ function Finale({ gifts, now, charityName, onDone }: { gifts: Gift[]; now: Date;
         {/* A yearly pace only makes sense for an everyday amount, not a one-off zakat payment. */}
         {amount <= DAILY_PACE_MAX && <> At {money(amount)} a day, that&rsquo;s {money(amount * 365)} a year.</>}
       </m.p>
+      {/* One quiet line a day, shown only after a gift. The source link is padded out to a full tap target. */}
+      <m.p variants={rise} className="mt-3 text-[15px] leading-snug text-mist [@media(max-height:720px)]:mt-2 [@media(max-height:600px)]:hidden">
+        {quote.text}{" "}
+        <a href={quote.href} target="_blank" rel="noreferrer" className="-my-3 inline-block py-3 font-bold whitespace-nowrap underline underline-offset-2">
+          {quote.source}
+        </a>
+      </m.p>
 
-      <m.div variants={rise} className="mt-[clamp(14px,3dvh,28px)] flex gap-9 [@media(max-height:600px)]:hidden">
+      <m.div variants={rise} className="mt-[clamp(14px,3dvh,28px)] flex gap-9 [@media(max-height:720px)]:mt-3 [@media(max-height:600px)]:hidden">
         <div>
           <p className="text-[52px] leading-[0.85] font-extrabold [font-stretch:75%]">{money(monthTotal)}</p>
           <p className="mt-1.5 text-sm">in your jar for {monthName}</p>

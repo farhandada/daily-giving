@@ -1,4 +1,4 @@
-// The line under the jar on the front page. One a day, in order.
+// The quiet line on the finale, after a gift. One a day, in order.
 // Each text is copied word for word from the page in `href`, read on Dec 13, 2026.
 // Do not add one without opening its source. No statistics here: the only
 // numbers this app shows come from the charity table.

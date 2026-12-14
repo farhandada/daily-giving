@@ -4,14 +4,9 @@ import { useGreenChrome } from "@/lib/chrome";
 import Link from "next/link";
 import * as m from "motion/react-m";
 import { useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import { staggered, useRise } from "@/lib/motion";
-import { QUOTES, quoteIndexFor } from "@/lib/quotes";
 import { Coin, Jar } from "./Coin";
-
-const noSubscribe = () => () => {};
-const todaysQuote = () => quoteIndexFor(new Date());
-const firstQuote = () => 0;
 
 // First open: says what the app is with one picture, a coin over a jar.
 // Tapping the button drops the coin in, then the cause question takes over.
@@ -20,8 +15,6 @@ export function Intro({ onStart, cta = "Pick a cause to start" }: { onStart: () 
   useGreenChrome();
   const rise = useRise();
   const [dropping, setDropping] = useState(false);
-  // The day's quote depends on this device's date, so the server always renders the first one.
-  const quote = QUOTES[useSyncExternalStore(noSubscribe, todaysQuote, firstQuote)];
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => void (timer.current && clearTimeout(timer.current)), []);
 
@@ -61,26 +54,16 @@ export function Intro({ onStart, cta = "Pick a cause to start" }: { onStart: () 
             animate={dropping ? { scaleY: [1, 1, 0.93, 1], scaleX: [1, 1, 1.04, 1] } : undefined}
             transition={{ duration: 0.62, times: [0, 0.6, 0.78, 1] }}
           >
-            <Jar width={184} coins={5} tone="dark" className="h-[clamp(112px,25dvh,212px)] w-auto [@media(max-height:600px)]:h-[17dvh]" />
+            <Jar width={184} coins={5} tone="dark" className="h-[clamp(112px,25dvh,212px)] w-auto" />
           </m.div>
         </div>
 
         <m.h1 variants={rise} className="mt-[clamp(14px,3.5dvh,28px)] text-[clamp(32px,6dvh,44px)] leading-none font-bold tracking-[-0.025em]">
           Drop in a few dollars. Every day.
         </m.h1>
-        <m.figure variants={rise} className="mt-[clamp(10px,2dvh,16px)]">
-          <blockquote className="text-[17px] leading-snug text-mist">{quote.text}</blockquote>
-          <figcaption className="-mt-2 -mb-1">
-            <a
-              href={quote.href}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex h-11 items-center text-[14px] font-bold text-mist underline underline-offset-2"
-            >
-              {quote.source}
-            </a>
-          </figcaption>
-        </m.figure>
+        <m.p variants={rise} className="mt-[clamp(10px,2dvh,16px)] text-[17px] leading-snug text-mist">
+          Every charity here is graded from its own tax return.
+        </m.p>
       </div>
 
       <m.div variants={rise}>
