@@ -107,7 +107,10 @@ const ANSWERS_KEY = "daily-giving:answers";
 function readAnswers(): Answers | null {
   try {
     const a = JSON.parse(sessionStorage.getItem(ANSWERS_KEY) ?? "null");
-    return a && ORDER.includes(a.step) && typeof a.query === "string" ? a : null;
+    if (!a || !ORDER.includes(a.step) || typeof a.query !== "string") return null;
+    // A place this app does not offer would leave the results empty with no way to clear it.
+    if (a.region != null && a.region !== GAZA && !REGIONS.some((r) => r.key === a.region)) return null;
+    return a;
   } catch {
     return null;
   }

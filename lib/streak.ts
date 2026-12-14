@@ -24,12 +24,19 @@ const KEY = "daily-giving:v1";
 
 type Stored = { gifts: Gift[]; charityId: string | null };
 
+function isGift(g: unknown): g is Gift {
+  if (!g || typeof g !== "object") return false;
+  const { date, charityId, amount } = g as Record<string, unknown>;
+  return typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date) && typeof charityId === "string" && typeof amount === "number" && Number.isFinite(amount) && amount > 0;
+}
+
 export function load(): Stored {
   try {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const s = JSON.parse(raw) as Stored;
-      if (Array.isArray(s.gifts)) return { gifts: s.gifts, charityId: s.charityId ?? null };
+      // Keep only entries shaped like a gift, so one damaged entry cannot stop every screen from loading.
+      if (s && Array.isArray(s.gifts)) return { gifts: s.gifts.filter(isGift), charityId: typeof s.charityId === "string" ? s.charityId : null };
     }
   } catch {
     // private mode or blocked storage: start fresh, the app still works
